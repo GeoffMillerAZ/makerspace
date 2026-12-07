@@ -2,20 +2,26 @@
 
 ## Website
 
-- Implemented: project showcase, Playhouse viewer, original textured scan, view presets,
-  keyboard orbit controls, full screen, downloads, revision links/history, local GLB
-  preview, loading/error recovery and responsive styles.
-- Implemented: versioned model manifest, immutable revision intake and allowlisted
-  local checks/publication. No custom hosted CI.
-- Verified locally: publication checks, six isolation/refusal tests, actual textured
-  scan rendering, Top/Overview selection, keyboard operation and 390 x 844 layout
-  in Chrome. Full recovery/download workflows remain to be exercised on the public site.
-- In progress: GitHub repository creation and Pages deployment.
+- Complete and live: https://geoffmilleraz.github.io/makerspace/ .
+- Playhouse: https://geoffmilleraz.github.io/makerspace/playhouse/ .
+- Public repository: https://github.com/GeoffMillerAZ/makerspace .
+- Pages build `611a75499eb36e2d7607e0a8d2269d6246b4649b` is built, with HTTPS
+  enforced and `live` branch root as the source. Publication contains only site assets.
+- Verified: ten served content files match local SHA256, including the 19,747,972-byte
+  GLB. A real Chrome download matched the original scan checksum.
+- Browser proof: live scan renders, Front preset, full-screen enter/exit, completed
+  GLB download, project homepage, missing-revision fallback, and return to the canonical
+  model. Local Chrome also exercised Top/Overview, keyboard operation and 390 x 844 layout.
+- Local gates: `npm run check` passed and six isolated publication/refusal tests passed.
+- Implemented but not exhaustively browser-tested: all model failure/retry scenarios,
+  local-file rejection cases, no-JS use and every actual mobile device/browser.
+- Revision intake and allowlisted local publication are documented in README.md.
+  No custom hosted CI or automatic model-generation/update job is running.
 
 ## Playhouse model
 
 - Complete: scan downloaded, structural archive inspection and integrity checks.
-- Published candidate: original textured scan, revision scan-001. It contains fused
+- Published: original textured scan, revision scan-001. It contains fused
   furniture and clutter. It is not a cleaned reconstruction.
 - Planned, not implemented: clean architecture, repaired doors/trim, separate furniture
   including the bunk-bed/playhouse, temporary mattress removal, proposed couch/window
