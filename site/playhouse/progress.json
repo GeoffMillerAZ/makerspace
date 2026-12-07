@@ -19,5 +19,11 @@
       "geometry": "484,897 triangles",
       "furniture": "Fused into scan"
     }
-  ]
+  ],
+  "work": {
+    "phase": "room-shell",
+    "status": "in-progress",
+    "summary": "Reconstructing the clean room shell from the verified scan and photographs. The original scan remains the only published model.",
+    "updatedAt": "2026-12-07T22:49:23.392019+00:00"
+  }
 }

@@ -6,3 +6,4 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 .viewer-panel:fullscreen{display:flex;flex-direction:column;background:var(--surface);border:0;border-radius:0}.viewer-panel:fullscreen .model-stage{flex:1;min-height:0}.viewer-panel:fullscreen model-viewer{height:100%}
+.milestones li.active:before{border-color:var(--brand);background:var(--soft);color:var(--brand)}

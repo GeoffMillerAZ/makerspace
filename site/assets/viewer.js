@@ -79,6 +79,7 @@ function validate(data) {
     modelURL(r.model); ids.add(r.id);
   }
   if (!ids.has(data.latest)) throw new Error('Missing latest revision');
+  if (data.work && (!['room-shell', 'furniture', 'layout'].includes(data.work.phase) || !['in-progress', 'blocked', 'review'].includes(data.work.status) || typeof data.work.summary !== 'string' || !Number.isFinite(Date.parse(data.work.updatedAt)))) throw new Error('Invalid work status');
   return data;
 }
 function showRevision(r) {
@@ -112,7 +113,16 @@ async function loadRevisions() {
     for (const li of document.querySelectorAll('.milestones li[data-phase]')) {
       const published = data.revisions.some(r => r.phase === li.dataset.phase);
       li.classList.toggle('done', published);
-      li.querySelector('span').textContent = published ? 'Published for review' : 'Planned · Not modeled yet';
+      const active = !published && data.work?.phase === li.dataset.phase;
+      li.classList.toggle('active', active);
+      const state = data.work?.status === 'blocked' ? 'Paused at a modeling issue' : data.work?.status === 'review' ? 'Model under review' : 'In progress · Model not yet published';
+      li.querySelector('span').textContent = published ? 'Published for review' : active ? state : 'Planned · Not modeled yet';
+    }
+    if (data.work) {
+      const message = document.createElement('p');
+      message.className = 'revision-copy';
+      message.textContent = `${data.work.summary} Updated ${new Date(data.work.updatedAt).toLocaleString()}.`;
+      document.querySelector('.milestones').after(message);
     }
     selector.replaceChildren(...data.revisions.map(r => new Option(`${String(r.number).padStart(3, '0')} · ${r.title}`, r.id)));
     const wanted = new URL(location.href).searchParams.get('revision');

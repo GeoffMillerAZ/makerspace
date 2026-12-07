@@ -101,6 +101,13 @@ def check():
         assert r['geometry'] == f"{info['triangles']:,} triangles", 'Incorrect geometry count'
         ids.add(r['id']); nums.add(r['number']); models.add(p)
     assert manifest['latest'] in ids
+    if 'work' in manifest:
+        w = manifest['work']
+        assert w['phase'] in ('room-shell', 'furniture', 'layout')
+        assert w['status'] in ('in-progress', 'blocked', 'review')
+        assert isinstance(w['summary'], str) and w['summary'].strip()
+        from datetime import datetime
+        datetime.fromisoformat(w['updatedAt'])
     assert models == set(p.resolve() for p in (SITE / 'assets/models').glob('*')), 'Unlisted public model'
     vendor = json.loads((SITE / 'assets/vendor/provenance.json').read_text())
     assert hashlib.sha256((SITE / 'assets/vendor/model-viewer.min.js').read_bytes()).hexdigest() == vendor['sha256']

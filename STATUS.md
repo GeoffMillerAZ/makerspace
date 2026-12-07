@@ -26,5 +26,7 @@
 - Planned, not implemented: clean architecture, repaired doors/trim, separate furniture
   including the bunk-bed/playhouse, temporary mattress removal, proposed couch/window
   and TV-wall playhouse layout, texture reprojection and closet-passage study.
-- Remote modeling has not been launched. Tool readiness still needs verification.
+- A2 in progress on the remote MacBook: source inspection and clean architectural
+  reconstruction, followed by A3 movable furniture. Blender and transferred source
+  digests are verified. No cleaned revision has been accepted or published yet.
 - Physical measurements, structural suitability and fabrication qualification remain open.
