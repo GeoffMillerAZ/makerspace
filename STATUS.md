@@ -5,7 +5,7 @@
 - Complete and live: https://geoffmilleraz.github.io/makerspace/ .
 - Playhouse: https://geoffmilleraz.github.io/makerspace/playhouse/ .
 - Public repository: https://github.com/GeoffMillerAZ/makerspace .
-- Pages build `611a75499eb36e2d7607e0a8d2269d6246b4649b` is built, with HTTPS
+- Pages build `8f01aecb2161f1c65b63f9940ddf267c6ffd4196` is built, with HTTPS
   enforced and `live` branch root as the source. Publication contains only site assets.
 - Verified: ten served content files match local SHA256, including the 19,747,972-byte
   GLB. A real Chrome download matched the original scan checksum.
