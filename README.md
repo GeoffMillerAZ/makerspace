@@ -54,4 +54,3 @@ GitHub's built-in Pages deployment still runs on its hosting service.
 The owner approved public interior models. Original photographs, camera/pose/depth
 and location archives, private evidence, and local reconstruction planning stay in
 ignored directories. The original scan's furniture remains fused into its mesh.
-

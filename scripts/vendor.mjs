@@ -13,4 +13,3 @@ writeFileSync('site/assets/vendor/provenance.json', JSON.stringify({
   license: 'model-viewer.LICENSE'
 }, null, 2) + '\n');
 console.log('Vendored model-viewer ' + version);
-

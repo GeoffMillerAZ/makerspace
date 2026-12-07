@@ -7,4 +7,3 @@ os.chdir(Path(__file__).resolve().parents[1] / 'site')
 http.server.ThreadingHTTPServer(
     ('127.0.0.1', int(os.environ['PORT'])), http.server.SimpleHTTPRequestHandler
 ).serve_forever()
-

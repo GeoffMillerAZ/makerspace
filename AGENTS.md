@@ -28,4 +28,3 @@ and reconcile STATUS.md. A public viewer is not evidence of room reconstruction.
 Adoption guidance and deliberate public-distribution divergence live at `docs/app-kit.md`.
 Use impeccable and appkit guidance before material UI changes. Keep public assets
 independently authored or properly licensed. Never publish licensed reference source.
-

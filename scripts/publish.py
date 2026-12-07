@@ -37,4 +37,3 @@ with tempfile.TemporaryDirectory(prefix='makerspace-publish-', dir=ROOT.parent) 
     print(json.dumps({'public_commit': commit, 'source_commit': git('rev-parse', 'HEAD'),
                       'url': 'https://geoffmilleraz.github.io/makerspace/',
                       'playhouse': 'https://geoffmilleraz.github.io/makerspace/playhouse/'}, indent=2))
-

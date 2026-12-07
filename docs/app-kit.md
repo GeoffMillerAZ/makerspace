@@ -37,3 +37,15 @@ loading, failure/retry, missing revision, invalid local GLB and no-JS paths are 
 all assets work under the `/makerspace/` hosting prefix. Verify actual browser states,
 not only static checks. Keep all model data same-origin and embedded in its GLB.
 
+
+## Contribution loop
+
+MS-UI-1 / Makerspace project and GLB revision review.
+Observed: public distribution needs a static client-owned 3D island and truthful model
+stages. The reviewed foundation.tokens metadata has project-private provenance.
+Ownership: app-specific public brand, GLB provenance and publication boundaries.
+Disposition: local-divergence. No kit code or licensed source is redistributed.
+Next action: revisit when a fitting public-distribution contract exists. No upstream
+API promotion is proposed from this single consumer.
+Verification: local publication/refusal checks and scoped Chrome desktop/narrow/keyboard
+observations. Second-consumer adoption and whole-site accessibility remain unverified.

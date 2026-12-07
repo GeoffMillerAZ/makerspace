@@ -42,4 +42,3 @@ data['latest'] = a.id
 manifest.write_text(json.dumps(data, indent=2) + '\n')
 check()
 print(f'Added {a.id}. Review it locally, then commit and run npm run publish.')
-
