@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "project": "Playhouse",
+  "latest": "scan-001",
+  "revisions": [
+    {
+      "id": "scan-001",
+      "number": 1,
+      "phase": "capture",
+      "title": "Original scan",
+      "date": "2026-12-07",
+      "model": "../assets/models/room-scan-001.glb",
+      "bytes": 19747972,
+      "sha256": "a03fe8d15ec33e5b06a0843d0f6d806128ef5a43280ce4c73e243a89844414a2",
+      "heading": "The room, as captured",
+      "tag": "CAPTURED GEOMETRY / NOT CLEANED",
+      "description": "The original textured Polycam scan of the living room and adjoining bedroom. Furniture and clutter are still part of the scan.",
+      "note": "This is the original scan. Furniture and clutter are still part of its mesh. Clean architecture and separately movable furniture are planned next. Scan dimensions have not been physically verified.",
+      "geometry": "484,897 triangles",
+      "furniture": "Fused into scan"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Makerspace visual contract
+
+Task: browse workshop projects, open Playhouse, inspect the actual room model,
+choose published revisions, change camera views, and download the selected GLB.
+
+Target: static GitHub Pages with a client-owned 3D island. Semantic HTML, app-owned
+CSS role variables and a pinned, locally delivered model-viewer are sufficient.
+No Go/React migration, backend, analytics, external fonts or CDN scripts are needed.
+
+Visual direction: dark evergreen navigation, warm paper surfaces, restrained serif
+project headings, readable system text, compact revision metadata and a dominant model.
+Stacked-shell hierarchy and spacing were reviewed against Tailwind Plus's
+Application UI / Application Shells / Stacked Layouts / With lighter page header,
+HTML, Tailwind 4, light. Public HTML/CSS and line artwork are independently authored.
+No licensed reference source, assets, names or fictional profile controls are bundled.
+
+App-kit MCP intent, adoption, runtime-selection, invariants and foundation.tokens
+were consulted. Catalog revision:
+`1e5ce694e0cbbb1826dcc8f3513b045ec2ec97a0433b2e57f637efd107f47811`.
+Token metadata pin:
+`f144900cee072380990e6b6c680a46c21e9a5bb72d3f4e1b1c6a7cf4b0c8531d`.
+
+Guidance-only adoption: selected foundation.tokens metadata declares project-private
+provenance without a redistribution grant. This public repo ships its own semantic
+CSS roles and no app-kit generated assets or code. There is no appkit.adoption.json
+claim of artifact adoption, no kit.lock and no Go dependency. Revisit if a fitting
+publicly distributable kit artifact becomes available.
+
+Quality work core.themes-style-guide was inspected with catalog/inventory guards.
+Its authored in-progress state does not certify this site. The initial explicit
+revision lookup refused; rediscovery with returned guards succeeded. The guidance
+endpoint also reported its local checkout guidance unavailable; embedded intent, adoption, runtime, metadata and commercial-reference lookups succeeded.
+
+Acceptance: real textured scan renders; presets, orbit/zoom/pan and downloads work;
+pending reconstruction stays explicit; keyboard and narrow layouts are usable;
+loading, failure/retry, missing revision, invalid local GLB and no-JS paths are truthful;
+all assets work under the `/makerspace/` hosting prefix. Verify actual browser states,
+not only static checks. Keep all model data same-origin and embedded in its GLB.
+

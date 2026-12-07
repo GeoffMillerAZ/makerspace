@@ -1,0 +1,11 @@
+/sources/
+/model/
+/evidence/
+/node_modules/
+/.venv/
+/.cache/
+/.publish/
+.DS_Store
+*.log
+__pycache__/
+
