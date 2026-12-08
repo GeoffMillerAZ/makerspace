@@ -14,7 +14,7 @@ const notes = [
   'Locate floor bearings and check the upstairs joists. The study shows six paired 2×4 uprights. Use checked ties to verified wall framing with solid spacers at the wall gap. Keep gravity support on the floor.',
   'Set beams and deck modules on the uprights. Size spans and connections for occupants, an adult assisting and movement. Check sway, sliding, overturning and floor reactions. Beam sizes and connector schedules remain open.',
   'Assemble and check the stairs, landing, inward gate and guards. Three color-coded inserts show potential toy bin space. Side access through the current enclosure is unresolved. Guard panels, handholds and stair supports must remain continuous or be redesigned before cutting.',
-  'Fit planar shell facets and layered nose sections. The added projecting lip and light housings are decorative. Check walkway and bump clearance and keep their mounts independent of the guard.',
+  'Fit planar shell facets and align the rear closure panels on one wall-side plane. Keep them removable where the wall ties need access. The added projecting lip and light housings are decorative. Check walkway and bump clearance and keep their mounts independent of the guard.',
   'Fit the fixed workbench and its proposed plywood back between the end panels. The back could stiffen the cabinet if its joints transfer the load. Keep main frame bracing independent until that path is verified. Fit removable controls, cushions and storage afterward.',
   'Fit the separately painted trim and removable low-voltage light modules. Confirm debris-free routes, smooth edges and service access. Paint, hardware and electrical specification remain open.'
 ];
@@ -44,7 +44,7 @@ function partGeometry(object, cuts) {
   return replacement;
 }
 
-function addOptions(assembly, entries) {
+function addOptions(assembly, entries, parts) {
   const trim = new MeshStandardMaterial({color: 0x263443, roughness: .7});
   const lens = new MeshStandardMaterial({color: 0x5be7fa, emissive: 0x22aacc, emissiveIntensity: .75});
   const restraint = new MeshStandardMaterial({color: 0x586b7a, roughness: .85});
@@ -64,7 +64,13 @@ function addOptions(assembly, entries) {
     module(`R0${index+1}`, group => box(group,restraint,[2.54,.054,.14],[2.125,.027,z]));
   }
   for (const [index,x] of [.91,3.34].entries()) {
-    module(`W0${index+1}`, group => box(group,restraint,[.075,.09,.205],[x,1.12,.0025]));
+    module(`W0${index+1}`, group => box(group,restraint,[.075,.09,.2],[x,1.12,0]));
+  }
+  const rearFinish = new MeshStandardMaterial({color: 0xb79d73, roughness: .82});
+  for (const {id,rearPanel} of parts) {
+    if (!rearPanel) continue;
+    module(id, group => box(group,rearFinish,
+      rearPanel.size.map(mm => mm/1000),rearPanel.center.map(mm => mm/1000)));
   }
   module('C01', group => box(group,restraint,[1.010,.590,.018],[2.328,.316,-.151]));
   module('N01', group => box(group,trim,[.72,.05,.075],[2.133,1.457,-1.545]));
@@ -108,7 +114,7 @@ function prepare(gltf,data) {
     }
     entries.set(part.id, cuts.length ? partGeometry(object,cuts) : object);
   }
-  addOptions(assembly,entries);
+  addOptions(assembly,entries,data.parts);
   const objects = data.parts.filter(part => !part.name.includes('isolation pad')).map(part => {
     const object = entries.get(part.id);
     if (!object) throw new Error('Proposed part missing');
@@ -248,8 +254,13 @@ async function start() {
     const reset = () => model.setView({name:'overview',distanceScale:distanceScale()});
     model.setCut({direction:'Top',percent:0,showPlane:false});
     reset();
-    for (const control of [phase,spread,room,inspectPart,byId('kit-reset')]) control.disabled = false;
+    for (const control of [phase,spread,room,inspectPart,byId('kit-reset'),byId('kit-rear')]) control.disabled = false;
     byId('kit-reset').addEventListener('click', reset);
+    byId('kit-rear').addEventListener('click', () => {
+      room.checked = false;
+      updateModel();
+      model.setView({name:'rear',distanceScale:distanceScale()});
+    });
     phase.addEventListener('change', () => updatePhase());
     inspectPart.addEventListener('change',updateSelection);
     room.addEventListener('change',updateModel);

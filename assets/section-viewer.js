@@ -199,7 +199,7 @@ function mountInspection(stage, gltf, originalMaterials, renderer, environment, 
     const fit = diameter * 0.53 / Math.sin(Math.min(halfFov, Math.atan(aspect * Math.tan(halfFov))));
     let radius = fit * distanceScale;
     let [theta, phi] = {
-      overview: [-35, 45], top: [0, 0], front: [0, 90], side: [90, 90], detail: [-35, 45]
+      overview: [-35, 45], top: [0, 0], front: [0, 90], rear: [165, 80], side: [90, 90], detail: [-35, 45]
     }[name];
     theta = MathUtils.degToRad(theta);
     phi = MathUtils.degToRad(phi);
