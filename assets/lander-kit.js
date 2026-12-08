@@ -1,4 +1,4 @@
-import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
+import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3} from 'three';
 import {openSection} from './section-viewer.js?v=part-edges-024';
 import {buildLanderGeometry} from './lander-geometry.js?v=shoulder-kit-028';
 
@@ -62,7 +62,7 @@ function benchIncludes(part,mode,active) {
 }
 
 function isBearing(part) {
-  return ['rear-roof-posts','rear-roof-caps','side-roof-brackets','front-posts','front-header','landing-dock'].includes(part.module) || (part.node >= 614 && part.node <= 637 && !part.name.includes('isolation pad'))
+  return ['rear-roof-posts','rear-roof-caps','side-roof-brackets','front-posts','front-header','landing-dock','wide-deck-seam'].includes(part.module) || (part.node >= 614 && part.node <= 637 && !part.name.includes('isolation pad'))
     || part.module?.startsWith('runner-') || part.id.startsWith('SS') || part.id.startsWith('W0');
 }
 
@@ -108,10 +108,19 @@ function transferOverlay(assembly,data) {
   };
 }
 
-function placementOffset(waypoints,progress) {
+function placementSegment(waypoints,progress) {
   const end = waypoints.findIndex((point,i)=>i > 0 && point.at >= progress);
   const a = waypoints[end-1], b = waypoints[end];
-  return a.offset.clone().lerp(b.offset,(progress-a.at)/(b.at-a.at));
+  return [a,b,(progress-a.at)/(b.at-a.at)];
+}
+
+function placementOffset(waypoints,progress) {
+  const [a,b,t] = placementSegment(waypoints,progress);
+  return a.offset.clone().lerp(b.offset,t);
+}
+
+function serviceParts(service) {
+  return service.parts ?? [service.part];
 }
 
 function prepare(gltf,data) {
@@ -130,6 +139,8 @@ function prepare(gltf,data) {
   const ribInterfaces = new Set(data.parts.filter(part=>part.rib)
     .flatMap(part=>[part.id,part.rib.anchor,part.rib.foot]));
   const assemblyCenter = new Box3().setFromObject(assembly).getCenter(new Vector3());
+  const serviceSteps = new Map(data.phases.flatMap(step => step.service
+    ? serviceParts(step.service).map(id => [id,step]) : []));
   const groups = new Map();
   for (const entry of objects) {
     const id = entry.part.drawer ? `drawer-${entry.part.drawer}` : entry.part.case ? `case-${entry.part.case}` : entry.part.module ?? `phase-${entry.part.phase}`;
@@ -166,6 +177,24 @@ function prepare(gltf,data) {
       entry.approach = route.map(({at,offset})=>({
         at,offset:toLocal(entry.object.parent,new Vector3(...offset))
       }));
+      const serviceStep = serviceSteps.get(entry.part.id);
+      if (serviceStep) {
+        entry.serviceRoute = serviceStep.panelApproach.map(({at,offsetMm,yawDeg=0})=>({
+          at,offset:toLocal(entry.object.parent,new Vector3(...offsetMm.map(mm=>mm/1000))),
+          yaw:yawDeg*Math.PI/180
+        }));
+        if (serviceStep.service.pivotMm) {
+          // Portable exports remove the assembly translation and retain its reflection.
+          const worldPivot = assembly.getWorldPosition(new Vector3())
+            .add(new Vector3(...serviceStep.service.pivotMm.map(mm=>mm/1000)));
+          const handedness = Math.sign(entry.object.parent.matrixWorld.determinant());
+          entry.turn = {
+            pivot:entry.object.parent.worldToLocal(worldPivot),
+            axis:toLocal(entry.object.parent,new Vector3(0,1,0)).normalize().multiplyScalar(handedness),
+            orientation:entry.object.quaternion.clone()
+          };
+        }
+      }
       if (entry.part.latchCover) {
         entry.coverService = toLocal(entry.object.parent,new Vector3(entry.part.latchCover.serviceMm/1000,0,0));
       }
@@ -183,6 +212,7 @@ function prepare(gltf,data) {
     const drawerView = storage.getAttribute('aria-pressed') === 'true';
     const bearingOnly = bearingView.getAttribute('aria-pressed') === 'true';
     const transferOnly = transferView.getAttribute('aria-pressed') === 'true';
+    const service = !drawerView && !bearingOnly && !transferOnly ? phases[active-1].service : null;
     overlay.group.visible = transferOnly && !inspectPart.value;
     if (transferOnly) {
       const leg = data.transfer.legs[entryLeg.selectedIndex];
@@ -204,16 +234,27 @@ function prepare(gltf,data) {
     for (const entry of objects) {
       const {object,part,origin} = entry;
       const available = transferOnly ? isTransfer(part) : bearingOnly ? isBearing(part) : drawerView ? isStair(part) :
-        (bench ? benchIncludes(part,bench,active) : installedAt(part,active));
+        (bench ? benchIncludes(part,bench,active) : installedAt(part,active) || service?.marks.includes(part.id));
       object.visible = available && (!inspectPart.value || part.id === inspectPart.value)
+        && !service?.hidden.includes(part.id)
         && (!isolateRibs || ribInterfaces.has(part.id))
         && (!isolateCrown || ['crown-lid','crown-seats','crown-bolts'].includes(part.module));
       if (object.visible) lastVisible.push(object);
       object.position.copy(origin);
+      if (entry.turn) object.quaternion.copy(entry.turn.orientation);
       const currentPart = active === (bench ? part.bench : part.phase);
       const amount = drawerView || transferOnly || pieces && (!bench || separateBenchParts) && !currentPart ? 0 : fraction;
       object.position.addScaledVector(pieces ? entry.pieces : entry.group,amount);
-      if (!drawerView && coverFit && entry.coverService) {
+      if (service && serviceParts(service).includes(part.id)) {
+        const [a,b,t] = placementSegment(entry.serviceRoute,Number(placeProgress.value));
+        if (entry.turn) {
+          const {pivot,axis} = entry.turn;
+          const rotation = new Quaternion().setFromAxisAngle(axis,a.yaw+(b.yaw-a.yaw)*t);
+          object.position.sub(pivot).applyQuaternion(rotation).add(pivot);
+          object.quaternion.premultiply(rotation);
+        }
+        object.position.add(a.offset.clone().lerp(b.offset,t));
+      } else if (!drawerView && coverFit && entry.coverService) {
         object.position.addScaledVector(entry.coverService,1-Number(placeProgress.value)/100);
       } else if (!bench && !drawerView && phases[active-1].placement && part.phase === active) {
         object.position.add(placementOffset(entry.approach,Number(placeProgress.value)));
@@ -229,7 +270,7 @@ function prepare(gltf,data) {
         }
       }
     }
-    const placement = (!bench || coverFit) && !drawerView &&
+    const placement = (!bench || coverFit) && !drawerView && !bearingOnly && !transferOnly &&
       phases[active-1].placement && Number(placeProgress.value) < 100;
     const message = placement ? 'Illustrative placement in progress.'
       : drawerView ? `Side drawer preview · ${Math.round(data.drawerStroke*travel)} mm extension. Guards remain visible.`
@@ -247,9 +288,10 @@ function prepare(gltf,data) {
     if (!model || !focus.length || !focus[0]) return;
     const bounds = new Box3();
     if (introduced) {
+      const service = phases[step-1].service;
       for (const entry of objects) {
         if (!entry.object.visible ||
-            (phases[step-1].bench ? entry.part.bench : entry.part.phase) !== step) continue;
+            (service ? !serviceParts(service).includes(entry.part.id) : (phases[step-1].bench ? entry.part.bench : entry.part.phase) !== step)) continue;
         const current = new Box3().setFromObject(entry.object);
         bounds.union(current);
         if (phases[step-1].key === 'drawer-latch-cover' && entry.coverService) {
@@ -260,8 +302,9 @@ function prepare(gltf,data) {
           bounds.union(current.clone().translate(travel.multiplyScalar(progress-1)));
         } else if (phases[step-1].placement) {
           const parent = entry.object.parent;
-          const currentOffset = parent.localToWorld(placementOffset(entry.approach,Number(placeProgress.value)));
-          for (const point of entry.approach) {
+          const route = service ? entry.serviceRoute : entry.approach;
+          const currentOffset = parent.localToWorld(placementOffset(route,Number(placeProgress.value)));
+          for (const point of route) {
             const delta = parent.localToWorld(point.offset.clone()).sub(currentOffset);
             bounds.union(current.clone().translate(delta));
           }
@@ -368,10 +411,13 @@ function presentStock(data) {
   const stockByPart = new Map();
   let selectedBlank;
   const cutsByPart = new Map();
-  for (const [i,board] of data.boards.entries()) {
-    for (const cut of board) {
-      if (!cutsByPart.has(cut.part)) cutsByPart.set(cut.part,[]);
-      cutsByPart.get(cut.part).push(`${cut.id} · board ${i+1} · ${cut.length} mm`);
+  const seamRailBoards = data.seamRailBoards ?? [];
+  for (const [stock,boards] of [['2×4',data.boards],['4×4',seamRailBoards]]) {
+    for (const [i,board] of boards.entries()) {
+      for (const cut of board) {
+        if (!cutsByPart.has(cut.part)) cutsByPart.set(cut.part,[]);
+        cutsByPart.get(cut.part).push(`${cut.id} · ${stock} board ${i+1} · ${cut.length} mm`);
+      }
     }
   }
   const reasons = new Map();
@@ -469,6 +515,7 @@ function presentStock(data) {
     const removed = allParts.filter(part => part.removePhase === index && !phases[part.phase-1].inspection);
     const parts = allParts.filter(part => {
       if (part.name.includes('isolation pad')) return false;
+      if (step.service) return serviceParts(step.service).includes(part.id);
       if (step.bench === 'panel-pair') return step.fitParts.includes(part.id);
       if (step.bench === 'dryfit') return part.drawer===Number(drawerPicker.value) ||
         part.module==='tall' && part.case===cabinet && part.bench!==undefined;
@@ -478,7 +525,8 @@ function presentStock(data) {
     const body = byId('kit-phase-stock-items');
     body.replaceChildren();
     byId('kit-phase-stock-summary').textContent =
-      step.inspection ? `Clearance checks (${parts.length})`
+      step.service ? `Parts moved for service (${parts.length})`
+        : step.inspection ? `Clearance checks (${parts.length})`
         : removed.length ? `Temporary parts removed in this phase (${removed.length})`
         : `${['dryfit','panel-pair'].includes(step.bench) ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
     for (const part of removed) {
@@ -532,6 +580,9 @@ function presentStock(data) {
   const lengths = new Map();
   for (const {length} of cuts) lengths.set(length,(lengths.get(length) ?? 0)+1);
   byId('kit-lumber-summary').textContent = `${[...lengths].map(([length,count]) => `${count} cuts at ${units(length)}`).join(' · ')} from ${data.boards.length} nominal 8 ft boards for the frame, rail and trim.`;
+  if (seamRailBoards.length) {
+    byId('kit-lumber-summary').textContent += ` Seam rails add ${seamRailBoards.length} nominal 8 ft 4×4s, priced separately from the subtotal.`;
+  }
   for (const [i,board] of data.boards.entries()) {
     row(byId('kit-boards'),[`Board ${i+1}`,board.map(c => `${c.id} (${c.part}) · ${units(c.length)}`).join(', '),
       units(width-24-board.reduce((sum,c) => sum+c.length+4,0))]);
@@ -578,11 +629,13 @@ function updatePhase(selected = '', mode = 'assembly') {
   const number = Number(phase.value);
   const step = phases[number-1];
   cancelAnimationFrame(placementFrame);
-  placeProgress.value = '100';
+  if (step.service?.parts && mode === 'assembly') spread.value = '0';
+  placeProgress.value = step.service ? '0' : '100';
   const showCrownApproach = mode === 'assembly' && step.key === 'crown-fit';
   const showRoofApproach = mode === 'assembly' && Boolean(step.roofApproach);
   const showShoulderApproach = mode === 'assembly' && Boolean(step.panelApproach);
-  const placed = showCrownApproach || showRoofApproach || showShoulderApproach ? 'Seated' : '100%';
+  const placed = step.service ? step.panelApproach[0].label
+    : showCrownApproach || showRoofApproach || showShoulderApproach ? 'Seated' : '100%';
   byId('kit-placement-value').value = placed;
   if (showCrownApproach || showRoofApproach || showShoulderApproach) placeProgress.setAttribute('aria-valuetext',placed);
   else placeProgress.removeAttribute('aria-valuetext');
@@ -591,7 +644,8 @@ function updatePhase(selected = '', mode = 'assembly') {
   shoulderWaypoints.hidden = !showShoulderApproach;
   setPanelStops?.(showShoulderApproach ? step.panelApproach : []);
   byId('kit-install-preview').hidden = mode !== 'assembly' || !step.placement;
-  playPlacement.textContent = showRoofApproach || showShoulderApproach ? 'Play placement route' : 'Play placement';
+  playPlacement.textContent = step.service ? 'Play service route'
+    : showRoofApproach || showShoulderApproach ? 'Play placement route' : 'Play placement';
   byId('kit-placement-note').textContent = step.placementNote ?? (showShoulderApproach
     ? 'Use the stops in reverse to preview removal after releasing the fasteners.'
     : showRoofApproach
@@ -619,7 +673,9 @@ function updatePhase(selected = '', mode = 'assembly') {
   }
   inspectPart.replaceChildren(new Option('All visible parts',''));
   for (const part of allParts.filter(p => (mode === 'transfer' ? isTransfer(p) : mode === 'bearing' ? isBearing(p)
-    : mode === 'storage' ? isStair(p) : step.bench ? benchIncludes(p,step.bench,number) : installedAt(p,number)) && !p.name.includes('isolation pad'))) {
+    : mode === 'storage' ? isStair(p) : step.bench ? benchIncludes(p,step.bench,number)
+      : installedAt(p,number) || step.service?.marks.includes(p.id)) && !p.name.includes('isolation pad')
+    && !(mode === 'assembly' && step.service?.hidden.includes(p.id)))) {
     inspectPart.add(new Option(`${part.id} · ${part.name.split(' | ').at(-1)}`,part.id));
   }
   inspectPart.value = selected;
@@ -743,7 +799,8 @@ async function start() {
       } else if (step.key === 'crown-rib-fit') {
         focusPart(undefined,crownDetail.checked ? [-18,106] : [-35,40],true);
       } else if (step.detail) {
-        focusPart(undefined,step.stair ? [-67,73] : step.key === 'crown-bolts' ? [-35,100] : [-35,69],true);
+        const orbit = step.detailOrbit ?? (step.stair ? [-67,73] : step.key === 'crown-bolts' ? [-35,100] : [-35,69]);
+        focusPart(undefined,orbit,true);
       } else {
         model.setView({name:'overview',distanceScale:1+Number(spread.value)/400});
       }
