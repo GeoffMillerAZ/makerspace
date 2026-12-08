@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunar Lander build and materials review · Makerspace</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lander-kit.css?v=brace-walkthrough-037">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
+<script type="module" src="../assets/lander-kit.js?v=brace-walkthrough-037"></script>
+</head>
+<body id="kit-page" data-kit="lander-open-038.json">
+<a class="skip" href="#main">Skip to build review</a>
+<header class="topbar"><nav class="nav wrap" aria-label="Main"><a class="identity" href="../"><img src="../assets/mark.svg" alt="" width="38" height="38">Makerspace</a><div class="navlinks"><a href="./">Room model</a><a href="concepts.html">Concepts</a></div></nav></header>
+<main id="main" class="wrap">
+<header class="project-header"><div><p class="eyebrow">Playhouse / wider wall</p><h1>Lunar Lander build and materials review</h1><p>Compare the bench-assembled rear frame, fixed landing cubbies and recoverable plywood. This design review includes the full model and build sequence. Connections, temporary handling, physical dimensions and fabrication need field and engineering review.</p><p><a href="lander-open-037.html?step=review-assembled#assembly-heading">Return to the revision 037 build review ↗</a></p></div></header>
+<div class="kit-layout">
+<section class="viewer-panel" aria-labelledby="assembly-heading">
+<div class="viewer-top"><h2 id="assembly-heading">Assembly model</h2><span>REV 038 · INTEGRATED REVIEW</span></div>
+<div id="kit-stage" class="model-stage showing-section"><img id="kit-poster" src="../assets/concepts/lunar-command-lander-r03-studio.png" alt="Lunar Lander r03 concept render. The revised modules appear in the interactive model."></div>
+<div class="kit-controls">
+<label for="kit-room"><input id="kit-room" type="checkbox" disabled> Show room and furniture</label>
+<div class="kit-stepper" aria-label="Build phase navigation">
+<button class="view-button" id="kit-start" disabled>Start build</button>
+<button class="view-button" id="kit-prev-phase" disabled>Previous phase</button>
+<button class="view-button" id="kit-next-phase" disabled>Next phase</button>
+<output id="kit-phase-count" aria-live="polite"></output>
+</div>
+<label for="kit-phase">Construction phase <select id="kit-phase" disabled></select></label>
+<label for="kit-explode-mode">Explode <select id="kit-explode-mode" disabled><option value="phases">Assembly groups</option><option value="parts">Parts in current phase</option></select></label>
+<label for="kit-spread">Spread <input id="kit-spread" type="range" min="0" max="100" value="0" disabled> <output id="kit-percent" for="kit-spread">0%</output></label>
+<button class="view-button" id="kit-reset" disabled>Reset camera</button>
+<button class="view-button" id="kit-rear" disabled>Rear view</button>
+<button class="view-button" id="kit-bearing-view" aria-pressed="false" disabled>Show support path</button>
+<button class="view-button" id="kit-transfer-view" aria-pressed="false" disabled>Show cockpit entry</button>
+<button class="view-button" id="kit-storage" aria-pressed="false" disabled>Show stair drawers</button>
+</div>
+<div class="kit-controls" id="kit-install-preview" hidden>
+<label for="kit-crown-detail" id="kit-crown-detail-control" hidden><input id="kit-crown-detail" type="checkbox" checked> Isolate crown connection</label>
+<button class="view-button" id="kit-play-placement">Play placement</button>
+<label for="kit-placement">Placement progress <input id="kit-placement" type="range" min="0" max="100" value="100"><output id="kit-placement-value" for="kit-placement">100%</output></label>
+<div class="kit-stepper" id="kit-crown-waypoints" role="group" aria-label="Crown lid positions" hidden></div>
+<div class="kit-stepper" id="kit-roof-waypoints" role="group" aria-label="Canopy panel positions" hidden></div>
+<div class="kit-stepper" id="kit-shoulder-waypoints" role="group" aria-label="Shoulder skin positions" hidden></div>
+<span class="quiet" id="kit-placement-note">Illustrative placement. Check handling and clearance on site.</span>
+</div>
+<section class="kit-aisle" id="kit-entry-check" aria-label="Cockpit entry geometry" hidden>
+<div class="kit-controls">
+<label for="kit-entry-leg">Route segment <select id="kit-entry-leg"></select></label>
+<label for="kit-entry-width">Test footprint <select id="kit-entry-width"></select></label>
+</div>
+<p><output id="kit-entry-result" for="kit-entry-leg kit-entry-width" aria-live="polite"></output></p>
+<p class="quiet">The disk marks a position along the selected segment. Clearance is the tightest point along that whole segment over the modeled crouch height band. The route ends before turning into a seat.</p>
+<p>The widened entry uses a shallower rear return and shifts the first seat inward. Review the new return’s attachment with the guard design.</p>
+<p><a href="lander-mockup.html">Tape out the cockpit at floor level</a></p>
+</section>
+<div class="kit-controls kit-drawers">
+<label id="kit-pod-review" for="kit-pod-side" hidden>Pod on the bench <select id="kit-pod-side"><option value="light-pod-1">Port</option><option value="light-pod-2">Starboard</option></select></label>
+<label for="kit-drawer">Side drawer <select id="kit-drawer" disabled></select></label>
+<label for="kit-drawer-travel">Drawer extension <input id="kit-drawer-travel" type="range" min="0" max="100" value="0" disabled><output id="kit-drawer-value" for="kit-drawer-travel">0 mm</output></label>
+</div>
+<details class="kit-aisle" id="kit-aisle">
+<summary>Drawer aisle check</summary>
+<p>Measure across the aisle at the drawer, from the furthest point of its closed pull to the nearest banister or fixed obstruction. Use the shortest distance across the drawer width. Leave this blank to use the room model.</p>
+<label for="kit-measured-aisle">Closed aisle measured on site (mm)</label>
+<input id="kit-measured-aisle" type="number" inputmode="decimal" min="1" step="any" disabled>
+<div class="kit-aisle-bar" aria-hidden="true"><span id="kit-aisle-projection"></span></div>
+<p><output id="kit-aisle-clearance" for="kit-measured-aisle kit-drawer-travel" aria-live="polite"></output></p>
+<p><output id="kit-service-clearance" for="kit-measured-aisle kit-drawer" aria-live="polite"></output></p>
+<p class="quiet">Insertion and removal use the minimum travel for the modeled drawer body to clear the case. Allow extra space for hands, hardware release and handling. Measure the aisle along the whole stair run.</p>
+</details>
+<p id="section-help" class="hint">Drag to orbit. Scroll or pinch to zoom. Focus the model and use arrow keys to pan.</p>
+<p id="kit-status" class="viewer-note" role="status">Loading interactive model…</p>
+<noscript><p class="viewer-note">Enable JavaScript to inspect the assembly model and stock estimate.</p></noscript>
+</section>
+<aside class="side-section">
+<h2>Phase details</h2>
+<details class="kit-phase-stock" id="kit-build-sections"><summary>Jump to a build section</summary><ul><li><a id="jump-lower-base" href="?step=lower-base#assembly-heading">Stairs and landing</a></li><li><a id="jump-landing-cubby-backing-stair" href="?step=landing-cubby-backing-stair#assembly-heading">Fit the landing backing and cubby faces</a></li><li><a id="jump-fit-ll01" href="?step=fit-ll01#assembly-heading">Fit the stair-side landing cubby lip</a></li><li><a id="jump-fit-ll02" href="?step=fit-ll02#assembly-heading">Fit the wall-side landing cubby lip</a></li><li><a id="jump-bench-shared-wall-lower-backer" href="?step=bench-shared-wall-lower-backer#assembly-heading">Bench-fit the lower wall backer</a></li><li><a id="jump-bench-shared-wall-upper-backer" href="?step=bench-shared-wall-upper-backer#assembly-heading">Bench-fit the upper wall backer</a></li><li><a id="jump-shared-wall-splice" href="?step=shared-wall-splice#assembly-heading">Fit the stair-wall splice strap</a></li><li><a id="jump-landing-case-joint-review" href="?step=landing-case-joint-review#assembly-heading">Inspect the flush landing-to-cabinet joint</a></li><li><a id="jump-original-3" href="?step=original-3#assembly-heading">Floor protection and runners</a></li><li><a id="jump-bench-rear-frame-posts" href="?step=bench-rear-frame-posts#assembly-heading">Bench-assemble the rear frame</a></li><li><a id="jump-rear-beam-near" href="?step=rear-beam-near#assembly-heading">Seat the rear frame</a></li><li><a id="jump-lower-frame-setout" href="?step=lower-frame-setout#assembly-heading">Lower-frame checks and CNC seat layout</a></li><li><a id="jump-rear-permanent-restraint-check" href="?step=rear-permanent-restraint-check#assembly-heading">Check the rear restraint before raising the front posts</a></li><li><a id="jump-rear-brace-feet" href="?step=rear-brace-feet#assembly-heading">Fit the two front cross feet</a></li><li><a id="jump-front-post-side-brace" href="?step=front-post-side-brace#assembly-heading">Fit the room-side doorway diagonal</a></li><li><a id="jump-front-header" href="?step=front-header#assembly-heading">Front header and deck rails</a></li><li><a id="jump-stair-edge-deck-seats" href="?step=stair-edge-deck-seats#assembly-heading">First stair-edge hanger</a></li><li><a id="jump-deck-dock-rim" href="?step=deck-dock-rim#assembly-heading">Landing dock</a></li><li><a id="jump-deck-cassette-1" href="?step=deck-cassette-1#assembly-heading">Deck cassettes</a></li><li><a id="jump-deck-attachment-review" href="?step=deck-attachment-review#assembly-heading">Check permanent deck restraint before releasing the front fixtures</a></li><li><a id="jump-withdraw-front-diagonal" href="?step=withdraw-front-diagonal#assembly-heading">Begin removing the front fixtures</a></li><li><a id="jump-withdraw-front-raker-stair" href="?step=withdraw-front-raker-stair#assembly-heading">Remove temporary bracing</a></li><li><a id="jump-rear-frame-bench" href="?step=rear-frame-bench#assembly-heading">Cockpit assembly</a></li><li><a id="jump-front-frame-shoes" href="?step=front-frame-shoes#assembly-heading">Windshield shoes and ties</a></li><li><a id="jump-fit-uc01" href="?step=fit-uc01#assembly-heading">Fit the Stair 5 cubby lip</a></li><li><a id="jump-fit-uc02" href="?step=fit-uc02#assembly-heading">Fit the Stair 6 cubby lip</a></li><li><a id="jump-outboard-lower-saddles" href="?step=outboard-lower-saddles#assembly-heading">Guard saddle placement</a></li><li><a id="jump-stair-guards" href="?step=stair-guards#assembly-heading">Outboard guard supports</a></li><li><a id="jump-outboard-open-infill" href="?step=outboard-open-infill#assembly-heading">Slotted guard infill</a></li><li><a id="jump-review-lower-landing-cubbies" href="?step=review-lower-landing-cubbies#assembly-heading">Check both cubbies with the guard on</a></li><li><a id="jump-habitat-wall-returns" href="?step=habitat-wall-returns#assembly-heading">Habitat wall and panels</a></li><li><a id="jump-belly-cleats-1" href="?step=belly-cleats-1#assembly-heading">Cockpit underside panels</a></li><li><a id="jump-service-wall-tie-access" href="?step=service-wall-tie-access#assembly-heading">Wall-tie and splice service</a></li><li><a id="jump-service-shared-wall-splice" href="?step=service-shared-wall-splice#assembly-heading">Withdraw the stair-wall splice strap</a></li><li><a id="jump-review-assembled" href="?step=review-assembled#assembly-heading">Finished assembly</a></li></ul></details>
+<details class="kit-phase-stock" id="kit-erection-checkpoints"><summary>Assembly and brace release checkpoints</summary><ol><li><a href="?step=rear-permanent-restraint-check#assembly-heading">Check the rear restraint before raising the front posts</a><p>Confirm the two wall ties and backing, the rear splice, post retention and transfer through the runners. Keep the rear handling equipment engaged until this rear-only condition is approved and verified.</p></li><li><a href="?step=front-post-side-brace#assembly-heading">Fit the room-side doorway diagonal</a><p>Verify both front rakers are attached and the posts are plumb. Confirm the engineer-reviewed diagonal attachment on the room faces before the header lift.</p></li><li><a href="?step=deck-attachment-review#assembly-heading">Check permanent deck restraint before releasing the front fixtures</a><p>Confirm the installed deck, wall attachments and joints provide the required restraint for this stage. Mark where each fixture will be set down and check crew access around the runners.</p></li><li><a href="?step=withdraw-front-diagonal#assembly-heading">Begin removing the front fixtures</a><p>Withdraw the room-side diagonal first. Take out each front raker and cleat separately before the two cross feet.</p></li><li><a href="?step=withdraw-rear-brace-feet#assembly-heading">Withdraw the first cross foot</a><p>Wait until both front rakers are out.</p></li></ol></details>
+<p id="kit-phase-note"></p><details class="kit-phase-stock" id="kit-deck-cassette-guides"><summary>Deck cassette CNC references</summary><p>Drawings are full scale in millimetres. The front edge is at the top. The crosshairs mark candidate axes. Use for layout review only.</p><ul><li><a href="?step=deck-check-l205#assembly-heading">Check cassette 1 · L205</a> · <a href="lander-deck-marks-l205-033.svg" download>Download L205 SVG</a></li><li><a href="?step=deck-check-l206#assembly-heading">Check cassette 2 · L206</a> · <a href="lander-deck-marks-l206-033.svg" download>Download L206 SVG</a></li><li><a href="?step=deck-check-l207#assembly-heading">Check cassette 3 · L207</a> · <a href="lander-deck-marks-l207-033.svg" download>Download L207 SVG</a></li><li><a href="?step=deck-check-l208#assembly-heading">Check cassette 4 · L208</a> · <a href="lander-deck-marks-l208-033.svg" download>Download L208 SVG</a></li><li><a href="?step=deck-check-l209#assembly-heading">Check cassette 5 · L209</a> · <a href="lander-deck-marks-l209-033.svg" download>Download L209 SVG</a></li></ul><h3>Landing-side attachment options for L205</h3><ul><li><a href="?step=deck-l205-stair-edge-rail#assembly-heading">Compare attachment to the stair-edge rail</a> · <a href="lander-deck-l205-stair-edge-rail-033.svg" download>Download option SVG</a></li><li><a href="?step=deck-l205-landing-rim#assembly-heading">Compare attachment to the landing rim</a> · <a href="lander-deck-l205-landing-rim-033.svg" download>Download option SVG</a></li><li><a href="lander-deck-l205-access-033.json">Modeled tool clearance and edge distances</a></li></ul></details><details class="kit-phase-stock"><summary>Stair guard backing review</summary><p>The outboard saddles meet the fixed divider faces. Check the removable saddle connections and load transfer into the cases and wall restraint.</p><p>For the inboard shared wall, the first stair has the closest cleat spacing. The demand screen assumes the full reference load reaches one case and leaves load sharing open.</p><p><a href="?step=outboard-guard-backing-study#assembly-heading">View the backing zones</a> · <a href="lander-stair-guard-support-033.json">Read the clearance and demand results</a> · <a href="https://codes-conv.iccsafe.org/content/IRC2024V1.1/chapter-3-building-planning">IRC reference load</a></p></details>
+<p><a id="kit-deck-seat-guides" href="lander-deck-seat-setout-037.html">Deck rail CNC setup guides</a></p>
+<p><a href="lander-field-037.html">Print the room survey worksheet</a></p>
+<p id="kit-canopy-review" hidden><a href="lander-canopy.html">Review canopy fit and installation conflicts</a></p>
+<p id="kit-cradle-review" hidden><a href="lander-roof-fixtures.html">Open the matching CNC cradle setup</a></p>
+<p id="kit-case-review" hidden><a href="lander-bench.html#case-fixture">Open the original stair case setup and CNC story sticks</a></p>
+<label for="kit-part">Inspect a model part</label>
+<select id="kit-part" disabled><option value="">All visible parts</option></select>
+<p id="kit-part-note" class="quiet"></p>
+<details id="kit-phase-stock" class="kit-phase-stock" hidden>
+<summary id="kit-phase-stock-summary">Parts in this phase</summary>
+<p class="quiet">Select a part to inspect it or open its rough blank on the selected layout. Bench and installation steps reuse the same part IDs. Open hardware and fit decisions are shown beside the part.</p>
+<ul id="kit-phase-stock-items"></ul>
+</details>
+<h2>Using the wall-side space</h2>
+<p><a href="lander-setout.html">Mark and measure the model footprint in the room</a></p>
+<p>The habitat cabinet has its own back and returns that can be assembled before it goes against the wall. The revised cabin facets and extended floor use the depth behind the old shell. The cabinet back has a baseboard relief and a nominal 10 mm fitting gap to the modeled wall. Actual trim, spacers and wall ties depend on a field survey.</p>
+<h2>Using the stair volume</h2>
+<p id="kit-drawer-capacity"></p>
+<p>Every step above the first has side storage. Fixed cubbies use the upper bays in stairs 5 and 6 and both levels of the landing. Five pullouts stay in the build. The shared slotted wall closes the stair cases and lower habitat. The cockpit landing stays open. Measure the actual drawer aisle and have the landing, guards and cabinet supports reviewed together.</p>
+<details id="stair-tote-fit" open><summary>Try the upper cubbies with a cardboard tote</summary>
+<p>The model clears a 580 × 165 × 140 mm envelope, measured outside the tote. The tote reaches 580 mm into a 664 mm shelf and lifts out with the guard in place.</p>
+<p>Cut the solid lines, fold the dashed lines, and tape the four corners. Check the 100 mm scale before cutting. Use the gauge empty for the first trial.</p>
+<p>Keep the lower drawer closed. Lift the tote level, then pull straight until its back is outside the guard. Mark the farthest point it reaches and measure the space left to stand and carry it.</p>
+<p>Before building, tape the aisle-side face and the projection on the floor to see how much room that motion leaves beside the banister.</p>
+<div class="kit-table" tabindex="0" role="region" aria-label="Modeled tote travel"><table>
+<caption>Modeled tote travel</caption><thead><tr><th scope="col">Bay</th><th scope="col">Shelf above floor</th><th scope="col">Lift</th><th scope="col">Pull</th><th scope="col">Projection from lip</th></tr></thead><tbody><tr><th scope="row">Stair 5</th><td>432 mm</td><td>44 mm</td><td>690 mm</td><td>651 mm</td></tr><tr><th scope="row">Stair 6</th><td>519 mm</td><td>44 mm</td><td>690 mm</td><td>651 mm</td></tr></tbody></table></div>
+<p><a href="lander-stair-tote-037.svg" download>Download the full-size cardboard gauge (SVG)</a></p>
+</details>
+<h2>Protecting the hardwood</h2>
+<p>Start with a low-profile, tied base or load-spreading runners over a floor-compatible protection layer. Keep the walking surface at its current height if possible. The model shows two proposed runners occupying the original pad height. Each runner has three staggered plywood layers and a floor protection envelope. The seams stay clear of the upright footprints. Runner joints, contact pressure and protection material still need engineering and a field check.</p>
+<p>Evaluate restraint into verified wall framing first, without holes in the hardwood. The two blue envelopes in the beam phase span the modeled gap. Review access before the deck goes on. Their locations depend on the wall survey. The upstairs joists, wall framing and stair support need to be surveyed to confirm whether that works. A protective platform alone cannot prevent sliding or tipping. If the wall cannot provide adequate restraint, revisit the layout or use a ground-level design.</p>
+<p><a href="lander-connections.html">Review wall spacer details from the previous build</a></p>
+<h2>Assembly and a future move</h2>
+<p><a href="lander-transport.html">Review carry sizes from the previous build</a></p>
+<p><a id="kit-download-assembly" href="../assets/models/lunar-lander-assembly-038.glb" download>Download the revised assembly (GLB)</a> · <a href="lander-kit.html">Compare the previous build review</a></p>
+<p>The file contains the assembled landing and rear-frame study with named parts for CAD review. The room and the interactive build controls stay in the viewer. Member sizes and machining remain provisional.</p>
+<p>Keep the stair cases, floor cassettes and cockpit trim removable. Use accessible, designed mechanical connections between major modules. Permanently joined smaller cases can still travel as units. Label matched parts and document the reversal order. Check the stair and door route against each finished module before committing to its size.</p>
+<h2>Light pod construction</h2>
+<p><a href="?step=pods-bench#assembly-heading">See the six CNC layers on the bench</a>. The rings and bezel can be painted separately. The removable front insert stays accessible for later lighting work. Each pod uses one backing profile and five rings with an 84 mm opening around a 72 mm insert envelope.</p>
+<p><a href="lander-pod-profiles.svg" download>Download the two full-scale CNC profiles</a>. These are flat reference contours. Set final holes, toolpaths and retention after selecting the light and hardware.</p>
+<h2>Guided assembly</h2>
+<p><a href="lander-bench.html">Earlier Stair 3 bench trial</a> · <a href="lander-bench.html#case-fixture">Stair case setup and CNC story sticks</a> · <a href="lander-bench.html#drawer-fixture">Drawer alignment fixture</a></p>
+<p>Use numbered CNC templates to locate frame members and keep modules square. Pocket screws are candidates for cabinet assembly. Size the deck and stair joints separately and pick rated brackets and their specified fasteners where the design calls for them.</p>
+</aside>
+</div>
+<section class="kit-section" aria-labelledby="plywood-heading">
+<h2 id="plywood-heading">Plywood sheets</h2>
+<p>Rectangular rough blanks surround the modeled parts. The layouts use 4 × 8 ft stock, 12 mm edge clearance and 8 mm between blanks. Shaded profiles show the outer envelope of planar pieces where available. Known cutouts are shown where modeled. Dashed blanks reserve stock for pieces needing a planned split. Final profiles, grain, seams and machining are still open.</p>
+<p id="kit-packing"></p><details id="kit-stock-recovery" open><summary>Recovered plywood from canopy openings</summary><p>Keep the center cutout when routing each source aperture. The secondary layouts show the usable rectangle within both sides of the opening. Check grain, condition, cutter clearance and hold-down on the actual recovered stock before reducing the purchase quantity.</p><div class="kit-table" tabindex="0" role="region" aria-label="Recovered plywood layouts"><table><caption>Secondary blanks by source panel</caption><thead><tr><th scope="col">Panel</th><th scope="col">Core</th><th scope="col">Stock and part IDs</th><th scope="col">Layout</th></tr></thead><tbody><tr><th scope="row"><a href="?sheet=3#plywood-heading">L157 · sheet 3</a></th><td>610 × 190 mm</td><td>P470 (CS22), P478 (SP12)</td><td><a href="lander-038-recovery-L157-cut.svg" aria-label="L157 cut layout">Cut</a> · <a href="lander-038-recovery-L157-paint.svg" aria-label="L157 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=6#plywood-heading">L151 · sheet 6</a></th><td>1110 × 600 mm</td><td>P381 (C01)</td><td><a href="lander-038-recovery-L151-cut.svg" aria-label="L151 cut layout">Cut</a> · <a href="lander-038-recovery-L151-paint.svg" aria-label="L151 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=7#plywood-heading">L153 · sheet 7</a></th><td>600 × 220 mm</td><td>P230 (M039), P483 (OP04), P416 (CCP1)</td><td><a href="lander-038-recovery-L153-cut.svg" aria-label="L153 cut layout">Cut</a> · <a href="lander-038-recovery-L153-paint.svg" aria-label="L153 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=8#plywood-heading">L150 · sheet 8</a></th><td>1010 × 590 mm</td><td>P050 (L104), P005 (L005)</td><td><a href="lander-038-recovery-L150-cut.svg" aria-label="L150 cut layout">Cut</a> · <a href="lander-038-recovery-L150-paint.svg" aria-label="L150 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=9#plywood-heading">L174 · sheet 9</a></th><td>570 × 220 mm</td><td>P500 (FP03)</td><td><a href="lander-038-recovery-L174-cut.svg" aria-label="L174 cut layout">Cut</a> · <a href="lander-038-recovery-L174-paint.svg" aria-label="L174 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=10#plywood-heading">L173 · sheet 10</a></th><td>590 × 230 mm</td><td>P469 (CS21), P151 (L221), P153 (L221), P479 (SP21)</td><td><a href="lander-038-recovery-L173-cut.svg" aria-label="L173 cut layout">Cut</a> · <a href="lander-038-recovery-L173-paint.svg" aria-label="L173 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=14#plywood-heading">L175 · sheet 14</a></th><td>590 × 240 mm</td><td>P467 (CS11), P156 (L222), LG01 (LG01), P480 (SP22)</td><td><a href="lander-038-recovery-L175-cut.svg" aria-label="L175 cut layout">Cut</a> · <a href="lander-038-recovery-L175-paint.svg" aria-label="L175 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=15#plywood-heading">L172 · sheet 15</a></th><td>580 × 210 mm</td><td>P008 (L009)</td><td><a href="lander-038-recovery-L172-cut.svg" aria-label="L172 cut layout">Cut</a> · <a href="lander-038-recovery-L172-paint.svg" aria-label="L172 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=17#plywood-heading">L152 · sheet 17</a></th><td>560 × 210 mm</td><td>P291 (M124)</td><td><a href="lander-038-recovery-L152-cut.svg" aria-label="L152 cut layout">Cut</a> · <a href="lander-038-recovery-L152-paint.svg" aria-label="L152 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=17#plywood-heading">L156 · sheet 17</a></th><td>570 × 180 mm</td><td>P468 (CS12)</td><td><a href="lander-038-recovery-L156-cut.svg" aria-label="L156 cut layout">Cut</a> · <a href="lander-038-recovery-L156-paint.svg" aria-label="L156 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=19#plywood-heading">L155 · sheet 19</a></th><td>590 × 140 mm</td><td>P413 (CC06), P150 (L221), P516 (OS06), P159 (L222), P477 (SP11)</td><td><a href="lander-038-recovery-L155-cut.svg" aria-label="L155 cut layout">Cut</a> · <a href="lander-038-recovery-L155-paint.svg" aria-label="L155 paint layout">Paint</a></td></tr><tr><th scope="row"><a href="?sheet=20#plywood-heading">L154 · sheet 20</a></th><td>560 × 130 mm</td><td>P411 (CC04)</td><td><a href="lander-038-recovery-L154-cut.svg" aria-label="L154 cut layout">Cut</a> · <a href="lander-038-recovery-L154-paint.svg" aria-label="L154 paint layout">Paint</a></td></tr></tbody></table></div></details><details><summary>Full-size bench register references</summary><p>Check the print scale and use approved fasteners and tooling.</p><ul><li><a href="lander-038-cleat-2.svg" download>Stair 2 cleat register</a></li><li><a href="lander-038-cleat-3.svg" download>Stair 3 cleat register</a></li><li><a href="lander-038-cleat-4.svg" download>Stair 4 cleat register</a></li></ul></details><details id="kit-paint-mask-downloads"><summary>Full-scale paint masks</summary><p>Verify the 100 mm scale. Use the dashed panel edges to align the masks at the seams.</p><ul><li><a href="lander-037-lunar-paint-sand-port-front.svg" download>Sand port front</a></li><li><a href="lander-037-lunar-paint-terracotta-port-front.svg" download>Terracotta port front</a></li><li><a href="lander-037-lunar-paint-navy-port-front.svg" download>Navy port front</a></li><li><a href="lander-037-lunar-paint-sand-starboard-front.svg" download>Sand starboard front</a></li><li><a href="lander-037-lunar-paint-terracotta-starboard-front.svg" download>Terracotta starboard front</a></li><li><a href="lander-037-lunar-paint-navy-starboard-front.svg" download>Navy starboard front</a></li><li><a href="lander-037-lunar-paint-sand-starboard-side.svg" download>Sand starboard side</a></li><li><a href="lander-037-lunar-paint-terracotta-starboard-side.svg" download>Terracotta starboard side</a></li><li><a href="lander-037-lunar-paint-navy-starboard-side.svg" download>Navy starboard side</a></li></ul></details><details id="kit-landing-profile-downloads"><summary>Landing cubby face profiles</summary><p>Full-scale reference contours on the grain-aligned sheets. Review actual stock, corner treatment and approved connections before preparing toolpaths.</p><ul><li><a href="lander-landing-037-sheet-20.svg" download>Download landing cubby profiles</a></li></ul></details><p><a id="kit-material-register" href="lander-build-materials-038.csv" download>Download the material register (CSV)</a>. Sort by install phase, sheet, board or finish. The export uses the grain-aligned layout and includes candidate drawer hardware quantities and open material allowances. Confirm the hardware on the <a href="lander-bench.html#slide-fit">drawer bench trial</a>. Dimensions are rough stock or model allowances.</p><p><a href="?sheet=4&amp;offcut=1#plywood-heading">View the guide offcut on sheet 4</a>. Keep the 271 × 1195 mm strip for the <a href="lander-deck-seat-setout-037.html">deck rail CNC setup guides</a>. Turn the guide layout 90° to fit and check stock hold-down before cutting.</p>
+<div class="kit-stepper">
+<label for="kit-layout-mode">Blank orientation <select id="kit-layout-mode" disabled><option value="locked">Long direction along sheet grain</option><option value="rotate">Allow 90° rotation</option></select></label>
+<label for="kit-offcut"><input id="kit-offcut" type="checkbox" disabled> Show largest clear offcut</label>
+</div>
+<div id="kit-rotation-review" class="kit-phase-blanks" role="group" aria-label="Review rotated blanks" hidden></div>
+<p id="kit-offcut-note" class="quiet" hidden></p>
+<div class="kit-stepper" aria-label="Sheet navigation">
+<button class="view-button" id="kit-prev-sheet" disabled>Previous sheet</button>
+<label for="kit-sheet">Sheet <select id="kit-sheet" disabled></select></label>
+<button class="view-button" id="kit-next-sheet" disabled>Next sheet</button>
+<output id="kit-sheet-count" aria-live="polite"></output>
+<label for="kit-paint"><input id="kit-paint" type="checkbox" disabled> Paint colors</label>
+</div>
+<p id="kit-finish-help" hidden>Swatches are model finish references. Confirm paint samples and neutral internal faces before finishing.</p>
+<p id="kit-blank-selected" class="quiet" role="status"></p>
+<div id="kit-nest"></div>
+<div class="kit-table"><table><caption>Blanks on selected sheet</caption><thead><tr><th scope="col">Blank</th><th scope="col">Model part</th><th scope="col">Rough size</th><th id="kit-finish-heading" scope="col" hidden>Finish reference</th></tr></thead><tbody id="kit-panels"></tbody></table></div>
+</section>
+<section class="kit-section" aria-labelledby="lumber-heading">
+<h2 id="lumber-heading">Lumber and materials estimate</h2>
+<p id="kit-lumber-summary"></p>
+<div class="kit-table"><table><caption>Provisional 2×4 cuts by 8 ft board</caption><thead><tr><th scope="col">Board</th><th scope="col">Cuts</th><th scope="col">Offcut after trim and kerf</th></tr></thead><tbody id="kit-boards"></tbody></table></div>
+<div class="kit-prices">
+<label for="kit-price-heavy">¾ in plywood per sheet ($)<input id="kit-price-heavy" type="number" min="0" max="9999" step="0.01" value="50"></label>
+<label for="kit-price-light">½ in plywood per sheet ($)<input id="kit-price-light" type="number" min="0" max="9999" step="0.01" value="36"></label>
+<label for="kit-price-stud">8 ft 2×4 per board ($)<input id="kit-price-stud" type="number" min="0" max="9999" step="0.01" value="4"></label>
+
+<label for="kit-price-rail">8 ft 4×4 per board ($)<input id="kit-price-rail" type="number" min="0" max="9999" step="0.01"></label>
+</div>
+<h3>Candidate drawer hardware</h3>
+<div class="kit-prices">
+<label for="kit-price-slide">Slide pair ($)<input id="kit-price-slide" type="number" min="0" max="9999" step="0.01" value="9.65"></label>
+<label for="kit-price-latch">Latch assembly ($)<input id="kit-price-latch" type="number" min="0" max="9999" step="0.01" value="20.12"></label>
+</div>
+<p id="kit-priced-coverage">3 rail boards, 5 slide pairs and 5 latch assemblies.</p>
+<p id="kit-budget-breakdown"></p>
+<p><strong id="kit-cost" aria-live="polite"></strong></p>
+<p>Edit the USD unit prices to compare quotes. Leave a 4×4 or hardware price blank to omit that category. Plywood and 2×4 prices are planning allowances. The slide and latch defaults use retail examples. Price the approved 4×4 grade locally. Header and beam stock, bracing, other hardware, floor protection, splice strap, handling equipment, glazing, cushions, finish, electronics, tax and shipping are excluded. <a href="https://www.ircabinetsupply.com/collections/drawer-slides/products/accuride-2132-c20-side-mount-drawer-slide-20-zinc-c2132-c20">Slide price reference</a> · <a href="https://www.thetwistergroup.com/southco-flush-pull-latch-Tw-M1-63%20R24232">Latch price reference</a>.</p>
+<details><summary id="kit-held-summary">Items still to detail</summary><ul id="kit-held"></ul></details>
+</section>
+</main>
+<footer class="footer wrap"><a href="concepts.html?concept=lunar-command-lander&amp;variant=finished#viewer-heading">Back to Lunar Lander concept</a></footer>
+</body>
+</html>
