@@ -3032,6 +3032,14 @@
           "hex": "#d6dad5"
         }
       ],
+      "panelCut": {
+        "normal": [
+          -0.681322,
+          0.3640008,
+          -0.635062
+        ],
+        "offsetMm": -1061.761
+      },
       "wallFit": "crown",
       "bench": 51,
       "module": "roof"
@@ -3123,6 +3131,14 @@
           "hex": "#d6dad5"
         }
       ],
+      "panelCut": {
+        "normal": [
+          0.681322,
+          -0.3640008,
+          0.635062
+        ],
+        "offsetMm": 1063.761
+      },
       "wallFit": "cabin",
       "bench": 50,
       "module": "roof"
@@ -9716,11 +9732,11 @@
     },
     {
       "part": "L168",
-      "reason": "Aft taper: resolve the mating edge before cutting. See canopy seam review."
+      "reason": "Aft taper: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
     },
     {
       "part": "L163",
-      "reason": "Aft taper: resolve the mating edge before cutting. See canopy seam review."
+      "reason": "Aft taper: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
     },
     {
       "part": "L169",
@@ -9732,19 +9748,19 @@
     },
     {
       "part": "L170",
-      "reason": "Port access edge: verify backing, trim and actual stock on the square-cut joint. See canopy seam review."
+      "reason": "Port access edge: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
     },
     {
       "part": "L165",
-      "reason": "Port access edge: verify backing, trim and actual stock on the square-cut joint. See canopy seam review."
+      "reason": "Port access edge: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
     },
     {
       "part": "L171",
-      "reason": "Port front wing: verify backing, trim and actual stock on the square-cut joint. See canopy seam review."
+      "reason": "Port front wing: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
     },
     {
       "part": "L166",
-      "reason": "Port front wing: verify backing, trim and actual stock on the square-cut joint. See canopy seam review."
+      "reason": "Port front wing: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
     }
   ],
   "podGeometry": {

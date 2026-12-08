@@ -1,6 +1,6 @@
 import {BufferGeometry,Float32BufferAttribute,Vector3} from 'three';
 
-// Keep the part on the positive side of its square cut plane and close the cut face.
+// Keep the part on the positive side of the cut plane and close the cut face.
 export function trimPanel(geometry,{normal,offsetMm}) {
   const axis = new Vector3().fromArray(normal);
   const offset = offsetMm/1000;
