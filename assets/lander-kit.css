@@ -44,3 +44,5 @@
 #coupon-preview{max-width:320px}
 #fit-coupon .kit-controls{padding-inline:0}
 #fit-coupon input{width:90px}
+
+#kit-rotation-review[hidden]{display:none}

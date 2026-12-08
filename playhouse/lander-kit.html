@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunar Lander build review · Makerspace</title>
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/lander-kit.css?v=wall-spacer-study">
+<link rel="stylesheet" href="../assets/lander-kit.css?v=plywood-orientation">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
-<script type="module" src="../assets/lander-kit.js?v=wall-spacer-study"></script>
+<script type="module" src="../assets/lander-kit.js?v=plywood-orientation"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to build review</a>
@@ -107,6 +107,7 @@
 <label for="kit-layout-mode">Blank orientation <select id="kit-layout-mode" disabled><option value="locked">Long direction along sheet grain</option><option value="rotate">Allow 90° rotation</option></select></label>
 <label for="kit-offcut"><input id="kit-offcut" type="checkbox" disabled> Show largest clear offcut</label>
 </div>
+<div id="kit-rotation-review" class="kit-phase-blanks" role="group" aria-label="Review rotated blanks" hidden></div>
 <p id="kit-offcut-note" class="quiet" hidden></p>
 <div class="kit-stepper" aria-label="Sheet navigation">
 <button class="view-button" id="kit-prev-sheet" disabled>Previous sheet</button>

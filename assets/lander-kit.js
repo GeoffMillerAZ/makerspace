@@ -290,8 +290,11 @@ function presentStock(data) {
   const [width,height] = data.sheetSize;
   const layoutMode = byId('kit-layout-mode');
   const offcut = byId('kit-offcut');
+  const rotationReview = byId('kit-rotation-review');
   const oldCount = data.shelfBaseline.reduce((sum,row) => sum+row.count,0);
   const plan = () => layoutMode.value === 'locked' ? data.grainSheets : data.sheets;
+  const rotated = data.sheets.flatMap((item,index) => item.panels
+    .filter(part=>part.rotated).map(blank=>({blank,index})));
   const stockByPart = new Map();
   let selectedBlank;
   const cutsByPart = new Map();
@@ -321,7 +324,7 @@ function presentStock(data) {
     sheet.selectedIndex = same >= 0 ? same : Math.min(selected,sheet.length-1);
   }
   byId('kit-packing').textContent =
-    `${data.grainSheets.length} sheets with blank long directions aligned, ${data.sheets.length} if 90° rotation is allowed, versus ${oldCount} with the same blanks packed in rows. Verify each part’s intended grain and face before fabrication.`;
+    `${data.grainSheets.length} sheets with all blanks aligned or ${data.sheets.length} sheets with ${rotated.length} blanks turned 90°. The same blanks take ${oldCount} sheets in rows. Verify the grain and face before fabrication.`;
   listSheets();
   function renderSheet() {
     const item = plan()[Number(sheet.value)];
@@ -376,6 +379,14 @@ function presentStock(data) {
     renderSheet();
     byId('plywood-heading').scrollIntoView({block:'start'});
     sheet.focus({preventScroll:true});
+  }
+  for (const {blank,index} of rotated) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'view-button';
+    button.textContent = `${blank.id} · sheet ${index+1}`;
+    button.addEventListener('click',()=>jumpToBlank(blank,index));
+    rotationReview.append(button);
   }
   renderPhaseStock = () => {
     const index = Number(phase.value);
@@ -454,6 +465,7 @@ function presentStock(data) {
   }
   for (const input of inputs) input.addEventListener('input',price);
   layoutMode.addEventListener('change',() => {
+    rotationReview.hidden = layoutMode.value !== 'rotate' || !rotated.length;
     listSheets();
     renderSheet();
     price();
