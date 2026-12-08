@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 from check import ROOT, SITE, check, glb_info
+from sync_page import sync_page
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('source', type=Path)
@@ -40,5 +41,6 @@ shutil.copyfile(a.source, destination)
 data['revisions'].append(row)
 data['latest'] = a.id
 manifest.write_text(json.dumps(data, indent=2) + '\n')
+sync_page()
 check()
 print(f'Added {a.id}. Review it locally, then commit and run npm run publish.')

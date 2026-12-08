@@ -38,12 +38,14 @@ class Links(HTMLParser):
         self.ids = set()
         self.labels = set()
         self.controls = []
+        self.elements = {}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if 'id' in a:
             assert a['id'] not in self.ids, 'Duplicate HTML id'
             self.ids.add(a['id'])
+            self.elements[a['id']] = a
         if tag == 'label' and 'for' in a:
             self.labels.add(a['for'])
         if tag in ('input', 'select'):
@@ -101,6 +103,11 @@ def check():
         assert r['geometry'] == f"{info['triangles']:,} triangles", 'Incorrect geometry count'
         ids.add(r['id']); nums.add(r['number']); models.add(p)
     assert manifest['latest'] in ids
+    latest = next(r for r in manifest['revisions'] if r['id'] == manifest['latest'])
+    page = Links()
+    page.feed((SITE / 'playhouse/index.html').read_text())
+    assert page.elements['room-model']['src'] == latest['model'], 'Static model fallback is stale'
+    assert page.elements['download-model']['href'] == latest['model'], 'Static model download is stale'
     if 'work' in manifest:
         w = manifest['work']
         assert w['phase'] in ('room-shell', 'furniture', 'layout')

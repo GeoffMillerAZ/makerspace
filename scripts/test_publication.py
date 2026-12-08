@@ -46,6 +46,7 @@ class PublicationChecks(unittest.TestCase):
         self.run_check(False)
 
     def test_new_revision_then_duplicate_refused(self):
+        initial_count = len(json.loads((self.root / 'site/playhouse/progress.json').read_text())['revisions'])
         cmd = ['python3', 'scripts/add_revision.py', 'site/assets/models/room-scan-001.glb',
                '--id', 'fixture-002', '--title', 'Test fixture', '--phase', 'room-shell',
                '--description', 'Synthetic publication workflow fixture, not reconstruction proof.',
@@ -54,7 +55,7 @@ class PublicationChecks(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         data = json.loads((self.root / 'site/playhouse/progress.json').read_text())
         self.assertEqual(data['latest'], 'fixture-002')
-        self.assertEqual(len(data['revisions']), 2)
+        self.assertEqual(len(data['revisions']), initial_count + 1)
         self.run_check(True)
         r = subprocess.run(cmd, cwd=self.root, capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)

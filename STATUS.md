@@ -20,13 +20,19 @@
 
 ## Playhouse model
 
-- Complete: scan downloaded, structural archive inspection and integrity checks.
-- Published: original textured scan, revision scan-001. It contains fused
-  furniture and clutter. It is not a cleaned reconstruction.
-- Planned, not implemented: clean architecture, repaired doors/trim, separate furniture
-  including the bunk-bed/playhouse, temporary mattress removal, proposed couch/window
-  and TV-wall playhouse layout, texture reprojection and closet-passage study.
-- A2 in progress on the remote MacBook: source inspection and clean architectural
-  reconstruction, followed by A3 movable furniture. Blender and transferred source
-  digests are verified. No cleaned revision has been accepted or published yet.
-- Physical measurements, structural suitability and fabrication qualification remain open.
+- A1 complete: source archives survived the crash and all 40 received artifact
+  digests match the remote checksum manifest.
+- A2 accepted for provisional review: clean architecture with the stair void, guard,
+  bedroom/closet separation, doors, windows and trim. Independent source/render review
+  and triangle probes passed 55 void rays, 8 floor controls and 9 TV-wall probes.
+- A2 room-only revision shell-002 is being published. Original scan-001 is preserved.
+- A3 modeled and in correction: separate furniture assemblies, bunk-bed/playhouse and
+  permanent mattresses retained, temporary loose floor mattress/clutter omitted.
+  Independent review found F1 empty GLB proposal scene, F2 missing second bedroom
+  dresser and F3 plant leaf/wall overlap. Remote corrections are active.
+- Recreated neutral materials are used. Photographic texture reprojection has not
+  been implemented. Native proposed couch/window arrangement is a separate study.
+- Playhouse design and closet passage remain planned. No new wall opening is modeled.
+- Dimensions, closet east boundary, door swings, short guard return and hidden stair
+  geometry remain provisional. Ceilings, lower floor and the full bath are outside
+  this cutaway. Verify physical dimensions and structure before fabrication.
