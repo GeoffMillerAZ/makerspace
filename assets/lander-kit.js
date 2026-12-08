@@ -517,7 +517,7 @@ function presentStock(data) {
   const cuts = data.boards.flat();
   const lengths = new Map();
   for (const {length} of cuts) lengths.set(length,(lengths.get(length) ?? 0)+1);
-  byId('kit-lumber-summary').textContent = `${[...lengths].map(([length,count]) => `${count} cuts at ${units(length)}`).join(' · ')} from ${data.boards.length} nominal 8 ft boards. Uprights and the two aft roof posts.`;
+  byId('kit-lumber-summary').textContent = `${[...lengths].map(([length,count]) => `${count} cuts at ${units(length)}`).join(' · ')} from ${data.boards.length} nominal 8 ft boards for the frame, rail and trim.`;
   for (const [i,board] of data.boards.entries()) {
     row(byId('kit-boards'),[`Board ${i+1}`,board.map(c => `${c.id} (${c.part}) · ${units(c.length)}`).join(', '),
       units(width-24-board.reduce((sum,c) => sum+c.length+4,0))]);
