@@ -435,7 +435,13 @@ async function start() {
   byId('kit-drawer-capacity').textContent = `${drawers.length} modeled drawer envelopes provide about ${Math.round(capacity)} L of combined nominal interior volume. This is a spatial estimate before hardware, corner relief and fit tolerances.`;
   uprightSection = data.uprightSectionMm;
   phases.forEach(({name},index) => phase.add(new Option(`${index+1} · ${name}`,index+1)));
-  phase.value = String(phases.length);
+  const query = new URLSearchParams(location.search);
+  const requested = Number(query.get('phase'));
+  phase.value = String(Number.isInteger(requested) && requested >= 1 && requested <= phases.length
+    ? requested : phases.length);
+  if (drawers.some(drawer => drawer.id === Number(query.get('drawer')))) {
+    drawerPicker.value = String(Number(query.get('drawer')));
+  }
   const renderSheet = presentStock(data);
   try {
     model = await openSection(stage,`../assets/models/${data.source}`,abort.signal,{
