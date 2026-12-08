@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=canopy-upper-corner-008';
+import {buildLanderGeometry} from './lander-geometry.js?v=crown-lid-009';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -45,6 +45,7 @@ function benchIncludes(part,mode,active) {
   if (!part.bench || part.bench > active) return false;
   const drawer = Number(drawerPicker.value);
   const cabinet = drawers.find(item => item.id === drawer)?.case;
+  if (mode === 'crown-lid') return part.module === mode;
   if (mode === 'pods') return part.module === podPicker.value;
   if (mode === 'drawers') return part.drawer === drawer;
   if (mode === 'tall') return part.module === 'tall' && part.case === cabinet;
@@ -110,6 +111,7 @@ function prepare(gltf,data) {
   const overlay = transferOverlay(assembly,data.transfer);
   const assemblyCenter = new Box3().setFromObject(assembly).getCenter(new Vector3());
   const groups = new Map();
+  const crownLift = data.parts.find(part=>part.lid).lid.placementMm/1000;
   for (const entry of objects) {
     const id = entry.part.drawer ? `drawer-${entry.part.drawer}` : entry.part.case ? `case-${entry.part.case}` : entry.part.module ?? `phase-${entry.part.phase}`;
     if (!groups.has(id)) groups.set(id,[]);
@@ -128,7 +130,8 @@ function prepare(gltf,data) {
       entry.pieces = toLocal(entry.object.parent,movement);
       entry.group = toLocal(entry.object.parent,outward);
       const drawer = data.drawers.find(item => item.id === entry.part.drawer);
-      const approach = drawer ? [-drawer.serviceTravelMm/1000,0,0]
+      const approach = entry.part.module === 'crown-lid' ? [0,crownLift,0]
+        : drawer ? [-drawer.serviceTravelMm/1000,0,0]
         : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
       entry.approach = toLocal(entry.object.parent,new Vector3(...approach));
       entry.travel = toLocal(entry.object.parent,new Vector3(-data.drawerStroke/1000,0,0));

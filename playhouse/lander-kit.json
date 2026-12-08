@@ -485,11 +485,20 @@
       "detail": true
     },
     {
-      "key": "crown-fit",
-      "name": "Set the crown cap",
-      "note": "Place the top cap over the raised sides. Verify that the lift and tool access are possible below the actual ceiling.",
-      "bench": null,
+      "key": "crown-lid-bench",
+      "name": "Bench \u00b7 Assemble the flat crown lid",
+      "note": "Dry-fit the two backing strips under the inset lid. Check the flat outline before bringing the assembly overhead.",
+      "bench": "crown-lid",
       "placement": false,
+      "stair": false,
+      "detail": false
+    },
+    {
+      "key": "crown-fit",
+      "name": "Lower the flat crown lid",
+      "note": "Lower the lid and backing strips together from 20 mm above the seated position. Check actual access above the crown and design its restraint from below.",
+      "bench": null,
+      "placement": true,
       "stair": false,
       "detail": true
     },
@@ -1426,7 +1435,7 @@
       "id": "L042",
       "node": 457,
       "name": "ART | atlas star inlay 1",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1438,7 +1447,7 @@
       "id": "L043",
       "node": 458,
       "name": "ART | atlas star inlay 2",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1450,7 +1459,7 @@
       "id": "L044",
       "node": 459,
       "name": "ART | atlas star inlay 3",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1462,7 +1471,7 @@
       "id": "L045",
       "node": 460,
       "name": "ART | atlas star inlay 4",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1474,7 +1483,7 @@
       "id": "L046",
       "node": 461,
       "name": "ART | atlas star inlay 5",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1486,7 +1495,7 @@
       "id": "L047",
       "node": 462,
       "name": "ART | center atlas engraved moon",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Lunar",
@@ -1498,7 +1507,7 @@
       "id": "L048",
       "node": 463,
       "name": "ART | flight data inlaid line 1.1",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1511,7 +1520,7 @@
       "id": "L049",
       "node": 464,
       "name": "ART | flight data inlaid line 1.2",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1524,7 +1533,7 @@
       "id": "L050",
       "node": 465,
       "name": "ART | flight data inlaid line 1.3",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1537,7 +1546,7 @@
       "id": "L051",
       "node": 466,
       "name": "ART | flight data inlaid line 1.4",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1550,7 +1559,7 @@
       "id": "L052",
       "node": 467,
       "name": "ART | flight data inlaid line 2.1",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1563,7 +1572,7 @@
       "id": "L053",
       "node": 468,
       "name": "ART | flight data inlaid line 2.2",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1576,7 +1585,7 @@
       "id": "L054",
       "node": 469,
       "name": "ART | flight data inlaid line 2.3",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1589,7 +1598,7 @@
       "id": "L055",
       "node": 470,
       "name": "ART | flight data inlaid line 2.4",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1602,7 +1611,7 @@
       "id": "L056",
       "node": 471,
       "name": "ART | lander ceiling amber practical 1",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Warm light",
@@ -1614,7 +1623,7 @@
       "id": "L057",
       "node": 472,
       "name": "ART | lander ceiling amber practical 2",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Warm light",
@@ -1626,7 +1635,7 @@
       "id": "L058",
       "node": 473,
       "name": "ART | lander ceiling amber practical 3",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Warm light",
@@ -1638,7 +1647,7 @@
       "id": "L059",
       "node": 474,
       "name": "ART | lander ceiling amber practical 4",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Warm light",
@@ -1650,7 +1659,7 @@
       "id": "L060",
       "node": 475,
       "name": "ART | lander den lintel amber light",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Warm light",
@@ -1667,7 +1676,7 @@
       "id": "L061",
       "node": 476,
       "name": "ART | lander nose name",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ivory",
@@ -1679,7 +1688,7 @@
       "id": "L062",
       "node": 477,
       "name": "ART | lander recessed nose nameplate",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Navy",
@@ -1691,7 +1700,7 @@
       "id": "L063",
       "node": 478,
       "name": "ART | lander station identification",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ivory",
@@ -1703,7 +1712,7 @@
       "id": "L066",
       "node": 481,
       "name": "ART | landing shoulder cyan status inlay 1",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1715,7 +1724,7 @@
       "id": "L067",
       "node": 482,
       "name": "ART | landing shoulder cyan status inlay 2",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1727,7 +1736,7 @@
       "id": "L068",
       "node": 483,
       "name": "ART | moon mare inlay one",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Sand",
@@ -1739,7 +1748,7 @@
       "id": "L069",
       "node": 484,
       "name": "ART | moon mare inlay two",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Sandlight",
@@ -1751,7 +1760,7 @@
       "id": "L070",
       "node": 485,
       "name": "ART | shareable console indicator 1",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1763,7 +1772,7 @@
       "id": "L071",
       "node": 486,
       "name": "ART | shareable console indicator 2",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Warm light",
@@ -1775,7 +1784,7 @@
       "id": "L072",
       "node": 487,
       "name": "ART | shareable console indicator 3",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1787,7 +1796,7 @@
       "id": "L073",
       "node": 488,
       "name": "ART | shareable console indicator 4",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Signal red",
@@ -1799,7 +1808,7 @@
       "id": "L074",
       "node": 489,
       "name": "ART | shareable console indicator 5",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ice",
@@ -1811,7 +1820,7 @@
       "id": "L075",
       "node": 493,
       "name": "ART | station lower layered lunar rubble 1",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Sand",
@@ -1828,7 +1837,7 @@
       "id": "L076",
       "node": 494,
       "name": "ART | station lower layered lunar rubble 2",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Terracotta",
@@ -1845,7 +1854,7 @@
       "id": "L077",
       "node": 495,
       "name": "ART | station lower layered lunar rubble 3",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Navy",
@@ -1862,7 +1871,7 @@
       "id": "L078",
       "node": 496,
       "name": "ART | station port stray moon ridge 1",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Sand",
@@ -1879,7 +1888,7 @@
       "id": "L079",
       "node": 497,
       "name": "ART | station port stray moon ridge 2",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Terracotta",
@@ -1896,7 +1905,7 @@
       "id": "L080",
       "node": 498,
       "name": "ART | station port stray moon ridge 3",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Navy",
@@ -1913,7 +1922,7 @@
       "id": "L081",
       "node": 499,
       "name": "ART | station starboard side strata 1",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Sand",
@@ -1925,7 +1934,7 @@
       "id": "L082",
       "node": 500,
       "name": "ART | station starboard side strata 2",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Terracotta",
@@ -1937,7 +1946,7 @@
       "id": "L083",
       "node": 501,
       "name": "ART | station starboard side strata 3",
-      "phase": 58,
+      "phase": 59,
       "finishes": [
         {
           "name": "Navy",
@@ -2106,17 +2115,59 @@
     {
       "id": "L096",
       "node": 515,
-      "name": "CLADDING | closed observatory structural envelope crown",
-      "phase": 54,
+      "name": "CLADDING | Inset flat crown lid",
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
           "hex": "#2e445b"
         }
       ],
-      "wallFit": "cabin",
-      "bench": 51,
-      "module": "roof"
+      "lid": {
+        "outlineMm": [
+          [
+            1564.68,
+            268.43
+          ],
+          [
+            2658.28,
+            268.43
+          ],
+          [
+            2777.97,
+            377.79
+          ],
+          [
+            2794.97,
+            765.98
+          ],
+          [
+            2682.26,
+            899.58
+          ],
+          [
+            2516.78,
+            968.68
+          ],
+          [
+            1792.38,
+            968.68
+          ],
+          [
+            1642.8,
+            901.11
+          ],
+          [
+            1568.49,
+            776.95
+          ]
+        ],
+        "lowerMm": 2634,
+        "thicknessMm": 18,
+        "placementMm": 20
+      },
+      "module": "crown-lid",
+      "bench": 54
     },
     {
       "id": "L097",
@@ -2563,7 +2614,7 @@
       "id": "L130",
       "node": 550,
       "name": "CLADDING | observatory seam batten 2",
-      "phase": 55,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -2578,7 +2629,7 @@
       "id": "L131",
       "node": 551,
       "name": "CLADDING | observatory seam batten 3",
-      "phase": 55,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -2593,7 +2644,7 @@
       "id": "L132",
       "node": 552,
       "name": "CLADDING | observatory seam batten 4",
-      "phase": 55,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -2608,7 +2659,7 @@
       "id": "L133",
       "node": 553,
       "name": "CLADDING | observatory seam batten 5",
-      "phase": 55,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -2623,7 +2674,7 @@
       "id": "L134",
       "node": 554,
       "name": "CLADDING | observatory seam batten 6",
-      "phase": 55,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -2638,7 +2689,7 @@
       "id": "L135",
       "node": 555,
       "name": "CLADDING | observatory seam batten 7",
-      "phase": 55,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -2653,7 +2704,7 @@
       "id": "L136",
       "node": 556,
       "name": "CLADDING | observatory seam batten 8",
-      "phase": 55,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -2668,7 +2719,7 @@
       "id": "L137",
       "node": 557,
       "name": "CLADDING | observatory seam batten 9",
-      "phase": 55,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -2683,7 +2734,7 @@
       "id": "L138",
       "node": 558,
       "name": "CLADDING | observatory seam batten 10",
-      "phase": 55,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -3870,7 +3921,7 @@
       "id": "L217",
       "node": 639,
       "name": "STORAGE_INTERIOR | aft shared lunar star atlas mounting plate",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Navy",
@@ -3883,7 +3934,7 @@
       "id": "L218",
       "node": 640,
       "name": "STORAGE_INTERIOR | bayside book and sample cargo cabinet",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Pale birch",
@@ -3895,7 +3946,7 @@
       "id": "L219",
       "node": 641,
       "name": "STORAGE_INTERIOR | cargo matching machined pull 1",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Brass",
@@ -3907,7 +3958,7 @@
       "id": "L220",
       "node": 642,
       "name": "STORAGE_INTERIOR | cargo matching machined pull 2",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Brass",
@@ -3919,7 +3970,7 @@
       "id": "L221",
       "node": 643,
       "name": "STORAGE_INTERIOR | cargo matching removable tray 1",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3931,7 +3982,7 @@
       "id": "L222",
       "node": 644,
       "name": "STORAGE_INTERIOR | cargo matching removable tray 2",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3943,7 +3994,7 @@
       "id": "L223",
       "node": 645,
       "name": "STORAGE_INTERIOR | lander aft flight data chart 1",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Blue gray",
@@ -3956,7 +4007,7 @@
       "id": "L224",
       "node": 646,
       "name": "STORAGE_INTERIOR | lander aft flight data chart 2",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Blue gray",
@@ -3969,7 +4020,7 @@
       "id": "L225",
       "node": 647,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 1",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Navy",
@@ -3981,7 +4032,7 @@
       "id": "L226",
       "node": 648,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 2",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Navy",
@@ -3993,7 +4044,7 @@
       "id": "L227",
       "node": 649,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 3",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Navy",
@@ -4005,7 +4056,7 @@
       "id": "L228",
       "node": 650,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 4",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Navy",
@@ -4017,7 +4068,7 @@
       "id": "L229",
       "node": 651,
       "name": "STORAGE_INTERIOR | Lander port game controls dark case",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Oxidized",
@@ -4029,7 +4080,7 @@
       "id": "L230",
       "node": 652,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick knob",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Sienna",
@@ -4041,7 +4092,7 @@
       "id": "L231",
       "node": 653,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick pedestal",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Graphite",
@@ -4053,7 +4104,7 @@
       "id": "L232",
       "node": 654,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick shaft",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Steel",
@@ -4065,7 +4116,7 @@
       "id": "L233",
       "node": 655,
       "name": "STORAGE_INTERIOR | Lander port game controls separate removable top",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ink",
@@ -4077,7 +4128,7 @@
       "id": "L234",
       "node": 656,
       "name": "STORAGE_INTERIOR | Lander port game controls separate unplugged service enclosure",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -4089,7 +4140,7 @@
       "id": "L235",
       "node": 657,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 1",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -4101,7 +4152,7 @@
       "id": "L236",
       "node": 658,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 2",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Warm light",
@@ -4113,7 +4164,7 @@
       "id": "L237",
       "node": 659,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 3",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Signal red",
@@ -4125,7 +4176,7 @@
       "id": "L238",
       "node": 660,
       "name": "STORAGE_INTERIOR | Lander starboard game controls dark case",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Oxidized",
@@ -4137,7 +4188,7 @@
       "id": "L239",
       "node": 661,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick knob",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Sienna",
@@ -4149,7 +4200,7 @@
       "id": "L240",
       "node": 662,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick pedestal",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Graphite",
@@ -4161,7 +4212,7 @@
       "id": "L241",
       "node": 663,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick shaft",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Steel",
@@ -4173,7 +4224,7 @@
       "id": "L242",
       "node": 664,
       "name": "STORAGE_INTERIOR | Lander starboard game controls separate removable top",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ink",
@@ -4185,7 +4236,7 @@
       "id": "L243",
       "node": 665,
       "name": "STORAGE_INTERIOR | Lander starboard game controls separate unplugged service enclosure",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -4197,7 +4248,7 @@
       "id": "L244",
       "node": 666,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 1",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -4209,7 +4260,7 @@
       "id": "L245",
       "node": 667,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 2",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Warm light",
@@ -4221,7 +4272,7 @@
       "id": "L246",
       "node": 668,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 3",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Signal red",
@@ -4233,7 +4284,7 @@
       "id": "L247",
       "node": 669,
       "name": "STORAGE_INTERIOR | loose standard back pillow 1",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Seat green",
@@ -4250,7 +4301,7 @@
       "id": "L248",
       "node": 670,
       "name": "STORAGE_INTERIOR | loose standard back pillow 2",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Cream",
@@ -4262,7 +4313,7 @@
       "id": "L249",
       "node": 671,
       "name": "STORAGE_INTERIOR | pretend kitchen basin",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4274,7 +4325,7 @@
       "id": "L250",
       "node": 672,
       "name": "STORAGE_INTERIOR | pretend kitchen brushed sink rim",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Steel",
@@ -4286,7 +4337,7 @@
       "id": "L251",
       "node": 673,
       "name": "STORAGE_INTERIOR | reading bench integrated toy box",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4298,7 +4349,7 @@
       "id": "L252",
       "node": 674,
       "name": "STORAGE_INTERIOR | reading bench separately purchased soft pad",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Pad",
@@ -4310,7 +4361,7 @@
       "id": "L253",
       "node": 675,
       "name": "STORAGE_INTERIOR | reading nook finished pillow",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Sienna",
@@ -4322,7 +4373,7 @@
       "id": "L254",
       "node": 676,
       "name": "STORAGE_INTERIOR | reading nook geometry book 1",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Navy",
@@ -4334,7 +4385,7 @@
       "id": "L255",
       "node": 677,
       "name": "STORAGE_INTERIOR | reading nook geometry book 2",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Sienna",
@@ -4346,7 +4397,7 @@
       "id": "L256",
       "node": 678,
       "name": "STORAGE_INTERIOR | reading nook geometry book 3",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Ivory",
@@ -4358,7 +4409,7 @@
       "id": "L257",
       "node": 679,
       "name": "STORAGE_INTERIOR | reading nook geometry book 4",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Teal",
@@ -4370,7 +4421,7 @@
       "id": "L258",
       "node": 680,
       "name": "STORAGE_INTERIOR | reading nook removable shelf",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4382,7 +4433,7 @@
       "id": "L259",
       "node": 681,
       "name": "STORAGE_INTERIOR | ready-made nominal cover and pad 1",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Seat green",
@@ -4399,7 +4450,7 @@
       "id": "L260",
       "node": 682,
       "name": "STORAGE_INTERIOR | ready-made nominal cover and pad 2",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Pad",
@@ -4411,7 +4462,7 @@
       "id": "L261",
       "node": 683,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 1",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4423,7 +4474,7 @@
       "id": "L262",
       "node": 684,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 2",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4435,7 +4486,7 @@
       "id": "L263",
       "node": 685,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 3",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4447,7 +4498,7 @@
       "id": "L264",
       "node": 686,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 4",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4459,7 +4510,7 @@
       "id": "L265",
       "node": 687,
       "name": "STORAGE_INTERIOR | science and pretend-home service surface",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4471,7 +4522,7 @@
       "id": "L266",
       "node": 688,
       "name": "STORAGE_INTERIOR | separate cushion seat cassette 1",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4488,7 +4539,7 @@
       "id": "L267",
       "node": 689,
       "name": "STORAGE_INTERIOR | separate cushion seat cassette 2",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4500,7 +4551,7 @@
       "id": "L268",
       "node": 690,
       "name": "STORAGE_INTERIOR | separate pretend science sample 1",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Teal",
@@ -4512,7 +4563,7 @@
       "id": "L269",
       "node": 691,
       "name": "STORAGE_INTERIOR | separate pretend science sample 2",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Cream",
@@ -4524,7 +4575,7 @@
       "id": "L270",
       "node": 692,
       "name": "STORAGE_INTERIOR | separate pretend science sample 3",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Terracotta",
@@ -4536,7 +4587,7 @@
       "id": "L271",
       "node": 693,
       "name": "STORAGE_INTERIOR | service worktop end-standard 1",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Birch",
@@ -4548,7 +4599,7 @@
       "id": "L272",
       "node": 694,
       "name": "STORAGE_INTERIOR | service worktop end-standard 2",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Birch",
@@ -4560,7 +4611,7 @@
       "id": "L273",
       "node": 695,
       "name": "STORAGE_INTERIOR | shared angular command instrument chassis",
-      "phase": 57,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -4572,7 +4623,7 @@
       "id": "L274",
       "node": 696,
       "name": "STORAGE_INTERIOR | shared bridge instrument mullion",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Birch",
@@ -4584,7 +4635,7 @@
       "id": "L275",
       "node": 697,
       "name": "STORAGE_INTERIOR | shelf for figures and samples",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Birch",
@@ -4596,7 +4647,7 @@
       "id": "L276",
       "node": 698,
       "name": "STORAGE_INTERIOR | short faucet prop",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Steel",
@@ -4608,7 +4659,7 @@
       "id": "L277",
       "node": 699,
       "name": "STORAGE_INTERIOR | single pretend cooktop",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4620,7 +4671,7 @@
       "id": "L278",
       "node": 700,
       "name": "STORAGE_INTERIOR | warm birch sealed aft liner",
-      "phase": 56,
+      "phase": 57,
       "finishes": [
         {
           "name": "Birch",
@@ -8854,7 +8905,7 @@
     },
     {
       "id": "C01",
-      "phase": 56,
+      "phase": 57,
       "name": "Fixed workbench cabinet back",
       "finishes": [
         {
@@ -8875,8 +8926,58 @@
       ]
     },
     {
+      "id": "K01",
+      "phase": 55,
+      "name": "Crown lid backing strip 1",
+      "module": "crown-lid",
+      "box": {
+        "center": [
+          2175,
+          2625,
+          -520
+        ],
+        "size": [
+          990,
+          18,
+          38
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Warm birch",
+          "hex": "#b79265"
+        }
+      ],
+      "bench": 54
+    },
+    {
+      "id": "K02",
+      "phase": 55,
+      "name": "Crown lid backing strip 2",
+      "module": "crown-lid",
+      "box": {
+        "center": [
+          2175,
+          2625,
+          -754
+        ],
+        "size": [
+          990,
+          18,
+          38
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Warm birch",
+          "hex": "#b79265"
+        }
+      ],
+      "bench": 54
+    },
+    {
       "id": "N02",
-      "phase": 60,
+      "phase": 61,
       "name": "Port light pod \u00b7 Backing plate",
       "module": "light-pod-1",
       "pod": {
@@ -8894,11 +8995,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N03",
-      "phase": 61,
+      "phase": 62,
       "name": "Port light pod \u00b7 Inner spacer 1",
       "module": "light-pod-1",
       "pod": {
@@ -8916,11 +9017,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N04",
-      "phase": 61,
+      "phase": 62,
       "name": "Port light pod \u00b7 Inner spacer 2",
       "module": "light-pod-1",
       "pod": {
@@ -8938,11 +9039,11 @@
           "hex": "#586b7a"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N05",
-      "phase": 61,
+      "phase": 62,
       "name": "Port light pod \u00b7 Inner spacer 3",
       "module": "light-pod-1",
       "pod": {
@@ -8960,11 +9061,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N06",
-      "phase": 61,
+      "phase": 62,
       "name": "Port light pod \u00b7 Ivory collar",
       "module": "light-pod-1",
       "pod": {
@@ -8982,11 +9083,11 @@
           "hex": "#e3dcc9"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N07",
-      "phase": 62,
+      "phase": 63,
       "name": "Port light pod \u00b7 Removable bezel",
       "module": "light-pod-1",
       "pod": {
@@ -9004,11 +9105,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N08",
-      "phase": 63,
+      "phase": 64,
       "name": "Port light pod \u00b7 removable insert envelope",
       "module": "light-pod-1",
       "pod": {
@@ -9028,7 +9129,7 @@
     },
     {
       "id": "N09",
-      "phase": 60,
+      "phase": 61,
       "name": "Starboard light pod \u00b7 Backing plate",
       "module": "light-pod-2",
       "pod": {
@@ -9046,11 +9147,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N10",
-      "phase": 61,
+      "phase": 62,
       "name": "Starboard light pod \u00b7 Inner spacer 1",
       "module": "light-pod-2",
       "pod": {
@@ -9068,11 +9169,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N11",
-      "phase": 61,
+      "phase": 62,
       "name": "Starboard light pod \u00b7 Inner spacer 2",
       "module": "light-pod-2",
       "pod": {
@@ -9090,11 +9191,11 @@
           "hex": "#586b7a"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N12",
-      "phase": 61,
+      "phase": 62,
       "name": "Starboard light pod \u00b7 Inner spacer 3",
       "module": "light-pod-2",
       "pod": {
@@ -9112,11 +9213,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N13",
-      "phase": 61,
+      "phase": 62,
       "name": "Starboard light pod \u00b7 Ivory collar",
       "module": "light-pod-2",
       "pod": {
@@ -9134,11 +9235,11 @@
           "hex": "#e3dcc9"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N14",
-      "phase": 62,
+      "phase": 63,
       "name": "Starboard light pod \u00b7 Removable bezel",
       "module": "light-pod-2",
       "pod": {
@@ -9156,11 +9257,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 59
+      "bench": 60
     },
     {
       "id": "N15",
-      "phase": 63,
+      "phase": 64,
       "name": "Starboard light pod \u00b7 removable insert envelope",
       "module": "light-pod-2",
       "pod": {
@@ -9371,6 +9472,10 @@
     {
       "part": "L074",
       "reason": "Finish, graphic or lighting allowance"
+    },
+    {
+      "part": "L096",
+      "reason": "Verify crown support from inside, actual ceiling and insertion access."
     },
     {
       "part": "L102",
@@ -10604,13 +10709,41 @@
           ],
           "x": 2207,
           "y": 12
+        },
+        {
+          "id": "P208",
+          "part": "M011",
+          "stock": "threeQuarter",
+          "w": 212,
+          "h": 116,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              206,
+              0
+            ],
+            [
+              206,
+              110
+            ],
+            [
+              0,
+              110
+            ]
+          ],
+          "x": 2207,
+          "y": 212
         }
       ],
       "offcut": {
         "x": 2207,
-        "y": 212,
+        "y": 336,
         "w": 219,
-        "h": 530
+        "h": 406
       }
     },
     {
@@ -11534,269 +11667,6 @@
       "stock": "threeQuarter",
       "panels": [
         {
-          "id": "P043",
-          "part": "L096",
-          "stock": "threeQuarter",
-          "w": 1261,
-          "h": 731,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              509.7
-            ],
-            [
-              17.1,
-              119.9
-            ],
-            [
-              17.5,
-              117.5
-            ],
-            [
-              18.8,
-              115.2
-            ],
-            [
-              140.7,
-              3.2
-            ],
-            [
-              142.9,
-              1.7
-            ],
-            [
-              145.6,
-              0.5
-            ],
-            [
-              148.1,
-              0.0
-            ],
-            [
-              1250.4,
-              0.0
-            ],
-            [
-              1252.4,
-              0.8
-            ],
-            [
-              1253.8,
-              3.0
-            ],
-            [
-              1254.4,
-              6.0
-            ],
-            [
-              1254.4,
-              6.5
-            ],
-            [
-              1250.5,
-              519.9
-            ],
-            [
-              1250.2,
-              522.3
-            ],
-            [
-              1249.4,
-              525.0
-            ],
-            [
-              1248.4,
-              527.3
-            ],
-            [
-              1174.6,
-              650.6
-            ],
-            [
-              1173.1,
-              652.5
-            ],
-            [
-              1171.0,
-              654.4
-            ],
-            [
-              1168.9,
-              655.7
-            ],
-            [
-              1017.2,
-              724.2
-            ],
-            [
-              287.8,
-              724.2
-            ],
-            [
-              117.4,
-              653.1
-            ],
-            [
-              2.4,
-              516.8
-            ],
-            [
-              1.2,
-              514.7
-            ],
-            [
-              0.3,
-              512.1
-            ]
-          ],
-          "x": 12,
-          "y": 12
-        },
-        {
-          "id": "P199",
-          "part": "M002",
-          "stock": "threeQuarter",
-          "w": 974,
-          "h": 866,
-          "split": false,
-          "outline": [
-            [
-              0,
-              0
-            ],
-            [
-              968,
-              0
-            ],
-            [
-              968,
-              860
-            ],
-            [
-              0,
-              860
-            ]
-          ],
-          "x": 1281,
-          "y": 12
-        },
-        {
-          "id": "P049",
-          "part": "L103",
-          "stock": "threeQuarter",
-          "w": 2305,
-          "h": 316,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              307.7
-            ],
-            [
-              0.3,
-              306.3
-            ],
-            [
-              139.4,
-              2.7
-            ],
-            [
-              140.4,
-              1.3
-            ],
-            [
-              141.9,
-              0.3
-            ],
-            [
-              143.6,
-              0.0
-            ],
-            [
-              2115.0,
-              0.0
-            ],
-            [
-              2116.8,
-              0.3
-            ],
-            [
-              2118.5,
-              1.2
-            ],
-            [
-              2119.6,
-              2.6
-            ],
-            [
-              2298.4,
-              306.4
-            ],
-            [
-              2298.9,
-              307.8
-            ],
-            [
-              2298.4,
-              308.8
-            ],
-            [
-              2296.9,
-              309.0
-            ],
-            [
-              2.1,
-              309.0
-            ],
-            [
-              0.6,
-              308.7
-            ]
-          ],
-          "x": 12,
-          "y": 886
-        },
-        {
-          "id": "P206",
-          "part": "M009",
-          "stock": "threeQuarter",
-          "w": 670,
-          "h": 116,
-          "split": false,
-          "outline": [
-            [
-              0,
-              0
-            ],
-            [
-              664,
-              0
-            ],
-            [
-              664,
-              110
-            ],
-            [
-              0,
-              110
-            ]
-          ],
-          "x": 12,
-          "y": 751
-        }
-      ],
-      "offcut": {
-        "x": 2263,
-        "y": 12,
-        "w": 163,
-        "h": 866
-      }
-    },
-    {
-      "stock": "threeQuarter",
-      "panels": [
-        {
           "id": "P096",
           "part": "L150",
           "stock": "threeQuarter",
@@ -11986,6 +11856,197 @@
         "y": 12,
         "w": 89,
         "h": 874
+      }
+    },
+    {
+      "stock": "threeQuarter",
+      "panels": [
+        {
+          "id": "P043",
+          "part": "L096",
+          "stock": "threeQuarter",
+          "w": 1237,
+          "h": 707,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1093.6000000000001,
+              0.0
+            ],
+            [
+              1213.2899999999997,
+              109.36000000000001
+            ],
+            [
+              1230.2899999999997,
+              497.55
+            ],
+            [
+              1117.5800000000002,
+              631.1500000000001
+            ],
+            [
+              952.1000000000001,
+              700.25
+            ],
+            [
+              227.70000000000005,
+              700.25
+            ],
+            [
+              78.11999999999989,
+              632.6800000000001
+            ],
+            [
+              3.8099999999999454,
+              508.52000000000004
+            ]
+          ],
+          "x": 12,
+          "y": 12
+        },
+        {
+          "id": "P199",
+          "part": "M002",
+          "stock": "threeQuarter",
+          "w": 974,
+          "h": 866,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              968,
+              0
+            ],
+            [
+              968,
+              860
+            ],
+            [
+              0,
+              860
+            ]
+          ],
+          "x": 1257,
+          "y": 12
+        },
+        {
+          "id": "P049",
+          "part": "L103",
+          "stock": "threeQuarter",
+          "w": 2305,
+          "h": 316,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              307.7
+            ],
+            [
+              0.3,
+              306.3
+            ],
+            [
+              139.4,
+              2.7
+            ],
+            [
+              140.4,
+              1.3
+            ],
+            [
+              141.9,
+              0.3
+            ],
+            [
+              143.6,
+              0.0
+            ],
+            [
+              2115.0,
+              0.0
+            ],
+            [
+              2116.8,
+              0.3
+            ],
+            [
+              2118.5,
+              1.2
+            ],
+            [
+              2119.6,
+              2.6
+            ],
+            [
+              2298.4,
+              306.4
+            ],
+            [
+              2298.9,
+              307.8
+            ],
+            [
+              2298.4,
+              308.8
+            ],
+            [
+              2296.9,
+              309.0
+            ],
+            [
+              2.1,
+              309.0
+            ],
+            [
+              0.6,
+              308.7
+            ]
+          ],
+          "x": 12,
+          "y": 886
+        },
+        {
+          "id": "P189",
+          "part": "R122",
+          "stock": "threeQuarter",
+          "w": 1206,
+          "h": 146,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              1200,
+              0
+            ],
+            [
+              1200,
+              140
+            ],
+            [
+              0,
+              140
+            ]
+          ],
+          "x": 12,
+          "y": 727
+        }
+      ],
+      "offcut": {
+        "x": 2239,
+        "y": 12,
+        "w": 187,
+        "h": 866
       }
     },
     {
@@ -12366,13 +12427,89 @@
           ],
           "x": 12,
           "y": 1151
+        },
+        {
+          "id": "P122",
+          "part": "L179",
+          "stock": "threeQuarter",
+          "w": 678,
+          "h": 50,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              39.2
+            ],
+            [
+              0.1,
+              37.3
+            ],
+            [
+              10.8,
+              3.7
+            ],
+            [
+              11.8,
+              1.8
+            ],
+            [
+              13.7,
+              0.5
+            ],
+            [
+              15.8,
+              0.0
+            ],
+            [
+              650.0,
+              0.0
+            ],
+            [
+              652.2,
+              0.4
+            ],
+            [
+              654.2,
+              1.7
+            ],
+            [
+              655.5,
+              3.6
+            ],
+            [
+              671.4,
+              40.4
+            ],
+            [
+              671.7,
+              42.3
+            ],
+            [
+              670.9,
+              43.6
+            ],
+            [
+              669.0,
+              44.0
+            ],
+            [
+              2.8,
+              41.0
+            ],
+            [
+              1.0,
+              40.5
+            ]
+          ],
+          "x": 1072,
+          "y": 1151
         }
       ],
       "offcut": {
-        "x": 1072,
-        "y": 1151,
-        "w": 1354,
-        "h": 56
+        "x": 2327,
+        "y": 810,
+        "w": 99,
+        "h": 397
       }
     },
     {
@@ -12996,82 +13133,6 @@
           "y": 505
         },
         {
-          "id": "P046",
-          "part": "L099",
-          "stock": "threeQuarter",
-          "w": 1058,
-          "h": 89,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              3.0
-            ],
-            [
-              0.4,
-              1.5
-            ],
-            [
-              1.5,
-              0.4
-            ],
-            [
-              3.0,
-              0.0
-            ],
-            [
-              1049.0,
-              0.0
-            ],
-            [
-              1050.5,
-              0.4
-            ],
-            [
-              1051.6,
-              1.5
-            ],
-            [
-              1052.0,
-              3.0
-            ],
-            [
-              1052.0,
-              80.0
-            ],
-            [
-              1051.6,
-              81.5
-            ],
-            [
-              1050.5,
-              82.6
-            ],
-            [
-              1049.0,
-              83.0
-            ],
-            [
-              3.0,
-              83.0
-            ],
-            [
-              1.5,
-              82.6
-            ],
-            [
-              0.4,
-              81.5
-            ],
-            [
-              0.0,
-              80.0
-            ]
-          ],
-          "x": 1292,
-          "y": 1109
-        },
-        {
           "id": "P304",
           "part": "FR2",
           "stock": "threeQuarter",
@@ -13104,7 +13165,7 @@
         "x": 2316,
         "y": 12,
         "w": 110,
-        "h": 1089
+        "h": 1195
       }
     },
     {
@@ -13623,13 +13684,33 @@
           "y": 848
         },
         {
+          "id": "P152",
+          "part": "L221",
+          "stock": "threeQuarter",
+          "w": 171,
+          "h": 36,
+          "split": false,
+          "x": 1051,
+          "y": 1170
+        },
+        {
+          "id": "P153",
+          "part": "L221",
+          "stock": "threeQuarter",
+          "w": 171,
+          "h": 36,
+          "split": false,
+          "x": 1230,
+          "y": 1170
+        },
+        {
           "id": "P158",
           "part": "L222",
           "stock": "threeQuarter",
           "w": 171,
           "h": 36,
           "split": false,
-          "x": 1051,
+          "x": 1409,
           "y": 1170
         },
         {
@@ -13639,7 +13720,7 @@
           "w": 171,
           "h": 36,
           "split": false,
-          "x": 1230,
+          "x": 1588,
           "y": 1170
         }
       ],
@@ -14104,23 +14185,13 @@
           ],
           "x": 690,
           "y": 1081
-        },
-        {
-          "id": "P181",
-          "part": "L267",
-          "stock": "threeQuarter",
-          "w": 639,
-          "h": 76,
-          "split": false,
-          "x": 1763,
-          "y": 1081
         }
       ],
       "offcut": {
         "x": 2300,
         "y": 12,
         "w": 126,
-        "h": 1061
+        "h": 1195
       }
     },
     {
@@ -15024,8 +15095,8 @@
           "y": 376
         },
         {
-          "id": "P154",
-          "part": "L222",
+          "id": "P149",
+          "part": "L221",
           "stock": "threeQuarter",
           "w": 343,
           "h": 171,
@@ -15034,7 +15105,7 @@
           "y": 1032
         },
         {
-          "id": "P155",
+          "id": "P154",
           "part": "L222",
           "stock": "threeQuarter",
           "w": 343,
@@ -15433,76 +15504,28 @@
           "y": 880
         },
         {
-          "id": "P122",
-          "part": "L179",
+          "id": "P311",
+          "part": "K02",
           "stock": "threeQuarter",
-          "w": 678,
-          "h": 50,
+          "w": 996,
+          "h": 44,
           "split": false,
           "outline": [
             [
-              0.0,
-              39.2
+              0,
+              0
             ],
             [
-              0.1,
-              37.3
+              990,
+              0
             ],
             [
-              10.8,
-              3.7
+              990,
+              38
             ],
             [
-              11.8,
-              1.8
-            ],
-            [
-              13.7,
-              0.5
-            ],
-            [
-              15.8,
-              0.0
-            ],
-            [
-              650.0,
-              0.0
-            ],
-            [
-              652.2,
-              0.4
-            ],
-            [
-              654.2,
-              1.7
-            ],
-            [
-              655.5,
-              3.6
-            ],
-            [
-              671.4,
-              40.4
-            ],
-            [
-              671.7,
-              42.3
-            ],
-            [
-              670.9,
-              43.6
-            ],
-            [
-              669.0,
-              44.0
-            ],
-            [
-              2.8,
-              41.0
-            ],
-            [
-              1.0,
-              40.5
+              0,
+              38
             ]
           ],
           "x": 1271,
@@ -15510,10 +15533,10 @@
         }
       ],
       "offcut": {
-        "x": 1958,
-        "y": 1104,
-        "w": 468,
-        "h": 103
+        "x": 2373,
+        "y": 740,
+        "w": 53,
+        "h": 467
       }
     },
     {
@@ -16408,6 +16431,34 @@
           "split": false,
           "x": 12,
           "y": 1131
+        },
+        {
+          "id": "P310",
+          "part": "K01",
+          "stock": "threeQuarter",
+          "w": 996,
+          "h": 44,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              990,
+              0
+            ],
+            [
+              990,
+              38
+            ],
+            [
+              0,
+              38
+            ]
+          ],
+          "x": 660,
+          "y": 1158
         }
       ],
       "offcut": {
@@ -17624,34 +17675,6 @@
           "y": 334
         },
         {
-          "id": "P189",
-          "part": "R122",
-          "stock": "threeQuarter",
-          "w": 1206,
-          "h": 146,
-          "split": false,
-          "outline": [
-            [
-              0,
-              0
-            ],
-            [
-              1200,
-              0
-            ],
-            [
-              1200,
-              140
-            ],
-            [
-              0,
-              140
-            ]
-          ],
-          "x": 12,
-          "y": 860
-        },
-        {
           "id": "P195",
           "part": "R222",
           "stock": "threeQuarter",
@@ -17677,7 +17700,7 @@
             ]
           ],
           "x": 12,
-          "y": 1014
+          "y": 860
         },
         {
           "id": "P203",
@@ -17898,6 +17921,34 @@
           "y": 673
         },
         {
+          "id": "P197",
+          "part": "R232",
+          "stock": "threeQuarter",
+          "w": 786,
+          "h": 146,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              780,
+              0
+            ],
+            [
+              780,
+              140
+            ],
+            [
+              0,
+              140
+            ]
+          ],
+          "x": 12,
+          "y": 1014
+        },
+        {
           "id": "P059",
           "part": "L114",
           "stock": "threeQuarter",
@@ -17974,177 +18025,103 @@
           "y": 12
         },
         {
+          "id": "P109",
+          "part": "L166",
+          "stock": "threeQuarter",
+          "w": 344,
+          "h": 185,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              7.8
+            ],
+            [
+              0.3,
+              6.3
+            ],
+            [
+              1.3,
+              5.2
+            ],
+            [
+              2.7,
+              4.7
+            ],
+            [
+              318.8,
+              0.0
+            ],
+            [
+              320.4,
+              0.4
+            ],
+            [
+              321.5,
+              1.5
+            ],
+            [
+              322.1,
+              2.9
+            ],
+            [
+              337.2,
+              175.6
+            ],
+            [
+              336.9,
+              177.1
+            ],
+            [
+              335.9,
+              178.0
+            ],
+            [
+              334.5,
+              178.1
+            ],
+            [
+              13.2,
+              125.4
+            ],
+            [
+              11.7,
+              124.8
+            ],
+            [
+              10.5,
+              123.5
+            ],
+            [
+              10.0,
+              121.9
+            ]
+          ],
+          "x": 806,
+          "y": 1014
+        },
+        {
+          "id": "P155",
+          "part": "L222",
+          "stock": "threeQuarter",
+          "w": 343,
+          "h": 171,
+          "split": false,
+          "x": 1922,
+          "y": 1030
+        },
+        {
           "id": "P177",
           "part": "L267",
           "stock": "threeQuarter",
           "w": 640,
           "h": 76,
           "split": false,
-          "x": 1226,
+          "x": 1158,
           "y": 1122
         },
         {
-          "id": "P092",
-          "part": "L146",
-          "stock": "threeQuarter",
-          "w": 280,
-          "h": 167,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              18.0
-            ],
-            [
-              0.2,
-              16.8
-            ],
-            [
-              3.4,
-              6.7
-            ],
-            [
-              4.0,
-              5.7
-            ],
-            [
-              4.9,
-              5.0
-            ],
-            [
-              6.0,
-              4.6
-            ],
-            [
-              204.1,
-              0.0
-            ],
-            [
-              205.3,
-              0.1
-            ],
-            [
-              206.7,
-              0.6
-            ],
-            [
-              207.8,
-              1.1
-            ],
-            [
-              223.8,
-              12.3
-            ],
-            [
-              224.8,
-              13.1
-            ],
-            [
-              225.6,
-              14.3
-            ],
-            [
-              226.2,
-              15.4
-            ],
-            [
-              273.4,
-              139.7
-            ],
-            [
-              273.6,
-              140.9
-            ],
-            [
-              273.6,
-              143.4
-            ],
-            [
-              273.3,
-              144.7
-            ],
-            [
-              269.1,
-              154.9
-            ],
-            [
-              268.4,
-              155.9
-            ],
-            [
-              267.3,
-              156.6
-            ],
-            [
-              266.2,
-              156.9
-            ],
-            [
-              112.1,
-              160.5
-            ],
-            [
-              110.9,
-              160.3
-            ],
-            [
-              109.5,
-              160.0
-            ],
-            [
-              108.3,
-              159.4
-            ],
-            [
-              89.3,
-              147.1
-            ],
-            [
-              0.7,
-              21.6
-            ],
-            [
-              0.2,
-              20.4
-            ],
-            [
-              0.0,
-              19.1
-            ]
-          ],
-          "x": 1922,
-          "y": 1030
-        },
-        {
-          "id": "P208",
-          "part": "M011",
-          "stock": "threeQuarter",
-          "w": 212,
-          "h": 116,
-          "split": false,
-          "outline": [
-            [
-              0,
-              0
-            ],
-            [
-              206,
-              0
-            ],
-            [
-              206,
-              110
-            ],
-            [
-              0,
-              110
-            ]
-          ],
-          "x": 2210,
-          "y": 1030
-        },
-        {
-          "id": "P157",
+          "id": "P156",
           "part": "L222",
           "stock": "threeQuarter",
           "w": 343,
@@ -18154,23 +18131,13 @@
           "y": 565
         },
         {
-          "id": "P152",
-          "part": "L221",
+          "id": "P157",
+          "part": "L222",
           "stock": "threeQuarter",
-          "w": 171,
+          "w": 343,
           "h": 36,
           "split": false,
           "x": 363,
-          "y": 565
-        },
-        {
-          "id": "P153",
-          "part": "L221",
-          "stock": "threeQuarter",
-          "w": 171,
-          "h": 36,
-          "split": false,
-          "x": 542,
           "y": 565
         }
       ],
@@ -18178,7 +18145,7 @@
         "x": 2327,
         "y": 284,
         "w": 99,
-        "h": 738
+        "h": 923
       }
     },
     {
@@ -18957,76 +18924,28 @@
           "y": 1097
         },
         {
-          "id": "P114",
-          "part": "L171",
+          "id": "P214",
+          "part": "M017",
           "stock": "threeQuarter",
-          "w": 258,
-          "h": 217,
+          "w": 279,
+          "h": 205,
           "split": false,
           "outline": [
             [
-              0.0,
-              207.2
+              0,
+              0
             ],
             [
-              35.7,
-              3.0
+              273,
+              0
             ],
             [
-              36.3,
-              1.5
+              273,
+              199
             ],
             [
-              37.6,
-              0.4
-            ],
-            [
-              39.2,
-              0.0
-            ],
-            [
-              249.1,
-              0.0
-            ],
-            [
-              250.6,
-              0.3
-            ],
-            [
-              251.3,
-              1.4
-            ],
-            [
-              251.2,
-              2.8
-            ],
-            [
-              179.8,
-              207.4
-            ],
-            [
-              178.9,
-              208.8
-            ],
-            [
-              177.5,
-              209.8
-            ],
-            [
-              175.8,
-              210.2
-            ],
-            [
-              2.5,
-              210.2
-            ],
-            [
-              1.0,
-              209.8
-            ],
-            [
-              0.1,
-              208.7
+              0,
+              199
             ]
           ],
           "x": 2135,
@@ -19698,34 +19617,6 @@
           "y": 518
         },
         {
-          "id": "P197",
-          "part": "R232",
-          "stock": "threeQuarter",
-          "w": 786,
-          "h": 146,
-          "split": false,
-          "outline": [
-            [
-              0,
-              0
-            ],
-            [
-              780,
-              0
-            ],
-            [
-              780,
-              140
-            ],
-            [
-              0,
-              140
-            ]
-          ],
-          "x": 674,
-          "y": 774
-        },
-        {
           "id": "P052",
           "part": "L106",
           "stock": "threeQuarter",
@@ -19802,8 +19693,8 @@
               21.7
             ]
           ],
-          "x": 946,
-          "y": 928
+          "x": 674,
+          "y": 774
         },
         {
           "id": "P166",
@@ -19812,8 +19703,8 @@
           "w": 397,
           "h": 254,
           "split": false,
-          "x": 1418,
-          "y": 928
+          "x": 1352,
+          "y": 593
         },
         {
           "id": "P167",
@@ -19822,8 +19713,8 @@
           "w": 397,
           "h": 254,
           "split": false,
-          "x": 1468,
-          "y": 593
+          "x": 1146,
+          "y": 855
         },
         {
           "id": "P272",
@@ -19850,9 +19741,154 @@
               200
             ]
           ],
-          "x": 1873,
+          "x": 1551,
+          "y": 855
+        },
+        {
+          "id": "P046",
+          "part": "L099",
+          "stock": "threeQuarter",
+          "w": 1058,
+          "h": 89,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              3.0
+            ],
+            [
+              0.4,
+              1.5
+            ],
+            [
+              1.5,
+              0.4
+            ],
+            [
+              3.0,
+              0.0
+            ],
+            [
+              1049.0,
+              0.0
+            ],
+            [
+              1050.5,
+              0.4
+            ],
+            [
+              1051.6,
+              1.5
+            ],
+            [
+              1052.0,
+              3.0
+            ],
+            [
+              1052.0,
+              80.0
+            ],
+            [
+              1051.6,
+              81.5
+            ],
+            [
+              1050.5,
+              82.6
+            ],
+            [
+              1049.0,
+              83.0
+            ],
+            [
+              3.0,
+              83.0
+            ],
+            [
+              1.5,
+              82.6
+            ],
+            [
+              0.4,
+              81.5
+            ],
+            [
+              0.0,
+              80.0
+            ]
+          ],
+          "x": 946,
+          "y": 1117
+        },
+        {
+          "id": "P162",
+          "part": "L251",
+          "stock": "threeQuarter",
+          "w": 354,
+          "h": 254,
+          "split": false,
+          "x": 2038,
           "y": 774
         },
+        {
+          "id": "P206",
+          "part": "M009",
+          "stock": "threeQuarter",
+          "w": 670,
+          "h": 116,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              664,
+              0
+            ],
+            [
+              664,
+              110
+            ],
+            [
+              0,
+              110
+            ]
+          ],
+          "x": 674,
+          "y": 595
+        },
+        {
+          "id": "P148",
+          "part": "L221",
+          "stock": "threeQuarter",
+          "w": 343,
+          "h": 171,
+          "split": false,
+          "x": 2038,
+          "y": 1036
+        },
+        {
+          "id": "P181",
+          "part": "L267",
+          "stock": "threeQuarter",
+          "w": 639,
+          "h": 76,
+          "split": false,
+          "x": 674,
+          "y": 268
+        }
+      ],
+      "offcut": {
+        "x": 1757,
+        "y": 593,
+        "w": 161,
+        "h": 254
+      }
+    },
+    {
+      "stock": "threeQuarter",
+      "panels": [
         {
           "id": "P266",
           "part": "M084",
@@ -19878,50 +19914,9 @@
               200
             ]
           ],
-          "x": 1823,
-          "y": 988
+          "x": 12,
+          "y": 12
         },
-        {
-          "id": "P148",
-          "part": "L221",
-          "stock": "threeQuarter",
-          "w": 343,
-          "h": 171,
-          "split": false,
-          "x": 674,
-          "y": 595
-        },
-        {
-          "id": "P149",
-          "part": "L221",
-          "stock": "threeQuarter",
-          "w": 343,
-          "h": 171,
-          "split": false,
-          "x": 1025,
-          "y": 595
-        },
-        {
-          "id": "P180",
-          "part": "L267",
-          "stock": "threeQuarter",
-          "w": 639,
-          "h": 76,
-          "split": false,
-          "x": 674,
-          "y": 268
-        }
-      ],
-      "offcut": {
-        "x": 12,
-        "y": 1190,
-        "w": 1803,
-        "h": 17
-      }
-    },
-    {
-      "stock": "threeQuarter",
-      "panels": [
         {
           "id": "P225",
           "part": "M031",
@@ -19948,7 +19943,7 @@
             ]
           ],
           "x": 12,
-          "y": 12
+          "y": 226
         },
         {
           "id": "P161",
@@ -20024,7 +20019,7 @@
             ]
           ],
           "x": 12,
-          "y": 226
+          "y": 440
         },
         {
           "id": "P093",
@@ -20160,17 +20155,7 @@
             ]
           ],
           "x": 12,
-          "y": 449
-        },
-        {
-          "id": "P162",
-          "part": "L251",
-          "stock": "threeQuarter",
-          "w": 354,
-          "h": 254,
-          "split": false,
-          "x": 12,
-          "y": 683
+          "y": 663
         },
         {
           "id": "P163",
@@ -20180,7 +20165,7 @@
           "h": 254,
           "split": false,
           "x": 12,
-          "y": 945
+          "y": 897
         },
         {
           "id": "P089",
@@ -20332,7 +20317,7 @@
             ]
           ],
           "x": 374,
-          "y": 683
+          "y": 897
         },
         {
           "id": "P254",
@@ -20360,7 +20345,7 @@
             ]
           ],
           "x": 422,
-          "y": 449
+          "y": 663
         },
         {
           "id": "P248",
@@ -20388,7 +20373,7 @@
             ]
           ],
           "x": 445,
-          "y": 226
+          "y": 440
         },
         {
           "id": "P111",
@@ -20471,8 +20456,8 @@
               5.7
             ]
           ],
-          "x": 374,
-          "y": 905
+          "x": 785,
+          "y": 876
         },
         {
           "id": "P037",
@@ -20551,8 +20536,8 @@
               224.2
             ]
           ],
-          "x": 726,
-          "y": 905
+          "x": 497,
+          "y": 12
         },
         {
           "id": "P091",
@@ -20671,8 +20656,8 @@
               198.5
             ]
           ],
-          "x": 785,
-          "y": 662
+          "x": 843,
+          "y": 12
         },
         {
           "id": "P034",
@@ -20759,8 +20744,8 @@
               8.5
             ]
           ],
-          "x": 473,
-          "y": 12
+          "x": 821,
+          "y": 653
         },
         {
           "id": "P036",
@@ -20835,8 +20820,8 @@
               2.7
             ]
           ],
-          "x": 821,
-          "y": 439
+          "x": 1137,
+          "y": 867
         },
         {
           "id": "P035",
@@ -20911,84 +20896,8 @@
               217.5
             ]
           ],
-          "x": 1072,
-          "y": 894
-        },
-        {
-          "id": "P109",
-          "part": "L166",
-          "stock": "threeQuarter",
-          "w": 344,
-          "h": 185,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              7.8
-            ],
-            [
-              0.3,
-              6.3
-            ],
-            [
-              1.3,
-              5.2
-            ],
-            [
-              2.7,
-              4.7
-            ],
-            [
-              318.8,
-              0.0
-            ],
-            [
-              320.4,
-              0.4
-            ],
-            [
-              321.5,
-              1.5
-            ],
-            [
-              322.1,
-              2.9
-            ],
-            [
-              337.2,
-              175.6
-            ],
-            [
-              336.9,
-              177.1
-            ],
-            [
-              335.9,
-              178.0
-            ],
-            [
-              334.5,
-              178.1
-            ],
-            [
-              13.2,
-              125.4
-            ],
-            [
-              11.7,
-              124.8
-            ],
-            [
-              10.5,
-              123.5
-            ],
-            [
-              10.0,
-              121.9
-            ]
-          ],
           "x": 843,
-          "y": 226
+          "y": 244
         },
         {
           "id": "P168",
@@ -21063,35 +20972,83 @@
               186.0
             ]
           ],
-          "x": 848,
-          "y": 12
+          "x": 1129,
+          "y": 244
         },
         {
-          "id": "P214",
-          "part": "M017",
+          "id": "P114",
+          "part": "L171",
           "stock": "threeQuarter",
-          "w": 279,
-          "h": 205,
+          "w": 258,
+          "h": 217,
           "split": false,
           "outline": [
             [
-              0,
-              0
+              0.0,
+              207.2
             ],
             [
-              273,
-              0
+              35.7,
+              3.0
             ],
             [
-              273,
-              199
+              36.3,
+              1.5
             ],
             [
-              0,
-              199
+              37.6,
+              0.4
+            ],
+            [
+              39.2,
+              0.0
+            ],
+            [
+              249.1,
+              0.0
+            ],
+            [
+              250.6,
+              0.3
+            ],
+            [
+              251.3,
+              1.4
+            ],
+            [
+              251.2,
+              2.8
+            ],
+            [
+              179.8,
+              207.4
+            ],
+            [
+              178.9,
+              208.8
+            ],
+            [
+              177.5,
+              209.8
+            ],
+            [
+              175.8,
+              210.2
+            ],
+            [
+              2.5,
+              210.2
+            ],
+            [
+              1.0,
+              209.8
+            ],
+            [
+              0.1,
+              208.7
             ]
           ],
-          "x": 1175,
+          "x": 1190,
           "y": 12
         },
         {
@@ -21227,8 +21184,18 @@
               172.9
             ]
           ],
-          "x": 1195,
-          "y": 225
+          "x": 1196,
+          "y": 448
+        },
+        {
+          "id": "P180",
+          "part": "L267",
+          "stock": "threeQuarter",
+          "w": 639,
+          "h": 76,
+          "split": false,
+          "x": 374,
+          "y": 1119
         },
         {
           "id": "P088",
@@ -21367,25 +21334,147 @@
               14.9
             ]
           ],
-          "x": 1462,
-          "y": 12
+          "x": 473,
+          "y": 252
         },
         {
-          "id": "P156",
-          "part": "L222",
+          "id": "P092",
+          "part": "L146",
           "stock": "threeQuarter",
-          "w": 343,
-          "h": 36,
+          "w": 280,
+          "h": 167,
           "split": false,
-          "x": 374,
-          "y": 1141
+          "outline": [
+            [
+              0.0,
+              18.0
+            ],
+            [
+              0.2,
+              16.8
+            ],
+            [
+              3.4,
+              6.7
+            ],
+            [
+              4.0,
+              5.7
+            ],
+            [
+              4.9,
+              5.0
+            ],
+            [
+              6.0,
+              4.6
+            ],
+            [
+              204.1,
+              0.0
+            ],
+            [
+              205.3,
+              0.1
+            ],
+            [
+              206.7,
+              0.6
+            ],
+            [
+              207.8,
+              1.1
+            ],
+            [
+              223.8,
+              12.3
+            ],
+            [
+              224.8,
+              13.1
+            ],
+            [
+              225.6,
+              14.3
+            ],
+            [
+              226.2,
+              15.4
+            ],
+            [
+              273.4,
+              139.7
+            ],
+            [
+              273.6,
+              140.9
+            ],
+            [
+              273.6,
+              143.4
+            ],
+            [
+              273.3,
+              144.7
+            ],
+            [
+              269.1,
+              154.9
+            ],
+            [
+              268.4,
+              155.9
+            ],
+            [
+              267.3,
+              156.6
+            ],
+            [
+              266.2,
+              156.9
+            ],
+            [
+              112.1,
+              160.5
+            ],
+            [
+              110.9,
+              160.3
+            ],
+            [
+              109.5,
+              160.0
+            ],
+            [
+              108.3,
+              159.4
+            ],
+            [
+              89.3,
+              147.1
+            ],
+            [
+              0.7,
+              21.6
+            ],
+            [
+              0.2,
+              20.4
+            ],
+            [
+              0.0,
+              19.1
+            ]
+          ],
+          "x": 1196,
+          "y": 654
         }
       ],
       "offcut": {
-        "x": 1463,
-        "y": 200,
-        "w": 963,
-        "h": 1007
+        "x": 1525,
+        "y": 12,
+        "w": 901,
+        "h": 1195
       }
     },
     {
@@ -21891,7 +21980,7 @@
           "y": 650
         },
         {
-          "id": "P313",
+          "id": "P315",
           "part": "N05",
           "stock": "half",
           "w": 196,
@@ -21935,7 +22024,7 @@
           "y": 1069
         },
         {
-          "id": "P314",
+          "id": "P316",
           "part": "N06",
           "stock": "half",
           "w": 196,
@@ -22188,7 +22277,7 @@
           "y": 340
         },
         {
-          "id": "P310",
+          "id": "P312",
           "part": "N02",
           "stock": "half",
           "w": 196,
@@ -22424,7 +22513,7 @@
           "y": 1090
         },
         {
-          "id": "P316",
+          "id": "P318",
           "part": "N09",
           "stock": "half",
           "w": 196,
@@ -22468,7 +22557,7 @@
           "y": 650
         },
         {
-          "id": "P317",
+          "id": "P319",
           "part": "N10",
           "stock": "half",
           "w": 196,
@@ -22512,7 +22601,7 @@
           "y": 650
         },
         {
-          "id": "P318",
+          "id": "P320",
           "part": "N11",
           "stock": "half",
           "w": 196,
@@ -22556,7 +22645,7 @@
           "y": 779
         },
         {
-          "id": "P319",
+          "id": "P321",
           "part": "N12",
           "stock": "half",
           "w": 196,
@@ -22600,7 +22689,7 @@
           "y": 908
         },
         {
-          "id": "P320",
+          "id": "P322",
           "part": "N13",
           "stock": "half",
           "w": 196,
@@ -22644,7 +22733,7 @@
           "y": 779
         },
         {
-          "id": "P321",
+          "id": "P323",
           "part": "N14",
           "stock": "half",
           "w": 196,
@@ -23461,7 +23550,7 @@
           "y": 835
         },
         {
-          "id": "P315",
+          "id": "P317",
           "part": "N07",
           "stock": "half",
           "w": 196,
@@ -24546,7 +24635,7 @@
           "y": 1027
         },
         {
-          "id": "P311",
+          "id": "P313",
           "part": "N03",
           "stock": "half",
           "w": 196,
@@ -24590,7 +24679,7 @@
           "y": 903
         },
         {
-          "id": "P312",
+          "id": "P314",
           "part": "N04",
           "stock": "half",
           "w": 196,
@@ -25621,13 +25710,41 @@
           ],
           "x": 2207,
           "y": 12
+        },
+        {
+          "id": "P208",
+          "part": "M011",
+          "stock": "threeQuarter",
+          "w": 212,
+          "h": 116,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              206,
+              0
+            ],
+            [
+              206,
+              110
+            ],
+            [
+              0,
+              110
+            ]
+          ],
+          "x": 2207,
+          "y": 212
         }
       ],
       "offcut": {
         "x": 2207,
-        "y": 212,
+        "y": 336,
         "w": 219,
-        "h": 530
+        "h": 406
       }
     },
     {
@@ -26551,269 +26668,6 @@
       "stock": "threeQuarter",
       "panels": [
         {
-          "id": "P043",
-          "part": "L096",
-          "stock": "threeQuarter",
-          "w": 1261,
-          "h": 731,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              509.7
-            ],
-            [
-              17.1,
-              119.9
-            ],
-            [
-              17.5,
-              117.5
-            ],
-            [
-              18.8,
-              115.2
-            ],
-            [
-              140.7,
-              3.2
-            ],
-            [
-              142.9,
-              1.7
-            ],
-            [
-              145.6,
-              0.5
-            ],
-            [
-              148.1,
-              0.0
-            ],
-            [
-              1250.4,
-              0.0
-            ],
-            [
-              1252.4,
-              0.8
-            ],
-            [
-              1253.8,
-              3.0
-            ],
-            [
-              1254.4,
-              6.0
-            ],
-            [
-              1254.4,
-              6.5
-            ],
-            [
-              1250.5,
-              519.9
-            ],
-            [
-              1250.2,
-              522.3
-            ],
-            [
-              1249.4,
-              525.0
-            ],
-            [
-              1248.4,
-              527.3
-            ],
-            [
-              1174.6,
-              650.6
-            ],
-            [
-              1173.1,
-              652.5
-            ],
-            [
-              1171.0,
-              654.4
-            ],
-            [
-              1168.9,
-              655.7
-            ],
-            [
-              1017.2,
-              724.2
-            ],
-            [
-              287.8,
-              724.2
-            ],
-            [
-              117.4,
-              653.1
-            ],
-            [
-              2.4,
-              516.8
-            ],
-            [
-              1.2,
-              514.7
-            ],
-            [
-              0.3,
-              512.1
-            ]
-          ],
-          "x": 12,
-          "y": 12
-        },
-        {
-          "id": "P199",
-          "part": "M002",
-          "stock": "threeQuarter",
-          "w": 974,
-          "h": 866,
-          "split": false,
-          "outline": [
-            [
-              0,
-              0
-            ],
-            [
-              968,
-              0
-            ],
-            [
-              968,
-              860
-            ],
-            [
-              0,
-              860
-            ]
-          ],
-          "x": 1281,
-          "y": 12
-        },
-        {
-          "id": "P049",
-          "part": "L103",
-          "stock": "threeQuarter",
-          "w": 2305,
-          "h": 316,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              307.7
-            ],
-            [
-              0.3,
-              306.3
-            ],
-            [
-              139.4,
-              2.7
-            ],
-            [
-              140.4,
-              1.3
-            ],
-            [
-              141.9,
-              0.3
-            ],
-            [
-              143.6,
-              0.0
-            ],
-            [
-              2115.0,
-              0.0
-            ],
-            [
-              2116.8,
-              0.3
-            ],
-            [
-              2118.5,
-              1.2
-            ],
-            [
-              2119.6,
-              2.6
-            ],
-            [
-              2298.4,
-              306.4
-            ],
-            [
-              2298.9,
-              307.8
-            ],
-            [
-              2298.4,
-              308.8
-            ],
-            [
-              2296.9,
-              309.0
-            ],
-            [
-              2.1,
-              309.0
-            ],
-            [
-              0.6,
-              308.7
-            ]
-          ],
-          "x": 12,
-          "y": 886
-        },
-        {
-          "id": "P206",
-          "part": "M009",
-          "stock": "threeQuarter",
-          "w": 670,
-          "h": 116,
-          "split": false,
-          "outline": [
-            [
-              0,
-              0
-            ],
-            [
-              664,
-              0
-            ],
-            [
-              664,
-              110
-            ],
-            [
-              0,
-              110
-            ]
-          ],
-          "x": 12,
-          "y": 751
-        }
-      ],
-      "offcut": {
-        "x": 2263,
-        "y": 12,
-        "w": 163,
-        "h": 866
-      }
-    },
-    {
-      "stock": "threeQuarter",
-      "panels": [
-        {
           "id": "P096",
           "part": "L150",
           "stock": "threeQuarter",
@@ -27003,6 +26857,197 @@
         "y": 12,
         "w": 89,
         "h": 874
+      }
+    },
+    {
+      "stock": "threeQuarter",
+      "panels": [
+        {
+          "id": "P043",
+          "part": "L096",
+          "stock": "threeQuarter",
+          "w": 1237,
+          "h": 707,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1093.6000000000001,
+              0.0
+            ],
+            [
+              1213.2899999999997,
+              109.36000000000001
+            ],
+            [
+              1230.2899999999997,
+              497.55
+            ],
+            [
+              1117.5800000000002,
+              631.1500000000001
+            ],
+            [
+              952.1000000000001,
+              700.25
+            ],
+            [
+              227.70000000000005,
+              700.25
+            ],
+            [
+              78.11999999999989,
+              632.6800000000001
+            ],
+            [
+              3.8099999999999454,
+              508.52000000000004
+            ]
+          ],
+          "x": 12,
+          "y": 12
+        },
+        {
+          "id": "P199",
+          "part": "M002",
+          "stock": "threeQuarter",
+          "w": 974,
+          "h": 866,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              968,
+              0
+            ],
+            [
+              968,
+              860
+            ],
+            [
+              0,
+              860
+            ]
+          ],
+          "x": 1257,
+          "y": 12
+        },
+        {
+          "id": "P049",
+          "part": "L103",
+          "stock": "threeQuarter",
+          "w": 2305,
+          "h": 316,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              307.7
+            ],
+            [
+              0.3,
+              306.3
+            ],
+            [
+              139.4,
+              2.7
+            ],
+            [
+              140.4,
+              1.3
+            ],
+            [
+              141.9,
+              0.3
+            ],
+            [
+              143.6,
+              0.0
+            ],
+            [
+              2115.0,
+              0.0
+            ],
+            [
+              2116.8,
+              0.3
+            ],
+            [
+              2118.5,
+              1.2
+            ],
+            [
+              2119.6,
+              2.6
+            ],
+            [
+              2298.4,
+              306.4
+            ],
+            [
+              2298.9,
+              307.8
+            ],
+            [
+              2298.4,
+              308.8
+            ],
+            [
+              2296.9,
+              309.0
+            ],
+            [
+              2.1,
+              309.0
+            ],
+            [
+              0.6,
+              308.7
+            ]
+          ],
+          "x": 12,
+          "y": 886
+        },
+        {
+          "id": "P189",
+          "part": "R122",
+          "stock": "threeQuarter",
+          "w": 1206,
+          "h": 146,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              1200,
+              0
+            ],
+            [
+              1200,
+              140
+            ],
+            [
+              0,
+              140
+            ]
+          ],
+          "x": 12,
+          "y": 727
+        }
+      ],
+      "offcut": {
+        "x": 2239,
+        "y": 12,
+        "w": 187,
+        "h": 866
       }
     },
     {
@@ -27383,13 +27428,89 @@
           ],
           "x": 12,
           "y": 1151
+        },
+        {
+          "id": "P122",
+          "part": "L179",
+          "stock": "threeQuarter",
+          "w": 678,
+          "h": 50,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              39.2
+            ],
+            [
+              0.1,
+              37.3
+            ],
+            [
+              10.8,
+              3.7
+            ],
+            [
+              11.8,
+              1.8
+            ],
+            [
+              13.7,
+              0.5
+            ],
+            [
+              15.8,
+              0.0
+            ],
+            [
+              650.0,
+              0.0
+            ],
+            [
+              652.2,
+              0.4
+            ],
+            [
+              654.2,
+              1.7
+            ],
+            [
+              655.5,
+              3.6
+            ],
+            [
+              671.4,
+              40.4
+            ],
+            [
+              671.7,
+              42.3
+            ],
+            [
+              670.9,
+              43.6
+            ],
+            [
+              669.0,
+              44.0
+            ],
+            [
+              2.8,
+              41.0
+            ],
+            [
+              1.0,
+              40.5
+            ]
+          ],
+          "x": 1072,
+          "y": 1151
         }
       ],
       "offcut": {
-        "x": 1072,
-        "y": 1151,
-        "w": 1354,
-        "h": 56
+        "x": 2327,
+        "y": 810,
+        "w": 99,
+        "h": 397
       }
     },
     {
@@ -28013,82 +28134,6 @@
           "y": 505
         },
         {
-          "id": "P046",
-          "part": "L099",
-          "stock": "threeQuarter",
-          "w": 1058,
-          "h": 89,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              3.0
-            ],
-            [
-              0.4,
-              1.5
-            ],
-            [
-              1.5,
-              0.4
-            ],
-            [
-              3.0,
-              0.0
-            ],
-            [
-              1049.0,
-              0.0
-            ],
-            [
-              1050.5,
-              0.4
-            ],
-            [
-              1051.6,
-              1.5
-            ],
-            [
-              1052.0,
-              3.0
-            ],
-            [
-              1052.0,
-              80.0
-            ],
-            [
-              1051.6,
-              81.5
-            ],
-            [
-              1050.5,
-              82.6
-            ],
-            [
-              1049.0,
-              83.0
-            ],
-            [
-              3.0,
-              83.0
-            ],
-            [
-              1.5,
-              82.6
-            ],
-            [
-              0.4,
-              81.5
-            ],
-            [
-              0.0,
-              80.0
-            ]
-          ],
-          "x": 1292,
-          "y": 1109
-        },
-        {
           "id": "P304",
           "part": "FR2",
           "stock": "threeQuarter",
@@ -28121,7 +28166,7 @@
         "x": 2316,
         "y": 12,
         "w": 110,
-        "h": 1089
+        "h": 1195
       }
     },
     {
@@ -28640,13 +28685,33 @@
           "y": 848
         },
         {
+          "id": "P152",
+          "part": "L221",
+          "stock": "threeQuarter",
+          "w": 171,
+          "h": 36,
+          "split": false,
+          "x": 1051,
+          "y": 1170
+        },
+        {
+          "id": "P153",
+          "part": "L221",
+          "stock": "threeQuarter",
+          "w": 171,
+          "h": 36,
+          "split": false,
+          "x": 1230,
+          "y": 1170
+        },
+        {
           "id": "P158",
           "part": "L222",
           "stock": "threeQuarter",
           "w": 171,
           "h": 36,
           "split": false,
-          "x": 1051,
+          "x": 1409,
           "y": 1170
         },
         {
@@ -28656,7 +28721,7 @@
           "w": 171,
           "h": 36,
           "split": false,
-          "x": 1230,
+          "x": 1588,
           "y": 1170
         }
       ],
@@ -29121,23 +29186,13 @@
           ],
           "x": 690,
           "y": 1081
-        },
-        {
-          "id": "P181",
-          "part": "L267",
-          "stock": "threeQuarter",
-          "w": 639,
-          "h": 76,
-          "split": false,
-          "x": 1763,
-          "y": 1081
         }
       ],
       "offcut": {
         "x": 2300,
         "y": 12,
         "w": 126,
-        "h": 1061
+        "h": 1195
       }
     },
     {
@@ -30041,8 +30096,8 @@
           "y": 376
         },
         {
-          "id": "P154",
-          "part": "L222",
+          "id": "P149",
+          "part": "L221",
           "stock": "threeQuarter",
           "w": 343,
           "h": 171,
@@ -30051,7 +30106,7 @@
           "y": 1032
         },
         {
-          "id": "P155",
+          "id": "P154",
           "part": "L222",
           "stock": "threeQuarter",
           "w": 343,
@@ -30450,76 +30505,28 @@
           "y": 880
         },
         {
-          "id": "P122",
-          "part": "L179",
+          "id": "P311",
+          "part": "K02",
           "stock": "threeQuarter",
-          "w": 678,
-          "h": 50,
+          "w": 996,
+          "h": 44,
           "split": false,
           "outline": [
             [
-              0.0,
-              39.2
+              0,
+              0
             ],
             [
-              0.1,
-              37.3
+              990,
+              0
             ],
             [
-              10.8,
-              3.7
+              990,
+              38
             ],
             [
-              11.8,
-              1.8
-            ],
-            [
-              13.7,
-              0.5
-            ],
-            [
-              15.8,
-              0.0
-            ],
-            [
-              650.0,
-              0.0
-            ],
-            [
-              652.2,
-              0.4
-            ],
-            [
-              654.2,
-              1.7
-            ],
-            [
-              655.5,
-              3.6
-            ],
-            [
-              671.4,
-              40.4
-            ],
-            [
-              671.7,
-              42.3
-            ],
-            [
-              670.9,
-              43.6
-            ],
-            [
-              669.0,
-              44.0
-            ],
-            [
-              2.8,
-              41.0
-            ],
-            [
-              1.0,
-              40.5
+              0,
+              38
             ]
           ],
           "x": 1271,
@@ -30527,10 +30534,10 @@
         }
       ],
       "offcut": {
-        "x": 1958,
-        "y": 1104,
-        "w": 468,
-        "h": 103
+        "x": 2373,
+        "y": 740,
+        "w": 53,
+        "h": 467
       }
     },
     {
@@ -31425,6 +31432,34 @@
           "split": false,
           "x": 12,
           "y": 1131
+        },
+        {
+          "id": "P310",
+          "part": "K01",
+          "stock": "threeQuarter",
+          "w": 996,
+          "h": 44,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              990,
+              0
+            ],
+            [
+              990,
+              38
+            ],
+            [
+              0,
+              38
+            ]
+          ],
+          "x": 660,
+          "y": 1158
         }
       ],
       "offcut": {
@@ -32641,34 +32676,6 @@
           "y": 334
         },
         {
-          "id": "P189",
-          "part": "R122",
-          "stock": "threeQuarter",
-          "w": 1206,
-          "h": 146,
-          "split": false,
-          "outline": [
-            [
-              0,
-              0
-            ],
-            [
-              1200,
-              0
-            ],
-            [
-              1200,
-              140
-            ],
-            [
-              0,
-              140
-            ]
-          ],
-          "x": 12,
-          "y": 860
-        },
-        {
           "id": "P195",
           "part": "R222",
           "stock": "threeQuarter",
@@ -32694,7 +32701,7 @@
             ]
           ],
           "x": 12,
-          "y": 1014
+          "y": 860
         },
         {
           "id": "P203",
@@ -32915,6 +32922,34 @@
           "y": 673
         },
         {
+          "id": "P197",
+          "part": "R232",
+          "stock": "threeQuarter",
+          "w": 786,
+          "h": 146,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              780,
+              0
+            ],
+            [
+              780,
+              140
+            ],
+            [
+              0,
+              140
+            ]
+          ],
+          "x": 12,
+          "y": 1014
+        },
+        {
           "id": "P059",
           "part": "L114",
           "stock": "threeQuarter",
@@ -32991,177 +33026,103 @@
           "y": 12
         },
         {
+          "id": "P109",
+          "part": "L166",
+          "stock": "threeQuarter",
+          "w": 344,
+          "h": 185,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              7.8
+            ],
+            [
+              0.3,
+              6.3
+            ],
+            [
+              1.3,
+              5.2
+            ],
+            [
+              2.7,
+              4.7
+            ],
+            [
+              318.8,
+              0.0
+            ],
+            [
+              320.4,
+              0.4
+            ],
+            [
+              321.5,
+              1.5
+            ],
+            [
+              322.1,
+              2.9
+            ],
+            [
+              337.2,
+              175.6
+            ],
+            [
+              336.9,
+              177.1
+            ],
+            [
+              335.9,
+              178.0
+            ],
+            [
+              334.5,
+              178.1
+            ],
+            [
+              13.2,
+              125.4
+            ],
+            [
+              11.7,
+              124.8
+            ],
+            [
+              10.5,
+              123.5
+            ],
+            [
+              10.0,
+              121.9
+            ]
+          ],
+          "x": 806,
+          "y": 1014
+        },
+        {
+          "id": "P155",
+          "part": "L222",
+          "stock": "threeQuarter",
+          "w": 343,
+          "h": 171,
+          "split": false,
+          "x": 1922,
+          "y": 1030
+        },
+        {
           "id": "P177",
           "part": "L267",
           "stock": "threeQuarter",
           "w": 640,
           "h": 76,
           "split": false,
-          "x": 1226,
+          "x": 1158,
           "y": 1122
         },
         {
-          "id": "P092",
-          "part": "L146",
-          "stock": "threeQuarter",
-          "w": 280,
-          "h": 167,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              18.0
-            ],
-            [
-              0.2,
-              16.8
-            ],
-            [
-              3.4,
-              6.7
-            ],
-            [
-              4.0,
-              5.7
-            ],
-            [
-              4.9,
-              5.0
-            ],
-            [
-              6.0,
-              4.6
-            ],
-            [
-              204.1,
-              0.0
-            ],
-            [
-              205.3,
-              0.1
-            ],
-            [
-              206.7,
-              0.6
-            ],
-            [
-              207.8,
-              1.1
-            ],
-            [
-              223.8,
-              12.3
-            ],
-            [
-              224.8,
-              13.1
-            ],
-            [
-              225.6,
-              14.3
-            ],
-            [
-              226.2,
-              15.4
-            ],
-            [
-              273.4,
-              139.7
-            ],
-            [
-              273.6,
-              140.9
-            ],
-            [
-              273.6,
-              143.4
-            ],
-            [
-              273.3,
-              144.7
-            ],
-            [
-              269.1,
-              154.9
-            ],
-            [
-              268.4,
-              155.9
-            ],
-            [
-              267.3,
-              156.6
-            ],
-            [
-              266.2,
-              156.9
-            ],
-            [
-              112.1,
-              160.5
-            ],
-            [
-              110.9,
-              160.3
-            ],
-            [
-              109.5,
-              160.0
-            ],
-            [
-              108.3,
-              159.4
-            ],
-            [
-              89.3,
-              147.1
-            ],
-            [
-              0.7,
-              21.6
-            ],
-            [
-              0.2,
-              20.4
-            ],
-            [
-              0.0,
-              19.1
-            ]
-          ],
-          "x": 1922,
-          "y": 1030
-        },
-        {
-          "id": "P208",
-          "part": "M011",
-          "stock": "threeQuarter",
-          "w": 212,
-          "h": 116,
-          "split": false,
-          "outline": [
-            [
-              0,
-              0
-            ],
-            [
-              206,
-              0
-            ],
-            [
-              206,
-              110
-            ],
-            [
-              0,
-              110
-            ]
-          ],
-          "x": 2210,
-          "y": 1030
-        },
-        {
-          "id": "P157",
+          "id": "P156",
           "part": "L222",
           "stock": "threeQuarter",
           "w": 343,
@@ -33171,23 +33132,13 @@
           "y": 565
         },
         {
-          "id": "P152",
-          "part": "L221",
+          "id": "P157",
+          "part": "L222",
           "stock": "threeQuarter",
-          "w": 171,
+          "w": 343,
           "h": 36,
           "split": false,
           "x": 363,
-          "y": 565
-        },
-        {
-          "id": "P153",
-          "part": "L221",
-          "stock": "threeQuarter",
-          "w": 171,
-          "h": 36,
-          "split": false,
-          "x": 542,
           "y": 565
         }
       ],
@@ -33195,7 +33146,7 @@
         "x": 2327,
         "y": 284,
         "w": 99,
-        "h": 738
+        "h": 923
       }
     },
     {
@@ -33974,76 +33925,28 @@
           "y": 1097
         },
         {
-          "id": "P114",
-          "part": "L171",
+          "id": "P214",
+          "part": "M017",
           "stock": "threeQuarter",
-          "w": 258,
-          "h": 217,
+          "w": 279,
+          "h": 205,
           "split": false,
           "outline": [
             [
-              0.0,
-              207.2
+              0,
+              0
             ],
             [
-              35.7,
-              3.0
+              273,
+              0
             ],
             [
-              36.3,
-              1.5
+              273,
+              199
             ],
             [
-              37.6,
-              0.4
-            ],
-            [
-              39.2,
-              0.0
-            ],
-            [
-              249.1,
-              0.0
-            ],
-            [
-              250.6,
-              0.3
-            ],
-            [
-              251.3,
-              1.4
-            ],
-            [
-              251.2,
-              2.8
-            ],
-            [
-              179.8,
-              207.4
-            ],
-            [
-              178.9,
-              208.8
-            ],
-            [
-              177.5,
-              209.8
-            ],
-            [
-              175.8,
-              210.2
-            ],
-            [
-              2.5,
-              210.2
-            ],
-            [
-              1.0,
-              209.8
-            ],
-            [
-              0.1,
-              208.7
+              0,
+              199
             ]
           ],
           "x": 2135,
@@ -34715,34 +34618,6 @@
           "y": 518
         },
         {
-          "id": "P197",
-          "part": "R232",
-          "stock": "threeQuarter",
-          "w": 786,
-          "h": 146,
-          "split": false,
-          "outline": [
-            [
-              0,
-              0
-            ],
-            [
-              780,
-              0
-            ],
-            [
-              780,
-              140
-            ],
-            [
-              0,
-              140
-            ]
-          ],
-          "x": 674,
-          "y": 774
-        },
-        {
           "id": "P052",
           "part": "L106",
           "stock": "threeQuarter",
@@ -34819,8 +34694,8 @@
               21.7
             ]
           ],
-          "x": 946,
-          "y": 928
+          "x": 674,
+          "y": 774
         },
         {
           "id": "P166",
@@ -34829,8 +34704,8 @@
           "w": 397,
           "h": 254,
           "split": false,
-          "x": 1418,
-          "y": 928
+          "x": 1352,
+          "y": 593
         },
         {
           "id": "P167",
@@ -34839,8 +34714,8 @@
           "w": 397,
           "h": 254,
           "split": false,
-          "x": 1468,
-          "y": 593
+          "x": 1146,
+          "y": 855
         },
         {
           "id": "P272",
@@ -34867,9 +34742,154 @@
               200
             ]
           ],
-          "x": 1873,
+          "x": 1551,
+          "y": 855
+        },
+        {
+          "id": "P046",
+          "part": "L099",
+          "stock": "threeQuarter",
+          "w": 1058,
+          "h": 89,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              3.0
+            ],
+            [
+              0.4,
+              1.5
+            ],
+            [
+              1.5,
+              0.4
+            ],
+            [
+              3.0,
+              0.0
+            ],
+            [
+              1049.0,
+              0.0
+            ],
+            [
+              1050.5,
+              0.4
+            ],
+            [
+              1051.6,
+              1.5
+            ],
+            [
+              1052.0,
+              3.0
+            ],
+            [
+              1052.0,
+              80.0
+            ],
+            [
+              1051.6,
+              81.5
+            ],
+            [
+              1050.5,
+              82.6
+            ],
+            [
+              1049.0,
+              83.0
+            ],
+            [
+              3.0,
+              83.0
+            ],
+            [
+              1.5,
+              82.6
+            ],
+            [
+              0.4,
+              81.5
+            ],
+            [
+              0.0,
+              80.0
+            ]
+          ],
+          "x": 946,
+          "y": 1117
+        },
+        {
+          "id": "P162",
+          "part": "L251",
+          "stock": "threeQuarter",
+          "w": 354,
+          "h": 254,
+          "split": false,
+          "x": 2038,
           "y": 774
         },
+        {
+          "id": "P206",
+          "part": "M009",
+          "stock": "threeQuarter",
+          "w": 670,
+          "h": 116,
+          "split": false,
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              664,
+              0
+            ],
+            [
+              664,
+              110
+            ],
+            [
+              0,
+              110
+            ]
+          ],
+          "x": 674,
+          "y": 595
+        },
+        {
+          "id": "P148",
+          "part": "L221",
+          "stock": "threeQuarter",
+          "w": 343,
+          "h": 171,
+          "split": false,
+          "x": 2038,
+          "y": 1036
+        },
+        {
+          "id": "P181",
+          "part": "L267",
+          "stock": "threeQuarter",
+          "w": 639,
+          "h": 76,
+          "split": false,
+          "x": 674,
+          "y": 268
+        }
+      ],
+      "offcut": {
+        "x": 1757,
+        "y": 593,
+        "w": 161,
+        "h": 254
+      }
+    },
+    {
+      "stock": "threeQuarter",
+      "panels": [
         {
           "id": "P266",
           "part": "M084",
@@ -34895,50 +34915,9 @@
               200
             ]
           ],
-          "x": 1823,
-          "y": 988
+          "x": 12,
+          "y": 12
         },
-        {
-          "id": "P148",
-          "part": "L221",
-          "stock": "threeQuarter",
-          "w": 343,
-          "h": 171,
-          "split": false,
-          "x": 674,
-          "y": 595
-        },
-        {
-          "id": "P149",
-          "part": "L221",
-          "stock": "threeQuarter",
-          "w": 343,
-          "h": 171,
-          "split": false,
-          "x": 1025,
-          "y": 595
-        },
-        {
-          "id": "P180",
-          "part": "L267",
-          "stock": "threeQuarter",
-          "w": 639,
-          "h": 76,
-          "split": false,
-          "x": 674,
-          "y": 268
-        }
-      ],
-      "offcut": {
-        "x": 12,
-        "y": 1190,
-        "w": 1803,
-        "h": 17
-      }
-    },
-    {
-      "stock": "threeQuarter",
-      "panels": [
         {
           "id": "P225",
           "part": "M031",
@@ -34965,7 +34944,7 @@
             ]
           ],
           "x": 12,
-          "y": 12
+          "y": 226
         },
         {
           "id": "P161",
@@ -35041,7 +35020,7 @@
             ]
           ],
           "x": 12,
-          "y": 226
+          "y": 440
         },
         {
           "id": "P093",
@@ -35177,17 +35156,7 @@
             ]
           ],
           "x": 12,
-          "y": 449
-        },
-        {
-          "id": "P162",
-          "part": "L251",
-          "stock": "threeQuarter",
-          "w": 354,
-          "h": 254,
-          "split": false,
-          "x": 12,
-          "y": 683
+          "y": 663
         },
         {
           "id": "P163",
@@ -35197,7 +35166,7 @@
           "h": 254,
           "split": false,
           "x": 12,
-          "y": 945
+          "y": 897
         },
         {
           "id": "P089",
@@ -35349,7 +35318,7 @@
             ]
           ],
           "x": 374,
-          "y": 683
+          "y": 897
         },
         {
           "id": "P254",
@@ -35377,7 +35346,7 @@
             ]
           ],
           "x": 422,
-          "y": 449
+          "y": 663
         },
         {
           "id": "P248",
@@ -35405,7 +35374,7 @@
             ]
           ],
           "x": 445,
-          "y": 226
+          "y": 440
         },
         {
           "id": "P111",
@@ -35488,8 +35457,8 @@
               5.7
             ]
           ],
-          "x": 374,
-          "y": 905
+          "x": 785,
+          "y": 876
         },
         {
           "id": "P037",
@@ -35568,8 +35537,8 @@
               224.2
             ]
           ],
-          "x": 726,
-          "y": 905
+          "x": 497,
+          "y": 12
         },
         {
           "id": "P091",
@@ -35688,8 +35657,8 @@
               198.5
             ]
           ],
-          "x": 785,
-          "y": 662
+          "x": 843,
+          "y": 12
         },
         {
           "id": "P034",
@@ -35776,8 +35745,8 @@
               8.5
             ]
           ],
-          "x": 473,
-          "y": 12
+          "x": 821,
+          "y": 653
         },
         {
           "id": "P036",
@@ -35852,8 +35821,8 @@
               2.7
             ]
           ],
-          "x": 821,
-          "y": 439
+          "x": 1137,
+          "y": 867
         },
         {
           "id": "P035",
@@ -35928,84 +35897,8 @@
               217.5
             ]
           ],
-          "x": 1072,
-          "y": 894
-        },
-        {
-          "id": "P109",
-          "part": "L166",
-          "stock": "threeQuarter",
-          "w": 344,
-          "h": 185,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              7.8
-            ],
-            [
-              0.3,
-              6.3
-            ],
-            [
-              1.3,
-              5.2
-            ],
-            [
-              2.7,
-              4.7
-            ],
-            [
-              318.8,
-              0.0
-            ],
-            [
-              320.4,
-              0.4
-            ],
-            [
-              321.5,
-              1.5
-            ],
-            [
-              322.1,
-              2.9
-            ],
-            [
-              337.2,
-              175.6
-            ],
-            [
-              336.9,
-              177.1
-            ],
-            [
-              335.9,
-              178.0
-            ],
-            [
-              334.5,
-              178.1
-            ],
-            [
-              13.2,
-              125.4
-            ],
-            [
-              11.7,
-              124.8
-            ],
-            [
-              10.5,
-              123.5
-            ],
-            [
-              10.0,
-              121.9
-            ]
-          ],
           "x": 843,
-          "y": 226
+          "y": 244
         },
         {
           "id": "P168",
@@ -36080,35 +35973,83 @@
               186.0
             ]
           ],
-          "x": 848,
-          "y": 12
+          "x": 1129,
+          "y": 244
         },
         {
-          "id": "P214",
-          "part": "M017",
+          "id": "P114",
+          "part": "L171",
           "stock": "threeQuarter",
-          "w": 279,
-          "h": 205,
+          "w": 258,
+          "h": 217,
           "split": false,
           "outline": [
             [
-              0,
-              0
+              0.0,
+              207.2
             ],
             [
-              273,
-              0
+              35.7,
+              3.0
             ],
             [
-              273,
-              199
+              36.3,
+              1.5
             ],
             [
-              0,
-              199
+              37.6,
+              0.4
+            ],
+            [
+              39.2,
+              0.0
+            ],
+            [
+              249.1,
+              0.0
+            ],
+            [
+              250.6,
+              0.3
+            ],
+            [
+              251.3,
+              1.4
+            ],
+            [
+              251.2,
+              2.8
+            ],
+            [
+              179.8,
+              207.4
+            ],
+            [
+              178.9,
+              208.8
+            ],
+            [
+              177.5,
+              209.8
+            ],
+            [
+              175.8,
+              210.2
+            ],
+            [
+              2.5,
+              210.2
+            ],
+            [
+              1.0,
+              209.8
+            ],
+            [
+              0.1,
+              208.7
             ]
           ],
-          "x": 1175,
+          "x": 1190,
           "y": 12
         },
         {
@@ -36244,8 +36185,18 @@
               172.9
             ]
           ],
-          "x": 1195,
-          "y": 225
+          "x": 1196,
+          "y": 448
+        },
+        {
+          "id": "P180",
+          "part": "L267",
+          "stock": "threeQuarter",
+          "w": 639,
+          "h": 76,
+          "split": false,
+          "x": 374,
+          "y": 1119
         },
         {
           "id": "P088",
@@ -36384,25 +36335,147 @@
               14.9
             ]
           ],
-          "x": 1462,
-          "y": 12
+          "x": 473,
+          "y": 252
         },
         {
-          "id": "P156",
-          "part": "L222",
+          "id": "P092",
+          "part": "L146",
           "stock": "threeQuarter",
-          "w": 343,
-          "h": 36,
+          "w": 280,
+          "h": 167,
           "split": false,
-          "x": 374,
-          "y": 1141
+          "outline": [
+            [
+              0.0,
+              18.0
+            ],
+            [
+              0.2,
+              16.8
+            ],
+            [
+              3.4,
+              6.7
+            ],
+            [
+              4.0,
+              5.7
+            ],
+            [
+              4.9,
+              5.0
+            ],
+            [
+              6.0,
+              4.6
+            ],
+            [
+              204.1,
+              0.0
+            ],
+            [
+              205.3,
+              0.1
+            ],
+            [
+              206.7,
+              0.6
+            ],
+            [
+              207.8,
+              1.1
+            ],
+            [
+              223.8,
+              12.3
+            ],
+            [
+              224.8,
+              13.1
+            ],
+            [
+              225.6,
+              14.3
+            ],
+            [
+              226.2,
+              15.4
+            ],
+            [
+              273.4,
+              139.7
+            ],
+            [
+              273.6,
+              140.9
+            ],
+            [
+              273.6,
+              143.4
+            ],
+            [
+              273.3,
+              144.7
+            ],
+            [
+              269.1,
+              154.9
+            ],
+            [
+              268.4,
+              155.9
+            ],
+            [
+              267.3,
+              156.6
+            ],
+            [
+              266.2,
+              156.9
+            ],
+            [
+              112.1,
+              160.5
+            ],
+            [
+              110.9,
+              160.3
+            ],
+            [
+              109.5,
+              160.0
+            ],
+            [
+              108.3,
+              159.4
+            ],
+            [
+              89.3,
+              147.1
+            ],
+            [
+              0.7,
+              21.6
+            ],
+            [
+              0.2,
+              20.4
+            ],
+            [
+              0.0,
+              19.1
+            ]
+          ],
+          "x": 1196,
+          "y": 654
         }
       ],
       "offcut": {
-        "x": 1463,
-        "y": 200,
-        "w": 963,
-        "h": 1007
+        "x": 1525,
+        "y": 12,
+        "w": 901,
+        "h": 1195
       }
     },
     {
@@ -38887,7 +38960,7 @@
           "y": 387
         },
         {
-          "id": "P310",
+          "id": "P312",
           "part": "N02",
           "stock": "half",
           "w": 196,
@@ -38931,7 +39004,7 @@
           "y": 387
         },
         {
-          "id": "P311",
+          "id": "P313",
           "part": "N03",
           "stock": "half",
           "w": 196,
@@ -38975,7 +39048,7 @@
           "y": 387
         },
         {
-          "id": "P312",
+          "id": "P314",
           "part": "N04",
           "stock": "half",
           "w": 196,
@@ -39019,7 +39092,7 @@
           "y": 387
         },
         {
-          "id": "P313",
+          "id": "P315",
           "part": "N05",
           "stock": "half",
           "w": 196,
@@ -39063,7 +39136,7 @@
           "y": 387
         },
         {
-          "id": "P314",
+          "id": "P316",
           "part": "N06",
           "stock": "half",
           "w": 196,
@@ -39107,7 +39180,7 @@
           "y": 387
         },
         {
-          "id": "P315",
+          "id": "P317",
           "part": "N07",
           "stock": "half",
           "w": 196,
@@ -39151,7 +39224,7 @@
           "y": 387
         },
         {
-          "id": "P316",
+          "id": "P318",
           "part": "N09",
           "stock": "half",
           "w": 196,
@@ -39195,7 +39268,7 @@
           "y": 387
         },
         {
-          "id": "P317",
+          "id": "P319",
           "part": "N10",
           "stock": "half",
           "w": 196,
@@ -39239,7 +39312,7 @@
           "y": 387
         },
         {
-          "id": "P318",
+          "id": "P320",
           "part": "N11",
           "stock": "half",
           "w": 196,
@@ -39283,7 +39356,7 @@
           "y": 387
         },
         {
-          "id": "P319",
+          "id": "P321",
           "part": "N12",
           "stock": "half",
           "w": 196,
@@ -39327,7 +39400,7 @@
           "y": 387
         },
         {
-          "id": "P320",
+          "id": "P322",
           "part": "N13",
           "stock": "half",
           "w": 196,
@@ -39371,7 +39444,7 @@
           "y": 550
         },
         {
-          "id": "P321",
+          "id": "P323",
           "part": "N14",
           "stock": "half",
           "w": 196,

@@ -42,13 +42,22 @@ function addOptions(assembly, entries, parts, pods) {
   }
   const finishes = new Map();
   for (const part of parts) {
-    if (!part.box && !part.polygon && !part.pod) continue;
+    if (!part.box && !part.polygon && !part.pod && !part.lid) continue;
     const color = part.finishes[0].hex;
     if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
     const material = finishes.get(color);
     module(part.id, group => {
       if (part.box) {
         box(group,material,part.box.size.map(mm => mm/1000),part.box.center.map(mm => mm/1000));
+      } else if (part.lid) {
+        const {outlineMm,lowerMm,thicknessMm} = part.lid;
+        const shape = new Shape();
+        outlineMm.forEach(([x,z],i) => shape[i ? 'lineTo' : 'moveTo'](x/1000,z/1000));
+        shape.closePath();
+        const mesh = new Mesh(new ExtrudeGeometry(shape,{depth:thicknessMm/1000,bevelEnabled:false}),material);
+        mesh.rotation.x = -Math.PI/2;
+        mesh.position.y = lowerMm/1000;
+        group.add(mesh);
       } else if (part.pod) {
         const {shape:profile,centerMm} = part.pod;
         const center = centerMm.map(mm=>mm/1000);
@@ -137,6 +146,10 @@ export function buildLanderGeometry(gltf,data) {
     if (part.node === undefined) continue;
     const object = nodes.get(part.node);
     if (!object) throw new Error('Assembly part missing');
+    if (part.lid) {
+      object.visible = false;
+      continue;
+    }
     const cuts = data.boards.flat().filter(cut => cut.part === part.id);
     if (part.name.includes('isolation pad')) {
       object.visible = false;
