@@ -1,0 +1,139 @@
+import {Box3,BoxGeometry,CylinderGeometry,ExtrudeGeometry,Group,Mesh,MeshStandardMaterial,Shape,Vector3} from 'three';
+
+function partGeometry(object, cuts, section) {
+  object.updateWorldMatrix(true, true);
+  const center = object.worldToLocal(new Box3().setFromObject(object).getCenter(new Vector3()));
+  const colors = [0xc69453,0xb68146];
+  const replacement = new Group();
+  object.parent.add(replacement);
+  replacement.position.copy(object.position);
+  replacement.quaternion.copy(object.quaternion);
+  replacement.scale.copy(object.scale);
+  object.visible = false;
+  for (const cut of cuts) {
+    const [width,depth] = section.map(mm => mm/1000);
+    const material = new MeshStandardMaterial({color:colors[cut.side === -1 ? 0 : 1],roughness:.78});
+    const stud = new Mesh(new BoxGeometry(width,cut.length/1000,depth),material);
+    stud.userData.boardSide = cut.side;
+    stud.position.copy(center);
+    stud.position.x += cut.side * width / 2;
+    stud.userData.originalX = stud.position.x;
+    replacement.add(stud);
+  }
+  return replacement;
+}
+
+function addOptions(assembly, entries, parts) {
+  const trim = new MeshStandardMaterial({color: 0x263443, roughness: .7});
+  const lens = new MeshStandardMaterial({color: 0x5be7fa, emissive: 0x22aacc, emissiveIntensity: .75});
+  const restraint = new MeshStandardMaterial({color: 0x586b7a, roughness: .85});
+
+  function box(parent, material, size, position) {
+    const mesh = new Mesh(new BoxGeometry(...size), material);
+    mesh.position.fromArray(position);
+    parent.add(mesh);
+  }
+  function module(id, build) {
+    const group = new Group();
+    assembly.add(group);
+    build(group);
+    entries.set(id,group);
+  }
+  for (const [index,x] of [.91,3.34].entries()) {
+    module(`W0${index+1}`, group => box(group,restraint,[.075,.09,.105],[x,1.12,.0475]));
+  }
+  const finishes = new Map();
+  for (const part of parts) {
+    if (!part.box && !part.polygon) continue;
+    const color = part.finishes[0].hex;
+    if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
+    const material = finishes.get(color);
+    module(part.id, group => {
+      if (part.box) {
+        box(group,material,part.box.size.map(mm => mm/1000),part.box.center.map(mm => mm/1000));
+      } else {
+        const {points,x,thickness} = part.polygon;
+        const shape = new Shape();
+        points.forEach(([z,y],i) => shape[i ? 'lineTo' : 'moveTo'](z/1000,y/1000));
+        shape.closePath();
+        const mesh = new Mesh(new ExtrudeGeometry(shape,{depth:thickness/1000,bevelEnabled:false}),material);
+        mesh.rotation.y = -Math.PI/2;
+        mesh.position.x = (x+thickness)/1000;
+        group.add(mesh);
+      }
+    });
+  }
+  module('C01', group => box(group,restraint,[1.010,.590,.018],[2.328,.316,-.151]));
+  module('N01', group => box(group,trim,[.72,.05,.075],[2.133,1.457,-1.545]));
+  for (const [index,x] of [1.224,3.019].entries()) {
+    module(`N0${index+2}`, group => {
+      box(group,trim,[.19,.115,.075],[x,1.425,-1.545]);
+      const light = new Mesh(new CylinderGeometry(.036,.036,.014,20),lens);
+      light.rotation.x = Math.PI / 2;
+      light.position.set(x,1.425,-1.588);
+      group.add(light);
+    });
+  }
+}
+
+function fitMesh(object,part) {
+  const policy = part.wallFit;
+  const edge = {crown:-.135,deck:-.077,floor:-.057,cabin:-.058}[policy];
+  object.traverse(mesh => {
+    if (!mesh.isMesh) return;
+    mesh.geometry = mesh.geometry.clone();
+    const position = mesh.geometry.attributes.position;
+    for (let i=0; i<position.count; i++) {
+      let z = position.getZ(i);
+      if (policy && z>-.36) {
+        z = policy === 'transfer' ? .037+(z-.037)*(.122/.161)
+          : policy === 'brace' ? z+.120*Math.min(1,(z+.36)/.164)
+          : Math.min(.09,z+(.09-edge)*Math.min(1,(z+.36)/(edge+.36)));
+      }
+      if (part.zRearFace) {
+        const {frontMm,oldMm,targetMm}=part.zRearFace;
+        z=frontMm/1000+(z-frontMm/1000)*(targetMm-frontMm)/(oldMm-frontMm);
+      }
+      if (part.xSplice) {
+        const {anchorMm,originalMm,targetMm}=part.xSplice;
+        const x=anchorMm/1000+(position.getX(i)-anchorMm/1000)*(targetMm-anchorMm)/(originalMm-anchorMm);
+        position.setX(i,x);
+      }
+      position.setZ(i,z);
+    }
+    position.needsUpdate = true;
+    mesh.geometry.computeVertexNormals();
+    mesh.geometry.computeBoundingBox();
+    mesh.geometry.computeBoundingSphere();
+  });
+}
+
+// The browser and standalone export use the same closed, assembled geometry.
+export function buildLanderGeometry(gltf,data) {
+  const nodes = new Map();
+  gltf.scene.traverse(object => {
+    const index = gltf.parser.associations.get(object)?.nodes;
+    if (index !== undefined) nodes.set(index,object);
+  });
+  const assembly = nodes.get(data.assembly);
+  if (!assembly) throw new Error('Assembly root missing');
+  const entries = new Map();
+  for (const index of data.omitNodes) if (nodes.has(index)) nodes.get(index).visible = false;
+  for (const part of data.parts) {
+    if (part.node === undefined) continue;
+    const object = nodes.get(part.node);
+    if (!object) throw new Error('Assembly part missing');
+    const cuts = data.boards.flat().filter(cut => cut.part === part.id);
+    if (part.name.includes('isolation pad')) {
+      object.visible = false;
+      continue;
+    }
+    if (part.wallFit || part.xSplice || part.zRearFace) fitMesh(object,part);
+    const entry = cuts.length ? partGeometry(object,cuts,data.uprightSectionMm) : object;
+    entry.position.z += part.rearShift ?? 0;
+    if (part.shiftMm) entry.position.add(new Vector3(...part.shiftMm.map(mm=>mm/1000)));
+    entries.set(part.id,entry);
+  }
+  addOptions(assembly,entries,data.parts);
+  return {assembly,entries};
+}
