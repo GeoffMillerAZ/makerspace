@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2438mm" height="1219mm" viewBox="0 0 2438 1219">
+<title>Guard trial · sheet 16 · revised shapes only</title>
+<desc>Millimetres. Development reference. Blue through contours, purple recess boundaries. The other stock blanks are omitted. Confirm hardware and guard design before fabrication.</desc>
+<g id="outside-profiles" fill="none" stroke="#18362c" stroke-width="0.5"><polygon id="P369-GI05" points="15.000,873.000 15.000,662.000 988.966,662.000 1149.034,873.000"/></g>
+<g id="through-openings" fill="none" stroke="#326274" stroke-width="0.5"><polygon id="P369-through-1" points="85.000,816.667 85.000,788.667 93.000,780.667 985.989,780.667 993.989,788.667 993.989,816.667 985.989,824.667 93.000,824.667"/><polygon id="P369-through-2" points="85.000,746.333 85.000,718.333 93.000,710.333 932.632,710.333 940.632,718.333 940.632,746.333 932.632,754.333 93.000,754.333"/></g>
+<g id="recess-references" fill="none" stroke="#766392" stroke-width="0.5"></g>
+<g id="labels" font-size="16" fill="#1a3530"><text x="27" y="686">P369 / GI05</text></g>
+</svg>

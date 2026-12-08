@@ -304,6 +304,31 @@
         ],
         "deckSeatGuides": "lander-deck-seat-setout-033.html"
       }
+    },
+    {
+      "bytes": 4505856,
+      "sha256": "341946fea875dac4a360647ddfef56148a1d1e6bd6231710687b5f4a5b874d2b",
+      "triangles": 72952,
+      "model": "lunar-lander-assembly-034.glb",
+      "recipeSha256": "0060f80e4344956b29acce8cd6c0ac16ade1e20d20b29578362b5992a8285022",
+      "parts": 713,
+      "review": {
+        "page": "lander-open-034.html",
+        "kit": "lander-open-034.json",
+        "kitSha256": "6bf0a12c67961dddc66bf661cb01f443e4edd484a84d6cfe30696a0c6e5728d9",
+        "guardProfiles": [
+          "lander-guard-034-sheet-07.svg",
+          "lander-guard-034-sheet-09.svg",
+          "lander-guard-034-sheet-10.svg",
+          "lander-guard-034-sheet-11.svg",
+          "lander-guard-034-sheet-16.svg",
+          "lander-guard-034-sheet-20.svg",
+          "lander-guard-034-sheet-21.svg",
+          "lander-guard-034-sheet-22.svg",
+          "lander-guard-034-sheet-23.svg",
+          "lander-guard-materials-034.csv"
+        ]
+      }
     }
   ]
 }

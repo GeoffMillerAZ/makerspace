@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2438mm" height="1219mm" viewBox="0 0 2438 1219">
+<title>Guard trial · sheet 21 · revised shapes only</title>
+<desc>Millimetres. Development reference. Blue through contours, purple recess boundaries. The other stock blanks are omitted. Confirm hardware and guard design before fabrication.</desc>
+<g id="outside-profiles" fill="none" stroke="#18362c" stroke-width="0.5"><polygon id="P214-M017" points="2120.000,15.000 2120.000,208.000 2393.000,208.000 2393.000,15.000"/></g>
+<g id="through-openings" fill="none" stroke="#326274" stroke-width="0.5"><polygon id="P214-through-1" points="2384.250,111.500 2384.030,114.800 2383.390,118.040 2382.330,121.160 2380.870,124.120 2379.030,126.870 2376.850,129.350 2374.370,131.530 2371.620,133.370 2368.660,134.830 2365.540,135.890 2362.300,136.530 2359.000,136.750 2355.700,136.530 2352.460,135.890 2349.340,134.830 2346.380,133.370 2343.630,131.530 2341.150,129.350 2338.970,126.870 2337.130,124.120 2335.670,121.160 2334.610,118.040 2333.970,114.800 2333.750,111.500 2333.970,108.200 2334.610,104.960 2335.670,101.840 2337.130,98.880 2338.970,96.130 2341.150,93.650 2343.630,91.470 2346.380,89.630 2349.340,88.170 2352.460,87.110 2355.700,86.470 2359.000,86.250 2362.300,86.470 2365.540,87.110 2368.660,88.170 2371.620,89.630 2374.370,91.470 2376.850,93.650 2379.030,96.130 2380.870,98.870 2382.330,101.840 2383.390,104.960 2384.030,108.200"/></g>
+<g id="recess-references" fill="none" stroke="#766392" stroke-width="0.5"><circle id="P214-recess" cx="2359" cy="111.5" r="31"><title>3 mm reference pocket depth</title></circle></g>
+<g id="labels" font-size="16" fill="#1a3530"><text x="2132" y="39">P214 / M017</text></g>
+</svg>
