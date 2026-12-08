@@ -1,4 +1,5 @@
 import {Box3,BoxGeometry,CylinderGeometry,ExtrudeGeometry,Group,Mesh,MeshStandardMaterial,Shape,Vector3} from 'three';
+import {trimPanel} from './lander-panel-cut.js';
 
 function partGeometry(object, cuts, section) {
   object.updateWorldMatrix(true, true);
@@ -113,6 +114,7 @@ function fitMesh(object,part) {
       }
       position.setZ(i,z);
     }
+    if (part.panelCut) mesh.geometry = trimPanel(mesh.geometry,part.panelCut);
     position.needsUpdate = true;
     mesh.geometry.computeVertexNormals();
     mesh.geometry.computeBoundingBox();
@@ -140,7 +142,7 @@ export function buildLanderGeometry(gltf,data) {
       object.visible = false;
       continue;
     }
-    if (part.wallFit || part.xSplice || part.zRearFace) fitMesh(object,part);
+    if (part.wallFit || part.xSplice || part.zRearFace || part.panelCut) fitMesh(object,part);
     const entry = cuts.length ? partGeometry(object,cuts,data.uprightSectionMm) : object;
     entry.position.z += part.rearShift ?? 0;
     if (part.shiftMm) entry.position.add(new Vector3(...part.shiftMm.map(mm=>mm/1000)));

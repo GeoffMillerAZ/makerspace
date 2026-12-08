@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "current": "lunar-lander-assembly-004.glb",
+  "current": "lunar-lander-assembly-005.glb",
   "revisions": [
     {
       "model": "lunar-lander-assembly-001.glb",
@@ -32,6 +32,14 @@
       "triangles": 74148,
       "model": "lunar-lander-assembly-004.glb",
       "recipeSha256": "e5bb24c8057651e3fa2b1ec7048f749868248adcb71fcf36a0620dfbeabca0fe",
+      "parts": 446
+    },
+    {
+      "bytes": 3372908,
+      "sha256": "0589ab438274de751e28f712434fe8a8ae55f2d43072bba7f8900fad25f5c413",
+      "triangles": 74088,
+      "model": "lunar-lander-assembly-005.glb",
+      "recipeSha256": "823da1e2e61d9a52e72ae2e241820d3bfe091ac6e706936bd3f7855e88d24370",
       "parts": 446
     }
   ]

@@ -3062,6 +3062,14 @@
           "hex": "#d6dad5"
         }
       ],
+      "panelCut": {
+        "normal": [
+          0.9418264,
+          0.3359959,
+          0.008348
+        ],
+        "offsetMm": 2035.066
+      },
       "wallFit": "cabin",
       "bench": 51,
       "module": "roof"
@@ -3077,6 +3085,14 @@
           "hex": "#d6dad5"
         }
       ],
+      "panelCut": {
+        "normal": [
+          0.9417953,
+          0.3361869,
+          0
+        ],
+        "offsetMm": 2041.231
+      },
       "wallFit": "cabin",
       "bench": 51,
       "module": "roof"
@@ -9716,19 +9732,19 @@
     },
     {
       "part": "L170",
-      "reason": "Port access edge: resolve the mating edge before cutting. See canopy seam review."
+      "reason": "Port access edge: verify backing, trim and actual stock on the square-cut joint. See canopy seam review."
     },
     {
       "part": "L165",
-      "reason": "Port access edge: resolve the mating edge before cutting. See canopy seam review."
+      "reason": "Port access edge: verify backing, trim and actual stock on the square-cut joint. See canopy seam review."
     },
     {
       "part": "L171",
-      "reason": "Port front wing: resolve the mating edge before cutting. See canopy seam review."
+      "reason": "Port front wing: verify backing, trim and actual stock on the square-cut joint. See canopy seam review."
     },
     {
       "part": "L166",
-      "reason": "Port front wing: resolve the mating edge before cutting. See canopy seam review."
+      "reason": "Port front wing: verify backing, trim and actual stock on the square-cut joint. See canopy seam review."
     }
   ],
   "podGeometry": {
