@@ -6,8 +6,11 @@ const concept = document.querySelector('#concept');
 const variant = document.querySelector('#variant');
 const closet = document.querySelector('#closet-estimate');
 let closetWanted = false;
+let assemblyTimer;
 const { waiting, configureDetail, preferredView, dispose } = createStage(viewer, status, 'Loading the concept model…');
 const byId = id => document.getElementById(id);
+const assemblyPlay = byId('assembly-play');
+const assemblyPosition = byId('assembly-position');
 const validText = value => typeof value === 'string' && value.trim().length > 0;
 const validId = value => validText(value) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 function asset(path, folder, extension) {
@@ -53,6 +56,7 @@ function list(id, values) {
   byId(id).replaceChildren(...values.map(value => { const li = document.createElement('li'); li.textContent = value; return li; }));
 }
 function show(study, appearance) {
+  stopAssembly();
   configureDetail(study.focus);
   concept.value = study.id;
   variant.replaceChildren(...study.variants.map(v => new Option(v.label, v.id)));
@@ -81,7 +85,9 @@ function show(study, appearance) {
   const frames = study.assemblyImages ?? [];
   byId('assembly-steps').hidden = !frames.length;
   byId('assembly-step').replaceChildren(...frames.map((_, i) => new Option(`Step ${i + 1}`, String(i))));
+  byId('assembly-step').disabled = !frames.length;
   byId('assembly-images').replaceChildren(...frames.map(makeFigure));
+  if (assemblyPlay) assemblyPlay.hidden = frames.length < 2;
   showAssemblyStep();
   viewer.alt = study.description + (showingEstimate ? ' Includes the speculative interior of the additional TV-wall closet.' : '');
   const download = byId('download-model'); download.href = asset(model.model, 'models', 'glb'); download.download = `${study.id}-${appearance.id}${showingEstimate ? '-closet-estimate' : ''}.glb`;
@@ -92,9 +98,52 @@ function show(study, appearance) {
 }
 function showAssemblyStep() {
   const index = Number(byId('assembly-step').value);
-  [...byId('assembly-images').children].forEach((frame, i) => { frame.hidden = i !== index; });
+  const frames = [...byId('assembly-images').children];
+  frames.forEach((frame, i) => { frame.hidden = i !== index; });
+  if (assemblyPosition) assemblyPosition.textContent = frames.length ? `Step ${index + 1} of ${frames.length}` : '';
 }
-byId('assembly-step').addEventListener('change', showAssemblyStep);
+function stopAssembly() {
+  clearInterval(assemblyTimer);
+  assemblyTimer = undefined;
+  if (assemblyPlay) {
+    assemblyPlay.textContent = 'Play build stages';
+  }
+}
+function pauseAssembly() {
+  if (assemblyTimer === undefined) return;
+  stopAssembly();
+  showAssemblyStep();
+}
+byId('assembly-step').addEventListener('change', () => { stopAssembly(); showAssemblyStep(); });
+byId('assembly-images').addEventListener('focusin', pauseAssembly);
+assemblyPlay?.addEventListener('click', () => {
+  if (assemblyTimer !== undefined) { pauseAssembly(); return; }
+  const select = byId('assembly-step');
+  if (select.options.length < 2) return;
+  const images = [...byId('assembly-images').querySelectorAll('img')];
+  images.forEach(img => { img.loading = 'eager'; });
+  if (select.selectedIndex === select.options.length - 1) select.selectedIndex = 0;
+  showAssemblyStep();
+  assemblyPlay.textContent = 'Pause build stages';
+  const started = Date.now();
+  assemblyTimer = setInterval(() => {
+    const next = images[select.selectedIndex + 1];
+    const current = images[select.selectedIndex];
+    if (!next || [current, next].some(img => (img.complete && !img.naturalWidth) || (!img.complete && Date.now() - started > 45000))) {
+      stopAssembly();
+      if (assemblyPosition) assemblyPosition.textContent = 'A stage image could not load. Reload or use the individual views.';
+      return;
+    }
+    if (!current.complete || !next.complete) {
+      if (assemblyPosition) assemblyPosition.textContent = `Loading step ${select.selectedIndex + (current.complete ? 2 : 1)}…`;
+      return;
+    }
+    select.selectedIndex += 1;
+    showAssemblyStep();
+    if (select.selectedIndex === select.options.length - 1) stopAssembly();
+  }, 2500);
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAssembly(); });
 async function init() {
   let data;
   try {
@@ -117,9 +166,12 @@ async function init() {
   closetWanted = requestedCloset === 'estimate';
   if (requestedCloset && (requestedCloset !== 'estimate' || !appearance.speculation)) status.textContent += ' That closet estimate is unavailable for this selection.';
   show(study, appearance);
+  concept.disabled = false;
+  variant.disabled = false;
+  document.querySelectorAll('.concept-explore').forEach(link => { link.hidden = false; });
   closet.addEventListener('change', () => { closetWanted = closet.checked; const s = data.studies.find(x => x.id === concept.value); show(s, s.variants.find(v => v.id === variant.value)); });
   concept.addEventListener('change', () => { const s = data.studies.find(x => x.id === concept.value); show(s, s.variants[0]); });
   variant.addEventListener('change', () => { const s = data.studies.find(x => x.id === concept.value); show(s, s.variants.find(v => v.id === variant.value)); });
 }
-window.addEventListener('pagehide', dispose);
+window.addEventListener('pagehide', () => { pauseAssembly(); dispose(); });
 waiting(); init();

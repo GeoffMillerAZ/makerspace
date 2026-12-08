@@ -8,6 +8,419 @@
       "description": "A complete single-seat scout craft above a recessed planetary habitat. A faceted nose projects beyond the lower front, while the proposed occupied deck remains on floor-bearing support modules.",
       "placement": "Original TV wall. Sofa near the window and TV on the former couch wall. Nine loose lounge items are parked; original furniture remains in room revision 003.",
       "footprint": "About 2.54 m overall width including the stair tower, with about 2.12 m overall depth. The ship body is about 1.70 m wide. Scan-derived planning dimensions.",
+      "access": "Seven risers of about 0.174 m with six treads at about 0.242 m going. Revised forward-hinged inward gate: the 460 mm crouched approach proxy clears with only 4 mm radial margin. This ends at the cabin approach, not on the cushion. Hardware, grip continuity, field tolerance and the full transfer require a mockup.",
+      "headroom": "Deck at 1.22 m; about 1.07 m under the beam. The assumed seated-motion envelope leaves about 96 mm under the sampled canopy and the canopy about 85 mm below the inferred ceiling. Upper use is seated, lower use crouched. These are unmeasured assumptions.",
+      "focus": {
+        "target": [
+          2.34,
+          0.65,
+          -0.55
+        ],
+        "orbit": [
+          175,
+          55,
+          6.5
+        ]
+      },
+      "features": [
+        "Finished faceted canopy, framed glazing, projecting nose, layered planet terrain and portholes. The nose is a decorative projection beyond an occupant baffle, not an occupied cantilever.",
+        "Purchased-size cockpit pad, removable joystick/button console, layered star chart and a revised inward gate with a separately checked sweep.",
+        "Lower pretend-home/science bench, reading cushion, shelves and toy-storage modules. Flat facets, ribs and cabinet boxes keep the build approach CNC-focused."
+      ],
+      "tradeoffs": [
+        "The 5 ft 6 in child proxy clears the assumed upper seated envelope but fails upright seated fit on the lower reading cushion, even without motion allowance. The lower seat is for smaller children or reclined use, subject to a trial. Neither level provides standing height. Real ceiling/fixture clearance, transfer motion and ventilation remain unverified.",
+        "Approach route proxies are about 0.92 m to D01/window, 1.14 m to the stairs and 0.88 m to the den. The den misses the 0.90 m planning target by 20 mm. These paths stop at approaches; door/gate traversal and comfortable human use remain unverified.",
+        "Frame sizes, bearing contacts and depicted barriers show support intent only. Step footing is simplified with a 3 mm modeled gap, and the deck has a 59 mm edge projection beyond its front rail. These need actual connection/footing design and establish no load rating. Large panels need engineered splits, stock/tooling checks and manageable modules."
+      ],
+      "assembly": [
+        "Assemble floor-bearing cabinet/support modules and protected stair access. Keep their identities separate from the painted ship and habitat cladding.",
+        "Fit the proposed deck cassettes and cockpit ribs, then roof facets, window frames and removable nose/shoulder panels. Qualify the connections and guarding before fabrication.",
+        "Add storage, purchased cushions, removable controls and separately painted layered artwork. CNC locating grooves, timber-position templates, pilots, part numbers, wire channels and final cutting files follow concept selection."
+      ],
+      "variants": [
+        {
+          "id": "finished",
+          "label": "Finished enclosure and interior",
+          "model": "../assets/models/orbital-scout-r03-main.glb",
+          "bytes": 3941412,
+          "sha256": "68cfbbbc296e317574a97d145db68a33160f0e0f166d8fa60a762893a08909ea",
+          "geometry": "88,694 triangles",
+          "note": "Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed.",
+          "speculation": {
+            "model": "../assets/models/orbital-scout-r03-with-closet.glb",
+            "bytes": 3946628,
+            "sha256": "e44bdaf0cc4d66d94248ab56051ca077ddaf28d87be38ce6f186982a62039f30",
+            "geometry": "88,742 triangles",
+            "note": "Includes only four translucent parts estimating the unscanned D01 walk-in closet, about 1.45 \u00d7 1.66 m with a 2.13 m visual wall height. These dimensions are illustrative, not measured. Existing walls and the closed door remain intact. This is separate from the girls bedroom closet and a possible passage. Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed."
+          }
+        },
+        {
+          "id": "structure",
+          "label": "Structure and access study",
+          "model": "../assets/models/orbital-scout-r03-structure.glb",
+          "bytes": 2278828,
+          "sha256": "724a54a5ad632ecfc9e640e233b83efeb0408bbfc7bbc8eeeef92447b0eab35e",
+          "geometry": "45,950 triangles",
+          "note": "Inspection view with theme/cladding hidden. Access and support geometry remain; enclosure, bracing and connections are not qualified. Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed.",
+          "speculation": {
+            "model": "../assets/models/orbital-scout-r03-structure-with-closet.glb",
+            "bytes": 2284044,
+            "sha256": "33cc7b07d0e1f14ca6527c65f7f0398a0f541f559f093a023d6b3ea626174216",
+            "geometry": "45,998 triangles",
+            "note": "Includes only four translucent parts estimating the unscanned D01 walk-in closet, about 1.45 \u00d7 1.66 m with a 2.13 m visual wall height. These dimensions are illustrative, not measured. Existing walls and the closed door remain intact. This is separate from the girls bedroom closet and a possible passage. Inspection view with theme/cladding hidden. Access and support geometry remain; enclosure, bracing and connections are not qualified. Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed."
+          }
+        }
+      ],
+      "images": [
+        {
+          "src": "../assets/concepts/orbital-scout-r03-studio.png",
+          "alt": "Orbital Scout: studio review",
+          "caption": "Actual CAD geometry with finished enclosure, interior and theme. This is a design review render, not a photo or structural qualification.",
+          "width": 1512,
+          "height": 1080
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-room.png",
+          "alt": "Orbital Scout: room review",
+          "caption": "The actual concept in the reconstructed room, using its proposed furniture layout. Source dimensions, fixtures and operating clearances remain unmeasured.",
+          "width": 1512,
+          "height": 1080
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-front.png",
+          "alt": "Orbital Scout: front review",
+          "caption": "Matched front view showing actual modeled proportions, including access and the front enclosure.",
+          "width": 1512,
+          "height": 1080
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-interior.png",
+          "alt": "Orbital Scout: interior review",
+          "caption": "Same CAD parts with selected enclosure surfaces removed for inspection. Hardware, joints and physical use remain for qualification. The tall-child proxy does not fit upright on the lower reading cushion; that perch is for smaller children or reclined use pending a trial.",
+          "width": 1512,
+          "height": 1080
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-rear.png",
+          "alt": "Orbital Scout: rear review",
+          "caption": "Rear and access-side completeness of the actual CAD geometry. Inspection does not establish safe assembly or use.",
+          "width": 1512,
+          "height": 1080
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-fit-plate.png",
+          "alt": "Orbital Scout: fit plate review",
+          "caption": "Geometry-based room approaches and occupied-height assumptions. A route to an approach is distinct from traversing a door, gate or the full interior.",
+          "width": 1480,
+          "height": 1040
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-gate-plan.png",
+          "alt": "Orbital Scout: gate plan review",
+          "caption": "Revised inward gate sweep and 460 mm crouched approach. Only 4 mm radial proxy clearance remains. Hardware, grip, tolerances and movement onto the pads need a full-size trial.",
+          "width": 1480,
+          "height": 1040
+        }
+      ],
+      "showcase": true,
+      "summary": "Compact TV-wall craft. One seated upper cockpit over a crouching planetary den.",
+      "assemblyImages": [
+        {
+          "src": "../assets/concepts/orbital-scout-r03-assembly-01-public.png",
+          "alt": "Orbital Scout assembly stage 1: Locate modules above the existing upstairs floor",
+          "caption": "Stage 1: Four proposed bearing pads locate the support frame. Stair footing is unfinished. Floor capacity and flooring protection remain unqualified.",
+          "width": 1330,
+          "height": 950
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-assembly-02-public.png",
+          "alt": "Orbital Scout assembly stage 2: Set demountable uprights and rails",
+          "caption": "Stage 2: Set demountable uprights and rails. Locate the boxed piers, deck beams and edge ties. Conceal them in the enclosure at finish.",
+          "width": 1330,
+          "height": 950
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-assembly-03-public.png",
+          "alt": "Orbital Scout assembly stage 3: Set supported floor cassettes",
+          "caption": "Stage 3: Set supported floor cassettes. Three lift-out deck panels share the beam contacts. The short deck edge needs joinery and capacity review.",
+          "width": 1330,
+          "height": 950
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-assembly-04-public.png",
+          "alt": "Orbital Scout assembly stage 4: Add enclosed stair, guards and transfer",
+          "caption": "Stage 4: Proposed stair, guard and revised gate modules. Temporary bracing, footing, hinge/latch hardware and protection remain to be engineered.",
+          "width": 1330,
+          "height": 950
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-assembly-05-public.png",
+          "alt": "Orbital Scout assembly stage 5: Install internal cabinets and removable controls",
+          "caption": "Stage 5: Install internal cabinets and removable controls. Reading case, lower galley, drawers, pad and control cassette stay separate. Add the facade liners as small parts.",
+          "width": 1330,
+          "height": 950
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r03-assembly-06-public.png",
+          "alt": "Orbital Scout assembly stage 6: Fit planar shells and decorative layers",
+          "caption": "Stage 6: Planar enclosure facets, decorative prow and separately painted layers complete the appearance. Machining interfaces, connections and the construction procedure are not qualified.",
+          "width": 1330,
+          "height": 950
+        }
+      ]
+    },
+    {
+      "id": "lunar-command-lander",
+      "title": "Lunar Lander \u00b7 wider wall",
+      "showcase": true,
+      "summary": "Broader two-seat command bridge and planetary habitat on the other wall.",
+      "description": "A two-seat panoramic command craft with a faceted projecting nose, shallow skylight crown and recessed lunar habitat. The wider wall changes the furniture arrangement.",
+      "placement": "Former couch wall. Sofa on the original TV wall facing the fort, with the TV behind the sofa. This gives up normal sofa-to-TV viewing. Nine loose lounge items are parked; original furniture remains in room revision 003.",
+      "footprint": "About 3.47 m overall width including stairs \u00d7 2.12 m overall depth \u00d7 2.65 m high. Scan-derived planning envelope, not physical measurements.",
+      "access": "Seven risers of about 0.174 m with six treads at about 0.242 m going. Revised forward-hinged inward gate: the 460 mm crouched approach proxy clears with only 4 mm radial margin. This ends at the cabin approach, not on the cushion. Hardware, grip continuity, field tolerance and the full transfer require a mockup.",
+      "headroom": "Two seated-motion proxies clear the actual canopy by about 118 mm and 88 mm. The canopy is about 88 mm below the inferred 2.74 m ceiling. Upper use is seated/crouched; the lower den has no standing height.",
+      "focus": {
+        "target": [
+          2.77,
+          0.65,
+          -3.55
+        ],
+        "orbit": [
+          0,
+          55,
+          7.3
+        ]
+      },
+      "features": [
+        "Two purchased-size cockpit pads and separate joystick/button stations, panoramic framed glazing, a skylight crown and layered lunar artwork.",
+        "A complete lower habitat with portholes, pretend-home/science counter, storage and a reading perch for smaller or reclined users.",
+        "Planar hull facets, proposed split beam sections and cabinet-like modules. Frame and access can be inspected separately from cladding and theme."
+      ],
+      "tradeoffs": [
+        "The original couch/TV viewing arrangement is lost. Main D01/window approach proxies are about 0.949 m, stair approach 1.138 m and lower-habitat approach 1.124 m. Paths stop at approaches; real door/window operation remains unverified.",
+        "The tall-child proxy fails upright fit on the lower reading cushion. Neither occupied level offers standing height. The revised gate approach has only 4 mm radial model margin and needs a physical trial.",
+        "The proposed deck edge projects about 76 mm beyond its front rail, and stair footing is simplified. Connections, bracing, barriers, glazing, floor capacity, anchor locations and module splits remain for engineering. No load rating is established."
+      ],
+      "assembly": [
+        "Assemble floor-bearing cabinet/support modules and protected stair access. Keep their identities separate from the painted ship and habitat cladding.",
+        "Fit the proposed deck cassettes and cockpit ribs, then roof facets, window frames and removable nose/shoulder panels. Qualify the connections and guarding before fabrication.",
+        "Add storage, purchased cushions, removable controls and separately painted layered artwork. CNC locating grooves, timber-position templates, pilots, part numbers, wire channels and final cutting files follow concept selection."
+      ],
+      "variants": [
+        {
+          "id": "finished",
+          "label": "Finished enclosure and interior",
+          "model": "../assets/models/lunar-command-lander-r03-main.glb",
+          "bytes": 4051136,
+          "sha256": "a6b1164d0254f8570da09c131fcbc0d0b8891522d2ce7d1456ba54b460e11803",
+          "geometry": "91,314 triangles",
+          "note": "Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed.",
+          "speculation": {
+            "model": "../assets/models/lunar-command-lander-r03-with-closet.glb",
+            "bytes": 4056352,
+            "sha256": "d58a118438eaab44a6c0188cfcdcbf2a9283caea64236a29b435c2b3a3326d63",
+            "geometry": "91,362 triangles",
+            "note": "Includes only four translucent parts estimating the unscanned D01 walk-in closet, about 1.45 \u00d7 1.66 m with a 2.13 m visual wall height. These dimensions are illustrative, not measured. Existing walls and the closed door remain intact. This is separate from the girls bedroom closet and a possible passage. Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed."
+          }
+        },
+        {
+          "id": "structure",
+          "label": "Structure and access study",
+          "model": "../assets/models/lunar-command-lander-r03-structure.glb",
+          "bytes": 2295548,
+          "sha256": "968a71bdbaf10d641d0ba82da04f3cf0305f19834aa7384fd4cd666c84e3e364",
+          "geometry": "45,770 triangles",
+          "note": "Inspection view with theme/cladding hidden. Access and support geometry remain; enclosure, bracing and connections are not qualified. Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed.",
+          "speculation": {
+            "model": "../assets/models/lunar-command-lander-r03-structure-with-closet.glb",
+            "bytes": 2300764,
+            "sha256": "bffb7a8fcbc685ab3b8b112209a2421cb8acc527941566d32b91e87a30644040",
+            "geometry": "45,818 triangles",
+            "note": "Includes only four translucent parts estimating the unscanned D01 walk-in closet, about 1.45 \u00d7 1.66 m with a 2.13 m visual wall height. These dimensions are illustrative, not measured. Existing walls and the closed door remain intact. This is separate from the girls bedroom closet and a possible passage. Inspection view with theme/cladding hidden. Access and support geometry remain; enclosure, bracing and connections are not qualified. Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed."
+          }
+        }
+      ],
+      "images": [
+        {
+          "src": "../assets/concepts/lunar-command-lander-r03-studio.png",
+          "alt": "Lunar Command Lander: studio review",
+          "caption": "Actual CAD geometry with finished enclosure, interior and theme. This is a design review render, not a photo or structural qualification.",
+          "width": 1470,
+          "height": 1050
+        },
+        {
+          "src": "../assets/concepts/lunar-command-lander-r03-room.png",
+          "alt": "Lunar Command Lander: room review",
+          "caption": "The actual concept in the reconstructed room, using its proposed furniture layout. Source dimensions, fixtures and operating clearances remain unmeasured.",
+          "width": 1470,
+          "height": 1050
+        },
+        {
+          "src": "../assets/concepts/lunar-command-lander-r03-front.png",
+          "alt": "Lunar Command Lander: front review",
+          "caption": "Matched front view showing actual modeled proportions, including access and the front enclosure.",
+          "width": 1470,
+          "height": 1050
+        },
+        {
+          "src": "../assets/concepts/lunar-command-lander-r03-interior.png",
+          "alt": "Lunar Command Lander: interior review",
+          "caption": "Same CAD parts with selected enclosure surfaces removed for inspection. Hardware, joints and physical use remain for qualification. The tall-child proxy does not fit upright on the lower reading cushion; that perch is for smaller children or reclined use pending a trial.",
+          "width": 1470,
+          "height": 1050
+        },
+        {
+          "src": "../assets/concepts/lunar-command-lander-r03-rear.png",
+          "alt": "Lunar Command Lander: rear review",
+          "caption": "Rear and access-side completeness of the actual CAD geometry. Inspection does not establish safe assembly or use.",
+          "width": 1470,
+          "height": 1050
+        },
+        {
+          "src": "../assets/concepts/lunar-command-lander-r03-fit-plate.png",
+          "alt": "Lunar Command Lander: fit plate review",
+          "caption": "Geometry-based room approaches and occupied-height assumptions. A route to an approach is distinct from traversing a door, gate or the full interior.",
+          "width": 1480,
+          "height": 1040
+        },
+        {
+          "src": "../assets/concepts/lunar-command-lander-r03-gate-plan.png",
+          "alt": "Lunar Command Lander: gate plan review",
+          "caption": "Revised inward gate sweep and 460 mm crouched approach. Only 4 mm radial proxy clearance remains. Hardware, grip, tolerances and movement onto the pads need a full-size trial.",
+          "width": 1480,
+          "height": 1040
+        }
+      ]
+    },
+    {
+      "id": "terrain-explorer",
+      "title": "Terrain Explorer \u00b7 ground level",
+      "showcase": true,
+      "summary": "Standing-height capsule with two low seats, controls, pretend-home play and cargo storage.",
+      "description": "A finished single-level expedition capsule with a broad portal, two low purchased-size pads, side windows, removable controls, a pretend kitchen/science counter and a separate cargo module. There is no occupied upper platform.",
+      "placement": "Original TV wall. Sofa near the window and TV on the former couch wall. Nine loose lounge items are parked; the original arrangement remains in room revision 003.",
+      "footprint": "About 2.61 m wide \u00d7 1.38 m body depth \u00d7 2.35 m high. The cargo module reserves a further 0.36 m stroke. Scan-derived planning dimensions.",
+      "access": "Centered portal height about 2.04 m, or 1.96 m above the low plinth, exceeds the 1.6764 m standing-height proxy. Modeled interior routes are about 0.515 m at the portal, 0.520 m to seats and 0.590 m to the worktop. Shoulder width, reach and comfortable movement need a trial.",
+      "headroom": "Both seated torso/head proxies clear after recessing the rear shelf and props. The standing portal and two seated envelopes are separate geometry checks; they do not establish whole-body movement or actual child fit.",
+      "focus": {
+        "target": [
+          2.39,
+          0.45,
+          -0.36
+        ],
+        "orbit": [
+          175,
+          55,
+          6.0
+        ]
+      },
+      "features": [
+        "A complete faceted roof and enclosure, side windows, two purchased-size seat pads and separately painted expedition/terrain layers.",
+        "Side mission controls, a pretend kitchen/science worktop, rear display shelf and cargo storage with a modeled 360 mm movement.",
+        "No loft climb or upper occupied deck. The same CNC-first cabinet, planar cladding and removable-art approach remains visible in the structure view."
+      ],
+      "tradeoffs": [
+        "This trades the upper spaceship loft for standing headroom and fewer elevated-access parts. The decorative roof is not qualified for climbing or occupancy.",
+        "The main room approach proxy is about 0.920 m and entry approach 1.030 m. Interior seat approaches are much narrower and require a full-size trial; the model is not an accessibility or code approval.",
+        "The complete cargo body, face and pull now clear their 360 mm sweep with 6 mm test padding; the reserved open-state approach is about 0.560 m. Slides, supports, grip/reach, cushions, bracing and physical movement remain unqualified. Rejected earlier cargo and shelf collisions are kept private."
+      ],
+      "assembly": [
+        "Assemble manageable support and seat/storage boxes with the proposed standing-height portal frame. Qualify joints, stability and foreseeable climbing before fabrication.",
+        "Fit planar roof and wall facets, windows, removable control modules and the rear shelf. Final joints, pilots, locating features, part labels and wire paths follow concept selection.",
+        "Add purchased cushions, separately painted layered terrain art and the removable cargo module. Confirm the actual hardware and stroke with a physical sample."
+      ],
+      "variants": [
+        {
+          "id": "finished",
+          "label": "Finished enclosure and interior",
+          "model": "../assets/models/terrain-explorer-r04-main.glb",
+          "bytes": 2437252,
+          "sha256": "93d7f7ad9b575d7e5b70a9673b9312a9e86434807285eabe599bcae6c086f9de",
+          "geometry": "50,770 triangles",
+          "note": "Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed.",
+          "speculation": {
+            "model": "../assets/models/terrain-explorer-r04-with-closet.glb",
+            "bytes": 2442460,
+            "sha256": "62083e769c7461c6a06f3d7ac9fe88793576619e2587782f0d0488ca06a1d61d",
+            "geometry": "50,818 triangles",
+            "note": "Includes only four translucent parts estimating the unscanned D01 walk-in closet, about 1.45 \u00d7 1.66 m with a 2.13 m visual wall height. These dimensions are illustrative, not measured. Existing walls and the closed door remain intact. This is separate from the girls bedroom closet and a possible passage. Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed."
+          }
+        },
+        {
+          "id": "structure",
+          "label": "Structure and access study",
+          "model": "../assets/models/terrain-explorer-r04-structure.glb",
+          "bytes": 1607212,
+          "sha256": "345d483a7161fe083a3c35fb590897a790b59d9b38c0cf2ad412d8ea4feede91",
+          "geometry": "29,278 triangles",
+          "note": "Inspection view with theme/cladding hidden. Access and support geometry remain; enclosure, bracing and connections are not qualified. Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed.",
+          "speculation": {
+            "model": "../assets/models/terrain-explorer-r04-structure-with-closet.glb",
+            "bytes": 1612404,
+            "sha256": "3c7abcb7b5b3ad9b467137975f9f9081a8d47a5869d82937dcbe0ddbbfd52771",
+            "geometry": "29,326 triangles",
+            "note": "Includes only four translucent parts estimating the unscanned D01 walk-in closet, about 1.45 \u00d7 1.66 m with a 2.13 m visual wall height. These dimensions are illustrative, not measured. Existing walls and the closed door remain intact. This is separate from the girls bedroom closet and a possible passage. Inspection view with theme/cladding hidden. Access and support geometry remain; enclosure, bracing and connections are not qualified. Provisional concept geometry and support envelopes. Physical fit, upstairs floor capacity, joints, hardware, guarding, glazing and anchorage remain unqualified. No ceiling support or fabrication readiness is claimed."
+          }
+        }
+      ],
+      "images": [
+        {
+          "src": "../assets/concepts/terrain-explorer-r04-studio.png",
+          "alt": "Terrain Explorer Capsule: studio review",
+          "caption": "Actual CAD geometry with finished enclosure, interior and theme. This is a design review render, not a photo or structural qualification.",
+          "width": 1470,
+          "height": 1050
+        },
+        {
+          "src": "../assets/concepts/terrain-explorer-r04-room.png",
+          "alt": "Terrain Explorer Capsule: room review",
+          "caption": "The actual concept in the reconstructed room, using its proposed furniture layout. Source dimensions, fixtures and operating clearances remain unmeasured.",
+          "width": 1470,
+          "height": 1050
+        },
+        {
+          "src": "../assets/concepts/terrain-explorer-r04-front.png",
+          "alt": "Terrain Explorer Capsule: front review",
+          "caption": "Matched front view showing actual modeled proportions, including access and the front enclosure.",
+          "width": 1470,
+          "height": 1050
+        },
+        {
+          "src": "../assets/concepts/terrain-explorer-r04-interior.png",
+          "alt": "Terrain Explorer Capsule: interior review",
+          "caption": "Same CAD parts with selected enclosure surfaces removed for inspection. Hardware, joints and physical use remain for qualification.",
+          "width": 1470,
+          "height": 1050
+        },
+        {
+          "src": "../assets/concepts/terrain-explorer-r04-rear.png",
+          "alt": "Terrain Explorer Capsule: rear review",
+          "caption": "Rear and access-side completeness of the actual CAD geometry. Inspection does not establish safe assembly or use.",
+          "width": 1470,
+          "height": 1050
+        },
+        {
+          "src": "../assets/concepts/terrain-explorer-r04-fit-plate.png",
+          "alt": "Terrain Explorer Capsule: fit plate review",
+          "caption": "Geometry-based room approaches and occupied-height assumptions. A route to an approach is distinct from traversing a door, gate or the full interior.",
+          "width": 1480,
+          "height": 1040
+        },
+        {
+          "src": "../assets/concepts/terrain-explorer-r04-seating.png",
+          "alt": "Terrain Explorer Capsule: seating review",
+          "caption": "Rear shelf and props are recessed to clear the modeled seated torso/head envelopes. Purchased cushion compression, posture, reach and whole-body movement remain to be checked.",
+          "width": 1470,
+          "height": 1050
+        }
+      ]
+    },
+    {
+      "id": "orbital-scout-r02",
+      "title": "Earlier Scout r02 \u00b7 transfer hold",
+      "description": "Earlier revision retained for comparison. The current r03 design replaces its pinched gate/handhold arrangement. A complete single-seat scout craft above a recessed planetary habitat. A faceted nose projects beyond the lower front, while the proposed occupied deck remains on floor-bearing support modules.",
+      "placement": "Original TV wall. Sofa near the window and TV on the former couch wall. Nine loose lounge items are parked; original furniture remains in room revision 003.",
+      "footprint": "About 2.54 m overall width including the stair tower, with about 2.12 m overall depth. The ship body is about 1.70 m wide. Scan-derived planning dimensions.",
       "access": "Seven risers at about 0.174 m, with six treads at about 0.242 m going. Nominal clear tread about 0.65 m; gate-leaf proxy about 0.50 m. Actual gate opening, sweep, body turn and transfer to the seat require a full-scale trial.",
       "headroom": "Deck at 1.22 m; about 1.07 m under the beam. The assumed seated-motion envelope leaves about 96 mm under the sampled canopy and the canopy about 85 mm below the inferred ceiling. Upper use is seated, lower use crouched. These are unmeasured assumptions.",
       "focus": {
@@ -28,6 +441,7 @@
         "Lower pretend-home/science bench, reading cushion, shelves and toy-storage modules. Flat facets, ribs and cabinet boxes keep the build approach CNC-focused."
       ],
       "tradeoffs": [
+        "The original fixed gate and handhold arrangement interferes with the later 460 mm crouched-body approach proxy. Use the current r03 design for the revised transfer study.",
         "The 5 ft 6 in child proxy clears the assumed upper seated envelope but fails upright seated fit on the lower reading cushion, even without motion allowance. The lower seat is for smaller children or reclined use, subject to a trial. Neither level provides standing height. Real ceiling/fixture clearance, transfer motion and ventilation remain unverified.",
         "Approach route proxies are about 0.92 m to D01/window, 1.14 m to the stairs and 0.88 m to the den. The den misses the 0.90 m planning target by 20 mm. These paths stop at approaches; door/gate traversal and comfortable human use remain unverified.",
         "Frame sizes, bearing contacts and depicted barriers show support intent only. Step footing is simplified with a 3 mm modeled gap, and the deck has a 59 mm edge projection beyond its front rail. These need actual connection/footing design and establish no load rating. Large panels need engineered splits, stock/tooling checks and manageable modules."
@@ -91,7 +505,9 @@
           "width": 1480,
           "height": 1040
         }
-      ]
+      ],
+      "showcase": false,
+      "summary": "Compact TV-wall craft. One seated upper cockpit over a crouching planetary den."
     },
     {
       "id": "compact-cockpit",
