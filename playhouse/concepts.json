@@ -1,7 +1,98 @@
 {
   "schemaVersion": 1,
-  "default": "compact-cockpit",
+  "default": "orbital-scout",
   "studies": [
+    {
+      "id": "orbital-scout",
+      "title": "Orbital Scout \u00b7 TV wall",
+      "description": "A complete single-seat scout craft above a recessed planetary habitat. A faceted nose projects beyond the lower front, while the proposed occupied deck remains on floor-bearing support modules.",
+      "placement": "Original TV wall. Sofa near the window and TV on the former couch wall. Nine loose lounge items are parked; original furniture remains in room revision 003.",
+      "footprint": "About 2.54 m overall width including the stair tower, with about 2.12 m overall depth. The ship body is about 1.70 m wide. Scan-derived planning dimensions.",
+      "access": "Seven risers at about 0.174 m, with six treads at about 0.242 m going. Nominal clear tread about 0.65 m; gate-leaf proxy about 0.50 m. Actual gate opening, sweep, body turn and transfer to the seat require a full-scale trial.",
+      "headroom": "Deck at 1.22 m; about 1.07 m under the beam. The assumed seated-motion envelope leaves about 96 mm under the sampled canopy and the canopy about 85 mm below the inferred ceiling. Upper use is seated, lower use crouched. These are unmeasured assumptions.",
+      "focus": {
+        "target": [
+          2.34,
+          0.65,
+          -0.55
+        ],
+        "orbit": [
+          175,
+          65,
+          6.5
+        ]
+      },
+      "features": [
+        "Finished faceted canopy, framed glazing, projecting nose, layered planet terrain and portholes. The nose is a decorative projection beyond an occupant baffle, not an occupied cantilever.",
+        "Purchased-size cockpit cushion, visible joystick/button console, layered star-chart artwork and removable electronics access intent.",
+        "Lower pretend-home/science bench, reading cushion, shelves and toy-storage modules. Flat facets, ribs and cabinet boxes keep the build approach CNC-focused."
+      ],
+      "tradeoffs": [
+        "The 5 ft 6 in child proxy clears the assumed upper seated envelope but fails upright seated fit on the lower reading cushion, even without motion allowance. The lower seat is for smaller children or reclined use, subject to a trial. Neither level provides standing height. Real ceiling/fixture clearance, transfer motion and ventilation remain unverified.",
+        "Approach route proxies are about 0.92 m to D01/window, 1.14 m to the stairs and 0.88 m to the den. The den misses the 0.90 m planning target by 20 mm. These paths stop at approaches; door/gate traversal and comfortable human use remain unverified.",
+        "Frame sizes, bearing contacts and depicted barriers show support intent only. Step footing is simplified with a 3 mm modeled gap, and the deck has a 59 mm edge projection beyond its front rail. These need actual connection/footing design and establish no load rating. Large panels need engineered splits, stock/tooling checks and manageable modules."
+      ],
+      "assembly": [
+        "Assemble floor-bearing cabinet/support modules and protected stair access. Keep their identities separate from the painted ship and habitat cladding.",
+        "Fit the proposed deck cassettes and cockpit ribs, then roof facets, window frames and removable nose/shoulder panels. Qualify the connections and guarding before fabrication.",
+        "Add storage, purchased cushions, removable controls and separately painted layered artwork. CNC locating grooves, timber-position templates, pilots, part numbers, wire channels and final cutting files follow concept selection."
+      ],
+      "variants": [
+        {
+          "id": "finished",
+          "label": "Finished ship and habitat",
+          "model": "../assets/models/orbital-scout-r02-main.glb",
+          "bytes": 3932688,
+          "sha256": "71f323ff691780e1d4605a0d57be70bc254d982b1a3e8be3c0b1a60b38cd68ac",
+          "geometry": "88,410 triangles",
+          "note": "Concept geometry, not an engineered structure or CNC cutting kit. Physical fit, floor capacity, joints, protective glazing, guarding, anchorage and connections remain unqualified. No ceiling support is assumed."
+        }
+      ],
+      "images": [
+        {
+          "src": "../assets/concepts/orbital-scout-r02-studio.png",
+          "alt": "Finished compact spacecraft and recessed planetary base",
+          "caption": "Actual CAD geometry: complete faceted cabin, projecting decorative prow, recessed habitat and finished stair tower.",
+          "width": 1512,
+          "height": 1080
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r02-room.png",
+          "alt": "Orbital Scout in the reconstructed upstairs lounge",
+          "caption": "Proposed TV-wall placement in the reconstructed room. The sofa moves near the window and the TV moves opposite. Dimensions remain scan-derived.",
+          "width": 1512,
+          "height": 1080
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r02-front.png",
+          "alt": "Front view showing the compact design proportions",
+          "caption": "Actual front proportions. This compact single-seat craft is narrower than the broad concept illustration and is designed around the constrained TV-wall footprint.",
+          "width": 1512,
+          "height": 1080
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r02-interior.png",
+          "alt": "Cutaway of cockpit controls and lower pretend-home interior",
+          "caption": "The same CAD parts with front enclosure removed for inspection: purchased-size pad, removable controls, pretend-home bench, reading seat and toy storage. Connections are not detailed. The tall-child proxy does not fit upright on the lower reading cushion; that seat is for smaller children or reclined use pending a trial.",
+          "width": 1512,
+          "height": 1080
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r02-rear.png",
+          "alt": "Rear and stair-side completeness",
+          "caption": "Actual rear and access-side geometry. Gate hardware, protective details and human movement still require physical qualification.",
+          "width": 1512,
+          "height": 1080
+        },
+        {
+          "src": "../assets/concepts/orbital-scout-r02-fit-plate.png",
+          "alt": "Room route and occupied-height planning diagram",
+          "caption": "Geometry-based planning diagram. Assumes a 1.6764 m child, seated upper use and crouched transfer. Inferred 2.74 m ceiling and body assumptions require measurement. The 0.88 m den approach is distinct from the 0.92 m main route.",
+          "width": 1480,
+          "height": 1040
+        }
+      ]
+    },
     {
       "id": "compact-cockpit",
       "title": "Early study: Compact TV-wall cockpit",
