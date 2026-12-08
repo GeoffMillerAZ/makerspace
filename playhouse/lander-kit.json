@@ -758,7 +758,42 @@
     "bottomMm": 1234,
     "topMm": 2120,
     "marginMm": 23,
-    "openingMm": 514
+    "openingMm": 514,
+    "legs": [
+      {
+        "name": "Landing turn",
+        "fromPoint": 0,
+        "toPoint": 1,
+        "sampleMm": [
+          418,
+          339
+        ],
+        "limitingPart": "L041",
+        "clearanceMm": 103.0
+      },
+      {
+        "name": "Between fixed returns",
+        "fromPoint": 1,
+        "toPoint": 2,
+        "sampleMm": [
+          875,
+          339
+        ],
+        "limitingPart": "L004",
+        "clearanceMm": 24.0
+      },
+      {
+        "name": "First seat approach",
+        "fromPoint": 2,
+        "toPoint": 4,
+        "sampleMm": [
+          1270,
+          339
+        ],
+        "limitingPart": "L266",
+        "clearanceMm": 23.0
+      }
+    ]
   },
   "omitNodes": [
     402,

@@ -15,6 +15,10 @@ const storage = byId('kit-storage');
 const bearingView = byId('kit-bearing-view');
 const transferView = byId('kit-transfer-view');
 let transferEvidence;
+const entryCheck = byId('kit-entry-check');
+const entryLeg = byId('kit-entry-leg');
+const entryWidth = byId('kit-entry-width');
+const entryResult = byId('kit-entry-result');
 let bearingEvidence;
 const paint = byId('kit-paint');
 const drawerPicker = byId('kit-drawer');
@@ -58,7 +62,7 @@ function isStair(part) {
 
 function isTransfer(part) {
   return isStair(part) || (part.node >= 626 && part.node <= 630) ||
-    [405,406,407,422,423,437,681,688].includes(part.node);
+    [403,405,406,407,409,422,423,437,442,455,681,688].includes(part.node);
 }
 
 function transferOverlay(assembly,data) {
@@ -74,12 +78,19 @@ function transferOverlay(assembly,data) {
     link.quaternion.setFromUnitVectors(new Vector3(0,1,0),axis.normalize());
     group.add(link);
   }
-  const probe = new Mesh(new CylinderGeometry(data.diameterMm/2000,data.diameterMm/2000,.005,40),profile);
-  probe.position.copy(points.at(-1));
+  const probe = new Mesh(new CylinderGeometry(.5,.5,.005,40),profile);
   group.add(probe);
   group.visible = false;
   assembly.add(group);
-  return group;
+  return {
+    group,
+    show(leg,diameter,gap) {
+      const [x,z] = leg.sampleMm;
+      probe.position.set(x/1000,data.bottomMm/1000,-z/1000);
+      probe.scale.set(diameter/1000,1,diameter/1000);
+      profile.color.set(gap < 0 ? 0xa84325 : 0x239a92);
+    }
+  };
 }
 
 function prepare(gltf,data) {
@@ -129,7 +140,17 @@ function prepare(gltf,data) {
     const drawerView = storage.getAttribute('aria-pressed') === 'true';
     const bearingOnly = bearingView.getAttribute('aria-pressed') === 'true';
     const transferOnly = transferView.getAttribute('aria-pressed') === 'true';
-    overlay.visible = transferOnly && !inspectPart.value;
+    overlay.group.visible = transferOnly && !inspectPart.value;
+    if (transferOnly) {
+      const leg = data.transfer.legs[entryLeg.selectedIndex];
+      const diameter = Number(entryWidth.value);
+      const gap = leg.clearanceMm + (data.transfer.diameterMm-diameter)/2;
+      const limiting = data.parts.find(part => part.id === leg.limitingPart).name.split(' | ').at(-1);
+      overlay.show(leg,diameter,gap);
+      const measurement = `${Math.round(Math.abs(gap))} mm`;
+      entryResult.value = gap < 0 ? `Overlaps the ${limiting} by ${measurement}.`
+        : `${measurement} minimum clearance at the ${limiting}.`;
+    }
     const drawer = Number(drawerPicker.value);
     const travel = Number(drawerTravel.value)/100;
     for (const object of context) object.visible = room.checked && (!bench || drawerView);
@@ -474,13 +495,14 @@ function updatePhase(selected = '', mode = 'assembly') {
   transferView.setAttribute('aria-pressed',mode === 'transfer');
   byId('kit-phase-count').value = `Phase ${number} of ${phases.length}`;
   byId('kit-phase-note').textContent = mode === 'transfer'
-    ? `The fixed returns are about ${transferEvidence.openingMm} mm apart. A ${transferEvidence.diameterMm} mm crouch proxy along the marked route leaves about ${transferEvidence.marginMm} mm minimum radial clearance to modeled parts. The route ends at the cabin approach. Check the full motion, footwear, landing and guards with a physical mockup.`
+    ? `The fixed returns are about ${transferEvidence.openingMm} mm apart. A ${transferEvidence.diameterMm} mm crouch proxy along the marked route leaves about ${transferEvidence.marginMm} mm minimum radial clearance to modeled parts. Compare footprints at the landing, returns and seat approach. Check the full motion, footwear, landing and guards with a physical mockup.`
     : mode === 'bearing'
     ? `The six paired uprights meet the runners and beams in the model. Gold parts show three added deck-seam support envelopes. The deck edges still project ${bearingEvidence.frontEdgeProjectionMm} mm in front of the front beam and ${bearingEvidence.rearEdgeProjectionMm} mm behind the rear beam. Moving the middle pair and beam splice ${bearingEvidence.centerShiftMm} mm reduces the longest clear span from ${bearingEvidence.previousClearSpanMm} to ${bearingEvidence.longestClearBeamSpanMm} mm. Member sizing, edge support and connections need engineering.`
     : `${step.name}. ${step.note}`;
   syncPhases();
 
   updateSelection();
+  entryCheck.hidden = mode !== 'transfer';
   byId('kit-phase-stock').hidden = mode !== 'assembly';
   if (mode==='assembly') renderPhaseStock?.();
   if (!selected) resetView?.();
@@ -499,6 +521,13 @@ async function start() {
   allParts = data.parts;
   bearingEvidence = data.bearing;
   transferEvidence = data.transfer;
+  for (const [i,leg] of data.transfer.legs.entries()) entryLeg.add(new Option(leg.name,String(i)));
+  for (const delta of [0,30,60]) {
+    const diameter = data.transfer.diameterMm + delta;
+    entryWidth.add(new Option(`${diameter} mm diameter`,String(diameter)));
+  }
+  entryLeg.value = '1';
+  for (const control of [entryLeg,entryWidth]) control.addEventListener('change',() => updateModel?.());
   phases = data.phases;
   stairReadyPhase = data.stairReadyPhase;
   drawers = data.drawers;

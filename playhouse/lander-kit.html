@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunar Lander build review · Makerspace</title>
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/lander-kit.css?v=drawer-service">
+<link rel="stylesheet" href="../assets/lander-kit.css?v=entry-fit">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
-<script type="module" src="../assets/lander-kit.js?v=drawer-service"></script>
+<script type="module" src="../assets/lander-kit.js?v=entry-fit"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to build review</a>
@@ -40,6 +40,14 @@
 <label for="kit-placement">Placement progress <input id="kit-placement" type="range" min="0" max="100" value="100"><output id="kit-placement-value" for="kit-placement">100%</output></label>
 <span class="quiet">Illustrative placement. Check handling and clearance on site.</span>
 </div>
+<section class="kit-aisle" id="kit-entry-check" aria-label="Cockpit entry geometry" hidden>
+<div class="kit-controls">
+<label for="kit-entry-leg">Route segment <select id="kit-entry-leg"></select></label>
+<label for="kit-entry-width">Test footprint <select id="kit-entry-width"></select></label>
+</div>
+<p><output id="kit-entry-result" for="kit-entry-leg kit-entry-width" aria-live="polite"></output></p>
+<p class="quiet">The disk marks a position along the selected segment. Clearance is the tightest point along that whole segment over the modeled crouch height band. The route ends before turning into a seat.</p>
+</section>
 <div class="kit-controls kit-drawers">
 <label for="kit-drawer">Side drawer <select id="kit-drawer" disabled></select></label>
 <label for="kit-drawer-travel">Drawer extension <input id="kit-drawer-travel" type="range" min="0" max="100" value="0" disabled><output id="kit-drawer-value" for="kit-drawer-travel">0 mm</output></label>
