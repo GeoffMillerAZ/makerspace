@@ -598,7 +598,7 @@
     {
       "key": "canopy-bench",
       "name": "Bench \u00b7 Dry-fit the long aft edge",
-      "note": "L169 and L164. Dry-fit the two loose panels on their paired CNC cradles. Match-mark the joint before taking it apart for the move.",
+      "note": "L169 and L164. Dry-fit the two loose panels on their paired CNC cradles. Use the spacing strip and engraved centerlines, then match-mark the joint before taking it apart for the move.",
       "bench": "roof-pair",
       "placement": false,
       "stair": false,
@@ -612,7 +612,7 @@
     {
       "key": "canopy-bench-taper",
       "name": "Bench \u00b7 Dry-fit the aft taper",
-      "note": "L168 and L163. Dry-fit the two loose panels on their paired CNC cradles. Match-mark the joint before taking it apart for the move.",
+      "note": "L168 and L163. Dry-fit the two loose panels on their paired CNC cradles. Use the spacing strip and engraved centerlines, then match-mark the joint before taking it apart for the move.",
       "bench": "roof-pair",
       "placement": false,
       "stair": false,
@@ -626,7 +626,7 @@
     {
       "key": "canopy-bench-access",
       "name": "Bench \u00b7 Dry-fit the port access edge",
-      "note": "L170 and L165. Dry-fit the two loose panels on their paired CNC cradles. Match-mark the joint before taking it apart for the move.",
+      "note": "L170 and L165. Dry-fit the two loose panels on their paired CNC cradles. Use the spacing strip and engraved centerlines, then match-mark the joint before taking it apart for the move.",
       "bench": "roof-pair",
       "placement": false,
       "stair": false,
@@ -640,7 +640,7 @@
     {
       "key": "canopy-bench-wing",
       "name": "Bench \u00b7 Dry-fit the port front wing",
-      "note": "L171 and L166. Dry-fit the two loose panels on their paired CNC cradles. Match-mark the joint before taking it apart for the move.",
+      "note": "L171 and L166. Dry-fit the two loose panels on their paired CNC cradles. Use the spacing strip and engraved centerlines, then match-mark the joint before taking it apart for the move.",
       "bench": "roof-pair",
       "placement": false,
       "stair": false,
@@ -654,7 +654,7 @@
     {
       "key": "canopy-bench-transition",
       "name": "Bench \u00b7 Dry-fit the starboard transition",
-      "note": "L085 and L095. Check this seam with templates from the actual parts. A dedicated cradle pair for this transition still needs design.",
+      "note": "L085 and L095. Dry-fit the two loose panels on their paired CNC cradles. Use the spacing strip and engraved centerlines, then match-mark the joint before taking it apart for the move.",
       "bench": "roof-pair",
       "placement": false,
       "stair": false,
@@ -663,7 +663,7 @@
         "L085",
         "L095"
       ],
-      "roofSeam": ""
+      "roofSeam": "l085"
     },
     {
       "key": "canopy-fit",
@@ -762,7 +762,7 @@
       "stair": false,
       "detail": true,
       "roofDropMm": 40,
-      "roofSeam": ""
+      "roofSeam": "l085"
     },
     {
       "key": "crown-rib-bench",
@@ -15923,20 +15923,20 @@
       "reason": "Verify joints before crediting the cabinet back as bracing"
     },
     {
-      "part": "L168",
-      "reason": "Aft taper: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
-    },
-    {
-      "part": "L163",
-      "reason": "Aft taper: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
-    },
-    {
       "part": "L169",
       "reason": "Long aft edge: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
     },
     {
       "part": "L164",
       "reason": "Long aft edge: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
+    },
+    {
+      "part": "L168",
+      "reason": "Aft taper: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
+    },
+    {
+      "part": "L163",
+      "reason": "Aft taper: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
     },
     {
       "part": "L170",
@@ -15953,6 +15953,14 @@
     {
       "part": "L166",
       "reason": "Port front wing: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
+    },
+    {
+      "part": "L085",
+      "reason": "Starboard transition: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
+    },
+    {
+      "part": "L095",
+      "reason": "Starboard transition: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
     },
     {
       "part": "L170",
