@@ -55,12 +55,12 @@ async function loadRevisions() {
     if (!res.ok) throw new Error('Unavailable progress file');
     const data = validate(await res.json());
     for (const li of document.querySelectorAll('.milestones li[data-phase]')) {
-      const published = data.revisions.some(r => r.phase === li.dataset.phase);
+      const published = data.revisions.some(r => r.phase === li.dataset.phase) || (li.dataset.phase === 'layout' && data.concepts === 'concepts.html');
       li.classList.toggle('done', published);
       const active = !published && data.work?.phase === li.dataset.phase;
       li.classList.toggle('active', active);
       const state = data.work?.status === 'blocked' ? 'Paused at a modeling issue' : data.work?.status === 'review' ? 'Model under review' : 'In progress · Model not yet published';
-      li.querySelector('span').textContent = published ? 'Published for review' : li.dataset.phase === 'capture' ? 'Private reference · Not published' : active ? state : 'Planned · Not modeled yet';
+      li.querySelector('span').textContent = published ? 'Published for review' : li.dataset.phase === 'capture' ? 'Local reference · Not on site' : active ? state : 'Planned · Not modeled yet';
     }
     if (data.work) {
       const message = document.createElement('p');

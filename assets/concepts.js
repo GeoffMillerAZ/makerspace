@@ -40,7 +40,11 @@ function validate(data) {
       }
     }
     if (s.assemblyImages !== undefined && (!Array.isArray(s.assemblyImages) || !s.assemblyImages.length)) throw new Error('Invalid assembly frames');
-    for (const image of [...s.images, ...(s.assemblyImages ?? [])]) { if (!validText(image.alt) || !validText(image.caption)) throw new Error('Invalid image'); asset(image.src, 'concepts', 'png|jpg|jpeg'); }
+    for (const image of [...s.images, ...(s.assemblyImages ?? [])]) {
+      if (!validText(image.alt) || !validText(image.caption)) throw new Error('Invalid image');
+      if (('width' in image || 'height' in image) && !['width','height'].every(k => Number.isSafeInteger(image[k]) && image[k] > 0)) throw new Error('Invalid image dimensions');
+      asset(image.src, 'concepts', 'png|jpg|jpeg');
+    }
   }
   if (!ids.has(data.default)) throw new Error('Invalid default');
   return data;
@@ -62,12 +66,13 @@ function show(study, appearance) {
   closet.disabled = !hasEstimate;
   closet.checked = showingEstimate;
   const model = showingEstimate ? appearance.speculation : appearance;
-  byId('variant-note').textContent = showingEstimate ? `Closet door confirmed. Interior extent is speculative and still needs a scan. ${model.note}` : model.note;
+  byId('variant-note').textContent = model.note;
   byId('geometry').textContent = `${model.geometry} · ${(model.bytes / 1048576).toFixed(1)} MiB`;
   for (const key of ['features','tradeoffs','assembly']) list(key, study[key]);
   const makeFigure = image => {
     const figure = document.createElement('figure'), img = document.createElement('img'), caption = document.createElement('figcaption'), link = document.createElement('a');
     img.src = asset(image.src, 'concepts', 'png|jpg|jpeg'); img.alt = image.alt; img.loading = 'lazy';
+    if (image.width) { img.width = image.width; img.height = image.height; }
     link.href = img.src; link.append(img); caption.append(document.createTextNode(image.caption + ' '));
     const fullSize = document.createElement('a'); fullSize.href = img.src; fullSize.textContent = 'Open full size'; caption.append(fullSize);
     figure.append(link, caption); return figure;
@@ -78,7 +83,7 @@ function show(study, appearance) {
   byId('assembly-step').replaceChildren(...frames.map((_, i) => new Option(`Step ${i + 1}`, String(i))));
   byId('assembly-images').replaceChildren(...frames.map(makeFigure));
   showAssemblyStep();
-  viewer.alt = study.description;
+  viewer.alt = study.description + (showingEstimate ? ' Includes the speculative interior of the additional TV-wall closet.' : '');
   const download = byId('download-model'); download.href = asset(model.model, 'models', 'glb'); download.download = `${study.id}-${appearance.id}${showingEstimate ? '-closet-estimate' : ''}.glb`;
   download.textContent = showingEstimate ? 'Download GLB with speculative closet ↓' : 'Download selected GLB ↓';
   if (viewer.src !== download.href) { waiting(); viewer.src = download.href; }
