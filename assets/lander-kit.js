@@ -356,17 +356,36 @@ function finishCell(finishes) {
 function presentStock(data) {
   const byPart = new Map(data.parts.map(p => [p.id,p]));
   const [width,height] = data.sheetSize;
+  const layoutMode = byId('kit-layout-mode');
+  const offcut = byId('kit-offcut');
   const oldCount = data.shelfBaseline.reduce((sum,row) => sum+row.count,0);
-  byId('kit-packing').textContent = `${data.sheets.length} rough-stock sheets, down from ${oldCount} with the same blanks placed in rows. Some blanks rotate 90°. Confirm grain and face direction before final nesting.`;
-  for (const [i,item] of data.sheets.entries()) sheet.add(new Option(`Sheet ${i+1} · ${stockNames[item.stock]}`,i));
+  const plan = () => layoutMode.value === 'locked' ? data.grainSheets : data.sheets;
+  const modeName = () => layoutMode.value === 'locked' ? 'rotation locked' : 'rotation allowed';
+  function listSheets() {
+    const selected = Math.max(0,sheet.selectedIndex);
+    sheet.replaceChildren(...plan().map((item,i) => new Option(`Sheet ${i+1} · ${stockNames[item.stock]}`,i)));
+    sheet.selectedIndex = Math.min(selected,sheet.length-1);
+  }
+  byId('kit-packing').textContent =
+    `${data.grainSheets.length} sheets with blank long directions aligned, ${data.sheets.length} if 90° rotation is allowed, versus ${oldCount} with the same blanks packed in rows. Verify each part’s intended grain and face before fabrication.`;
+  listSheets();
   function renderSheet() {
-    const item = data.sheets[Number(sheet.value)];
+    const item = plan()[Number(sheet.value)];
     byId('kit-finish-help').hidden = !paint.checked;
     byId('kit-finish-heading').hidden = !paint.checked;
-    byId('kit-sheet-count').value = `Sheet ${Number(sheet.value)+1} of ${data.sheets.length}`;
+    byId('kit-sheet-count').value = `Sheet ${Number(sheet.value)+1} of ${plan().length}`;
     syncSheets();
     const svg = svgElement('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`Sheet ${Number(sheet.value)+1} rough blank layout`});
     svg.append(svgElement('rect',{width,height,fill:'#f3e6cc',stroke:'#a88b5c','stroke-width':8}));
+    const reuse = byId('kit-offcut-note');
+    reuse.hidden = !offcut.checked;
+    if (offcut.checked && item.offcut) {
+      const {x,y,w,h} = item.offcut;
+      reuse.textContent = `Largest clear rectangle: ${w} × ${h} mm, including an 8 mm gap from rough blanks. Confirm clamping and separation before cutting the offcut.`;
+      svg.append(svgElement('rect',{x,y,width:w,height:h,fill:'#d6eaf8',stroke:'#2b668a','stroke-width':4,'stroke-dasharray':'14 8'}));
+    } else {
+      reuse.textContent = 'This sheet has no clear rectangular offcut within the layout margins.';
+    }
     const table = byId('kit-panels');
     table.replaceChildren();
     for (const p of item.panels) {
@@ -396,6 +415,9 @@ function presentStock(data) {
   const syncSheets = stepper(sheet,'kit-prev-sheet','kit-next-sheet',renderSheet);
   sheet.disabled = false;
   paint.disabled = false;
+  offcut.disabled = false;
+  layoutMode.disabled = false;
+  offcut.addEventListener('change',renderSheet);
   paint.addEventListener('change',renderSheet);
   sheet.addEventListener('change',renderSheet);
   renderSheet();
@@ -408,16 +430,21 @@ function presentStock(data) {
       units(width-24-board.reduce((sum,c) => sum+c.length+4,0))]);
   }
   const inputs = ['kit-price-heavy','kit-price-light','kit-price-stud'].map(byId);
-  const counts = ['threeQuarter','half'].map(kind => data.sheets.filter(s => s.stock === kind).length);
-  counts.push(data.boards.length);
   function price() {
+    const counts = ['threeQuarter','half'].map(kind => plan().filter(s => s.stock === kind).length);
+    counts.push(data.boards.length);
     const values = inputs.map(input => input.valueAsNumber);
     const total = counts.reduce((sum,n,i) => sum+n*values[i],0);
     byId('kit-cost').textContent = inputs.every(input => input.validity.valid) && Number.isFinite(total)
-      ? `${new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(total)} wood subtotal · ${counts[0]} heavy sheets, ${counts[1]} light sheets, ${counts[2]} boards`
+      ? `${new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(total)} wood subtotal (${modeName()}) · ${counts[0]} heavy sheets, ${counts[1]} light sheets, ${counts[2]} boards`
       : 'Enter a valid unit price for every material.';
   }
   for (const input of inputs) input.addEventListener('input',price);
+  layoutMode.addEventListener('change',() => {
+    listSheets();
+    renderSheet();
+    price();
+  });
   price();
   byId('kit-held-summary').textContent = `Items still to detail (${data.held.length})`;
   for (const {part,reason} of data.held) {
