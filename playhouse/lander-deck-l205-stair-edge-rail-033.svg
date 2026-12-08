@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588mm" height="1258mm" viewBox="0 0 588 1258">
+<title>L205 candidate attachment axes, engraving reference in millimetres</title>
+<desc>Front at the top and left edge at zero. Outline is a reference. Crosshairs are samples pending engineering review.</desc>
+<polygon id="cassette-outline" points="0,1258 588,1258 588,0 89,0 89,543 0,570" fill="none" stroke="#546053" stroke-width="0.35"/>
+<g id="engraving-marks" fill="none" stroke-width="0.45">
+<path id="DM01" d="M569 1043h8m-4 -4v8" stroke="#e1a238"/>
+<path id="DM02" d="M569 648h8m-4 -4v8" stroke="#e1a238"/>
+<path id="DM03" d="M569 228h8m-4 -4v8" stroke="#e1a238"/>
+<path id="LR1" d="M145.5 1043h8m-4 -4v8" stroke="#276075"/>
+<path id="LR2" d="M145.5 648h8m-4 -4v8" stroke="#276075"/>
+<path id="LR3" d="M169 428h8m-4 -4v8" stroke="#276075"/>
+</g>
+</svg>

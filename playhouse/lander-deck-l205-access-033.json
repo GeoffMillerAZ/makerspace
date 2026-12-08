@@ -1,0 +1,70 @@
+{
+  "driverEnvelopeMm": [
+    31.0,
+    150,
+    31.0
+  ],
+  "candidates": [
+    {
+      "id": "LR1",
+      "support": "L214",
+      "xMm": 910.5,
+      "zMm": 125,
+      "panelEdgeMm": 149.5,
+      "supportEdgeMm": 44.5,
+      "finalAccess": "clear"
+    },
+    {
+      "id": "LR2",
+      "support": "L214",
+      "xMm": 910.5,
+      "zMm": 520,
+      "panelEdgeMm": 121.2,
+      "supportEdgeMm": 44.5,
+      "finalAccess": "clear"
+    },
+    {
+      "id": "LR3",
+      "support": "L214",
+      "xMm": 934,
+      "zMm": 740,
+      "panelEdgeMm": 84.0,
+      "supportEdgeMm": 21.0,
+      "finalAccess": "clear"
+    },
+    {
+      "id": "LD1",
+      "support": "JD01",
+      "xMm": 788,
+      "zMm": 125,
+      "panelEdgeMm": 27.0,
+      "supportEdgeMm": 27.0,
+      "finalAccess": "clear"
+    },
+    {
+      "id": "LD2",
+      "support": "JD01",
+      "xMm": 788,
+      "zMm": 350,
+      "panelEdgeMm": 27.0,
+      "supportEdgeMm": 27.0,
+      "finalAccess": "clear"
+    },
+    {
+      "id": "LD3",
+      "support": "JD01",
+      "xMm": 788,
+      "zMm": 550,
+      "panelEdgeMm": 27.0,
+      "supportEdgeMm": 27.0,
+      "finalAccess": "clear"
+    }
+  ],
+  "rejectedCenterline": {
+    "xMm": 910.5,
+    "zMm": 800,
+    "obstructedBy": [
+      "L023"
+    ]
+  }
+}
