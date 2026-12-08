@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Playhouse",
-  "latest": "scan-001",
+  "latest": "shell-002",
   "revisions": [
     {
       "id": "scan-001",
@@ -15,15 +15,31 @@
       "heading": "The room, as captured",
       "tag": "CAPTURED GEOMETRY / NOT CLEANED",
       "description": "The original textured Polycam scan of the living room and adjoining bedroom. Furniture and clutter are still part of the scan.",
-      "note": "This is the original scan. Furniture and clutter are still part of its mesh. Clean architecture and separately movable furniture are planned next. Scan dimensions have not been physically verified.",
+      "note": "This original textured capture preserves furniture and clutter fused into its mesh. Choose a later revision for clean architecture or separate furniture. Physical dimensions have not been verified.",
       "geometry": "484,897 triangles",
       "furniture": "Fused into scan"
+    },
+    {
+      "id": "shell-002",
+      "number": 2,
+      "phase": "room-shell",
+      "title": "Clean room shell",
+      "date": "2026-12-07",
+      "model": "../assets/models/shell-002.glb",
+      "bytes": 335040,
+      "sha256": "60a00b0629320fcb9cde12733162add38216d082313deabe0c4e15f3b35bb59e",
+      "heading": "Clean room shell",
+      "tag": "DESIGN REVIEW / DIMENSIONS PROVISIONAL",
+      "description": "Clean reconstructed room architecture, including the upstairs guard and stair opening. Furniture and clutter are omitted.",
+      "note": "Provisional reconstruction from the scan with recreated materials. The closet east wall, door swings and hidden stair geometry need confirmation. The bath threshold is abbreviated; ceilings and lower-floor geometry are outside this cutaway. Verify physical dimensions before fit or construction decisions.",
+      "geometry": "3,942 triangles",
+      "furniture": "Room only"
     }
   ],
   "work": {
-    "phase": "room-shell",
-    "status": "in-progress",
-    "summary": "Reconstructing the clean room shell from the verified scan and photographs. The original scan remains the only published model.",
-    "updatedAt": "2026-12-07T22:49:23.392019+00:00"
+    "phase": "furniture",
+    "status": "review",
+    "summary": "The clean room shell is available for review. Furniture reconstruction is being corrected after independent review.",
+    "updatedAt": "2026-12-08T01:56:20.334639+00:00"
   }
 }

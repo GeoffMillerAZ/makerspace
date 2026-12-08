@@ -137,7 +137,7 @@ async function loadRevisions() {
       li.append(strong, time, p); list.append(li);
     }
   } catch {
-    revisionStatus.textContent = 'Revision history is unavailable. The original scan and its download remain available.';
+    revisionStatus.textContent = 'Revision history is unavailable. The model shown and its download remain available.';
   }
 }
 document.querySelector('#local-model').addEventListener('change', async e => {
