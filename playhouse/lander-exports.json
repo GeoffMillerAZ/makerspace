@@ -329,6 +329,20 @@
           "lander-guard-materials-034.csv"
         ]
       }
+    },
+    {
+      "bytes": 4841928,
+      "sha256": "20b2bedfb55b518bd0c42eacd00060c14323f097a88e8aebec30245aa41f320f",
+      "triangles": 76240,
+      "model": "lunar-lander-assembly-035.glb",
+      "recipeSha256": "2979d3c583eed35ac648ed22828858351747a6d7822a5f1a4d48496fe3098347",
+      "parts": 731,
+      "review": {
+        "page": "lander-open-035.html",
+        "kit": "lander-open-035.json",
+        "kitSha256": "1e0e3e11ebbd3060abab9c80ff2436a7a3a5dcbdbb703ea2fe12dcb3d84d89c9",
+        "materials": "lander-build-materials-035.csv"
+      }
     }
   ]
 }

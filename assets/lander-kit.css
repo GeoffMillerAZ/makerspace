@@ -48,3 +48,33 @@
 #kit-rotation-review[hidden]{display:none}
 
 #kit-pod-review[hidden]{display:none}
+
+/* Keep build navigation and phase details beside the model at wide widths. */
+.kit-control-panel{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.kit-control-panel>h2{margin:0;padding:16px 14px 10px;font-size:15px}
+.kit-control-panel>.kit-controls:first-of-type{padding-top:0}
+.kit-build-progress{width:100%;min-width:0}
+.kit-build-progress label{display:block;margin-bottom:6px}
+.kit-build-progress input{display:block;width:100%;min-height:30px;margin:0;accent-color:var(--brand)}
+.kit-milestone-links{display:flex;flex-wrap:wrap;gap:4px}
+.kit-milestone-links .view-button{min-width:0;min-height:32px;padding:3px 7px}
+.kit-milestone-links [aria-current="step"]{background:var(--soft);border-color:var(--brand)}
+.kit-control-panel .kit-stepper output{flex-basis:100%;font-variant-numeric:tabular-nums}
+.kit-side-controls>.viewer-panel{grid-area:model}
+.kit-side-controls>.kit-control-panel{grid-area:controls}
+.kit-side-controls>.side-section{grid-area:details}
+.kit-layout.kit-side-controls{grid-template-areas:"model details" "controls details"}
+@media(max-width:760px){.kit-layout.kit-side-controls{grid-template-areas:"model" "controls" "details"}}
+@media(min-width:1280px){
+  #kit-page main.wrap{width:min(1920px,calc(100% - 48px))}
+  .kit-layout.kit-side-controls{grid-template-columns:minmax(225px,16%) minmax(0,1fr) minmax(280px,21%);grid-template-areas:"controls model details";gap:18px}
+  .kit-side-controls .model-stage{height:clamp(500px,72svh,1000px)}
+  .kit-side-controls>.viewer-panel{position:sticky;top:12px}
+  #assembly-heading{scroll-margin-top:74px}
+  .kit-control-panel{position:sticky;top:12px;max-height:calc(100svh - 24px);overflow:auto}
+  .kit-control-panel .kit-controls{gap:6px 8px}
+  .kit-control-panel .kit-controls>label{width:100%}
+  .kit-control-panel select,.kit-control-panel input[type=range]{width:100%}
+  .kit-control-panel .kit-stepper{gap:5px}
+  .kit-control-panel .kit-stepper button{padding-inline:8px}
+}

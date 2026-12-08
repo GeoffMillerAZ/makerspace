@@ -1,4 +1,4 @@
-import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3} from 'three';
+import {Box3, Color, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3} from 'three';
 import {openSection} from './section-viewer.js?v=part-edges-024';
 import {buildLanderGeometry} from './lander-geometry.js?v=shoulder-kit-028';
 
@@ -42,8 +42,108 @@ let updateModel;
 let updateAisle;
 let resetView;
 let focusPart;
+let focusBuildArea;
 let renderPhaseStock;
+let phaseSlider;
+let cameraLock;
+let highlightNew;
 const abort = new AbortController();
+
+const milestones = [
+  ['lower-base','Stairs'],['original-3','Runners'],['rear-beam-near','Rear beam'],
+  ['lower-frame-setout','Frame'],['deck-cassette-1','Deck'],
+  ['rear-frame-bench','Cockpit'],['stair-guards','Guards'],['belly-cleats-1','Underside'],
+  ['review-assembled','Finished'],
+];
+
+function mountBuildControls() {
+  const controls = stage.nextElementSibling;
+  const layout = stage.closest('.kit-layout');
+  const panel = document.createElement('section');
+  panel.className = 'kit-control-panel';
+  panel.setAttribute('aria-label','Build and model controls');
+  const heading = document.createElement('h2');
+  heading.textContent = 'Build controls';
+  panel.append(heading);
+  stage.closest('.viewer-panel').after(panel);
+  layout.classList.add('kit-side-controls');
+  for (const block of [controls,byId('kit-install-preview'),entryCheck,
+                       drawerPicker.closest('.kit-drawers'),byId('kit-aisle')]) {
+    panel.append(block);
+  }
+
+  phaseSlider = document.createElement('input');
+  Object.assign(phaseSlider,{id:'kit-phase-slider',type:'range',min:1,max:phases.length,step:1,value:phase.value});
+  const tickList = document.createElement('datalist');
+  tickList.id = 'kit-phase-marks';
+  phaseSlider.setAttribute('list',tickList.id);
+  const label = document.createElement('label');
+  label.htmlFor = phaseSlider.id;
+  label.append('Build progress',phaseSlider);
+  const shortcuts = document.createElement('div');
+  shortcuts.className = 'kit-milestone-links';
+  shortcuts.setAttribute('role','group');
+  shortcuts.setAttribute('aria-label','Build milestones');
+  const stops = milestones.map(([key,title])=>[phases.findIndex(p => p.key===key)+1,title])
+    .filter(([n])=>n>0).sort(([a],[b])=>a-b);
+  for (const [n,title] of stops) {
+    tickList.append(new Option(title,n));
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'view-button';
+    button.textContent = title;
+    button.title = `Phase ${n} · ${phases[n-1].name}`;
+    button.dataset.phase = n;
+    button.addEventListener('click',() => choosePhase(n));
+    shortcuts.append(button);
+  }
+  const stageControl = document.createElement('div');
+  stageControl.className = 'kit-build-progress';
+  stageControl.append(label,tickList,shortcuts);
+  controls.querySelector('.kit-stepper').after(stageControl);
+  phaseSlider.addEventListener('input',() => choosePhase(Number(phaseSlider.value)));
+  cameraLock = document.createElement('input');
+  Object.assign(cameraLock,{id:'kit-camera-lock',type:'checkbox'});
+  const lockLabel = document.createElement('label');
+  lockLabel.append(cameraLock,'Lock camera between phases');
+  stageControl.after(lockLabel);
+  highlightNew = document.createElement('input');
+  Object.assign(highlightNew,{id:'kit-highlight-new',type:'checkbox',checked:true});
+  const highlightLabel = document.createElement('label');
+  highlightLabel.append(highlightNew,'Highlight new parts');
+  lockLabel.after(highlightLabel);
+  highlightNew.addEventListener('change',updateModel);
+  const detail = document.createElement('button');
+  detail.type = 'button';
+  detail.className = 'view-button';
+  detail.id = 'kit-current-work';
+  detail.textContent = 'Focus current work';
+  detail.addEventListener('click',() => {
+    const step = phases[Number(phase.value)-1];
+    focusPart(undefined,step.detailOrbit ?? [-35,69],true);
+  });
+  byId('kit-reset').after(detail);
+  const underside = document.createElement('button');
+  underside.type = 'button';
+  underside.className = 'view-button';
+  underside.id = 'kit-underside';
+  underside.textContent = 'Underside view';
+  underside.addEventListener('click',() => {
+    if (!focusBuildArea?.('belly-cleats-1')) focusPart(undefined,[-7,116]);
+  });
+  byId('kit-rear').after(underside);
+}
+
+function choosePhase(number) {
+  if (!model) return;
+  if (phase.options[number-1]?.disabled) {
+    const candidate = allParts.find(part => part.bench===number && part.case);
+    const drawer = candidate && drawers.find(item => item.case===candidate.case);
+    if (drawer) drawerPicker.value = String(drawer.id);
+  }
+  phase.value = String(number);
+  updatePhase();
+}
 
 function benchIncludes(part,mode,active) {
   if (mode === 'panel-pair') return phases[active-1].fitParts.includes(part.id);
@@ -139,6 +239,38 @@ function prepare(gltf,data) {
   const ribInterfaces = new Set(data.parts.filter(part=>part.rib)
     .flatMap(part=>[part.id,part.rib.anchor,part.rib.foot]));
   const assemblyCenter = new Box3().setFromObject(assembly).getCenter(new Vector3());
+  const phaseNumber = new Map(data.phases.map((step,i)=>[step.key,i+1]));
+  const cameraBands = [
+    ['place-case-1','landing-base',[-62,66],isStair],
+    ['landing-base','original-3',[-34,58],isStair],
+    ['original-3','stair-edge-deck-seats',[-33,69]],
+    ['stair-edge-deck-seats','rear-frame-bench',[-36,51]],
+    ['rear-frame-bench','inboard-top-rail',[-27,68]],
+    ['inboard-top-rail','insert-drawer-1',[-60,69],isStair],
+    ['insert-drawer-1','habitat-worktop-fit',[-72,74],isStair],
+    ['habitat-worktop-fit','cockpit-aft',[-22,76]],
+    ['cockpit-aft','belly-cleats-1',[-28,74]],
+    ['belly-cleats-1','nose-fit-port',[-9,113]],
+  ].flatMap(([first,after,angle,predicate]) => {
+    const from = phaseNumber.get(first), until = phaseNumber.get(after);
+    if (!from || !until || from>=until) return [];
+    const bounds = new Box3();
+    for (const entry of objects) {
+      if (entry.part.removePhase || !(predicate ? predicate(entry.part) :
+          entry.part.phase>=from && entry.part.phase<until)) continue;
+      bounds.union(new Box3().setFromObject(entry.object));
+    }
+    return bounds.isEmpty() ? [] : [{from,until,angle,bounds}];
+  });
+  focusBuildArea = key => {
+    const number = key ? phaseNumber.get(key) : Number(phase.value);
+    const area = cameraBands.find(band=>band.from<=number && number<band.until);
+    if (!area) return false;
+    const aspect = stage.clientWidth/Math.max(1,stage.clientHeight);
+    const distance = Math.max(1.1,area.bounds.getSize(new Vector3()).length()*1.68/Math.min(1,aspect));
+    model.setView({name:'detail',detail:{target:area.bounds.getCenter(new Vector3()).toArray(),orbit:[...area.angle,distance]}});
+    return true;
+  };
   const serviceSteps = new Map(data.phases.flatMap(step => step.service
     ? serviceParts(step.service).map(id => [id,step]) : []));
   const groups = new Map();
@@ -202,6 +334,12 @@ function prepare(gltf,data) {
     }
   }
   let lastVisible = [];
+  let highlighted = [];
+  const highlights = new Map();
+  const highlightColor = new Color(0xffad43);
+  abort.signal.addEventListener('abort',() => {
+    for (const material of highlights.values()) material.dispose();
+  },{once:true});
   updateModel = () => {
     const active = Number(phase.value);
     const bench = phases[active-1].bench;
@@ -213,6 +351,8 @@ function prepare(gltf,data) {
     const bearingOnly = bearingView.getAttribute('aria-pressed') === 'true';
     const transferOnly = transferView.getAttribute('aria-pressed') === 'true';
     const service = !drawerView && !bearingOnly && !transferOnly ? phases[active-1].service : null;
+    for (const [mesh,material] of highlighted) mesh.material = material;
+    highlighted = [];
     overlay.group.visible = transferOnly && !inspectPart.value;
     if (transferOnly) {
       const leg = data.transfer.legs[entryLeg.selectedIndex];
@@ -244,6 +384,21 @@ function prepare(gltf,data) {
       object.position.copy(origin);
       if (entry.turn) object.quaternion.copy(entry.turn.orientation);
       const currentPart = active === (bench ? part.bench : part.phase);
+      if (highlightNew?.checked && object.visible && currentPart && !drawerView && !bearingOnly && !transferOnly) {
+        object.traverse(mesh => {
+          const finish = mesh.material;
+          if (!mesh.isMesh || !finish?.emissive || finish.transparent) return;
+          if (!highlights.has(finish)) {
+            const marked = finish.clone();
+            marked.color.lerp(highlightColor,.45);
+            marked.emissive.setHex(0xa05c12);
+            marked.emissiveIntensity = .4;
+            highlights.set(finish,marked);
+          }
+          highlighted.push([mesh,finish]);
+          mesh.material = highlights.get(finish);
+        });
+      }
       const amount = drawerView || transferOnly || pieces && (!bench || separateBenchParts) && !currentPart ? 0 : fraction;
       object.position.addScaledVector(pieces ? entry.pieces : entry.group,amount);
       if (service && serviceParts(service).includes(part.id)) {
@@ -719,6 +874,21 @@ function updatePhase(selected = '', mode = 'assembly') {
   bearingView.setAttribute('aria-pressed',mode === 'bearing');
   transferView.setAttribute('aria-pressed',mode === 'transfer');
   byId('kit-phase-count').value = `Phase ${number} of ${phases.length}`;
+  if (phaseSlider) {
+    phaseSlider.value = number;
+    phaseSlider.setAttribute('aria-valuetext',`Phase ${number} of ${phases.length} · ${step.name}`);
+    const activeMilestone = [...document.querySelectorAll('.kit-milestone-links button')].findLast(b => Number(b.dataset.phase)<=number);
+    for (const button of document.querySelectorAll('.kit-milestone-links button')) {
+      if (button===activeMilestone) button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+    }
+    if (mode==='assembly') {
+      const url = new URL(location.href);
+      url.searchParams.set('step',step.key);
+      url.searchParams.delete('phase');
+      if (url.href!==location.href) history.replaceState(null,'',url);
+    }
+  }
   byId('kit-phase-note').textContent = mode === 'transfer'
     ? `The fixed returns are about ${transferEvidence.openingMm} mm apart. A ${transferEvidence.diameterMm} mm crouch proxy along the marked route leaves about ${transferEvidence.marginMm} mm minimum radial clearance to modeled parts. Compare footprints at the landing, returns and seat approach. Check the full motion, footwear, landing and guards with a physical mockup.`
     : mode === 'bearing'
@@ -730,7 +900,7 @@ function updatePhase(selected = '', mode = 'assembly') {
   entryCheck.hidden = mode !== 'transfer';
   byId('kit-phase-stock').hidden = mode !== 'assembly';
   if (mode==='assembly') renderPhaseStock?.();
-  if (!selected) resetView?.();
+  if (!selected && !cameraLock?.checked) resetView?.();
 }
 function updateSelection() {
   const part = allParts.find(p => p.id === inspectPart.value);
@@ -834,6 +1004,8 @@ async function start() {
         focusPart(undefined,drawerView ? [-67,73] : [-58,73]);
       } else if (step.key === 'crown-rib-fit') {
         focusPart(undefined,crownDetail.checked ? [-18,106] : [-35,40],true);
+      } else if (!step.service && focusBuildArea()) {
+        return;
       } else if (step.detail) {
         const orbit = step.detailOrbit ?? (step.stair ? [-67,73] : step.key === 'crown-bolts' ? [-35,100] : [-35,69]);
         focusPart(undefined,orbit,true);
@@ -842,6 +1014,7 @@ async function start() {
       }
     };
     resetView = reset;
+    mountBuildControls();
     model.setCut({direction:'Top',percent:0,showPlane:false});
     for (const control of [phase,spread,room,inspectPart,explodeMode,storage,bearingView,transferView,drawerPicker,drawerTravel,
                             byId('kit-start'),byId('kit-reset'),byId('kit-rear')]) control.disabled = false;
