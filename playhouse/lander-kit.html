@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunar Lander build review · Makerspace</title>
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/lander-kit.css?v=detailed-assembly">
+<link rel="stylesheet" href="../assets/lander-kit.css?v=drawer-service">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
-<script type="module" src="../assets/lander-kit.js?v=detailed-assembly"></script>
+<script type="module" src="../assets/lander-kit.js?v=drawer-service"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to build review</a>
@@ -51,7 +51,8 @@
 <input id="kit-measured-aisle" type="number" inputmode="decimal" min="1" step="any" disabled>
 <div class="kit-aisle-bar" aria-hidden="true"><span id="kit-aisle-projection"></span></div>
 <p><output id="kit-aisle-clearance" for="kit-measured-aisle kit-drawer-travel" aria-live="polite"></output></p>
-<p class="quiet">This is a cross-section beside one drawer. Check the actual walking route, guard, tolerances and slide hardware separately.</p>
+<p><output id="kit-service-clearance" for="kit-measured-aisle kit-drawer" aria-live="polite"></output></p>
+<p class="quiet">Insertion and removal use the minimum travel for the modeled drawer body to clear the case. Allow extra space for hands, hardware release and handling. Measure the aisle along the whole stair run.</p>
 </details>
 <p id="section-help" class="hint">Drag to orbit. Scroll or pinch to zoom. Focus the model and use arrow keys to pan.</p>
 <p id="kit-status" class="viewer-note" role="status">Loading interactive model…</p>

@@ -113,7 +113,8 @@ function prepare(gltf,data) {
       movement[axis] += entry.center[axis] >= center[axis] ? .14 : -.14;
       entry.pieces = toLocal(entry.object.parent,movement);
       entry.group = toLocal(entry.object.parent,outward);
-      const approach = entry.part.drawer ? [-.68,0,0]
+      const drawer = data.drawers.find(item => item.id === entry.part.drawer);
+      const approach = drawer ? [-drawer.serviceTravelMm/1000,0,0]
         : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
       entry.approach = toLocal(entry.object.parent,new Vector3(...approach));
       entry.travel = toLocal(entry.object.parent,new Vector3(-data.drawerStroke/1000,0,0));
@@ -169,11 +170,25 @@ function prepare(gltf,data) {
   };
   focusPart = (id,angle = [-45,72],introduced = false) => {
     const step = Number(phase.value);
-    const focus = id ? [entries.get(id)] : introduced
-      ? objects.filter(({object,part}) => object.visible && part.phase === step).map(({object}) => object)
-      : lastVisible;
+    const focus = id ? [entries.get(id)] : lastVisible;
     if (!model || !focus.length || !focus[0]) return;
-    const bounds = focus.reduce((box,object) => box.union(new Box3().setFromObject(object)),new Box3());
+    const bounds = new Box3();
+    if (introduced) {
+      for (const entry of objects) {
+        if (!entry.object.visible || entry.part.phase !== step) continue;
+        const current = new Box3().setFromObject(entry.object);
+        bounds.union(current);
+        if (phases[step-1].placement) {
+          const parent = entry.object.parent;
+          const offset = parent.localToWorld(entry.approach.clone()).sub(parent.localToWorld(new Vector3()));
+          const progress = Number(placeProgress.value)/100;
+          bounds.union(current.clone().translate(offset.clone().multiplyScalar(progress)));
+          bounds.union(current.clone().translate(offset.multiplyScalar(progress-1)));
+        }
+      }
+    } else {
+      for (const object of focus) bounds.union(new Box3().setFromObject(object));
+    }
     if (bounds.isEmpty()) return;
     const aspect = stage.clientWidth / Math.max(1,stage.clientHeight);
     const distance = Math.max(1.1,bounds.getSize(new Vector3()).length()*1.68 / Math.min(1,aspect));
@@ -443,6 +458,7 @@ function updatePhase(selected = '', mode = 'assembly') {
   placeProgress.value = '100';
   byId('kit-placement-value').value = '100%';
   byId('kit-install-preview').hidden = !step.placement;
+  if (step.key.startsWith('insert-drawer-')) drawerPicker.value = step.key.slice('insert-drawer-'.length);
   if (!step.bench) {
     drawerTravel.value = '0';
     byId('kit-drawer-value').value = '0 mm';
@@ -501,11 +517,13 @@ async function start() {
   }
   const fieldAisle = byId('kit-measured-aisle');
   const aisleResult = byId('kit-aisle-clearance');
+  const serviceResult = byId('kit-service-clearance');
   const projection = byId('kit-aisle-projection');
   updateAisle = () => {
     const measured = fieldAisle.valueAsNumber;
     if (!fieldAisle.validity.valid) {
       aisleResult.value = 'Enter a positive measurement in millimetres.';
+      serviceResult.value = '';
       projection.style.width = '0%';
       return;
     }
@@ -513,6 +531,11 @@ async function start() {
     const closed = hasMeasurement ? measured : data.drawerAisle.closedMm;
     const extension = Math.round(data.drawerStroke * Number(drawerTravel.value) / 100);
     const left = Math.round(closed - extension);
+    const drawer = drawers.find(item => item.id === Number(drawerPicker.value));
+    const serviceLeft = Math.round(closed - drawer.serviceTravelMm);
+    serviceResult.value = serviceLeft < 0
+      ? `Insertion and removal · ${drawer.label} needs ${units(-serviceLeft)} more for ${drawer.serviceTravelMm} mm of straight travel.`
+      : `Insertion and removal · ${units(serviceLeft)} remains after ${drawer.serviceTravelMm} mm of straight travel.`;
     const source = hasMeasurement ? 'Field measurement' : `Room model · ${data.drawerAisle.obstruction.toLowerCase()}`;
     projection.style.width = `${Math.min(100,100*extension/closed)}%`;
     aisleResult.value = left < 0
