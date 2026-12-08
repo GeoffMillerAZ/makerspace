@@ -739,26 +739,27 @@
       ],
       [
         418,
-        339
+        315
       ],
       [
         1010,
-        339
+        315
       ],
       [
         1100,
-        339
+        315
       ],
       [
         1270,
-        339
+        315
       ]
     ],
     "diameterMm": 460,
     "bottomMm": 1234,
     "topMm": 2120,
-    "marginMm": 23,
-    "openingMm": 514,
+    "marginMm": 48,
+    "openingMm": 562,
+    "widerControlMarginMm": 18,
     "legs": [
       {
         "name": "Landing turn",
@@ -766,7 +767,7 @@
         "toPoint": 1,
         "sampleMm": [
           418,
-          339
+          315
         ],
         "limitingPart": "L041",
         "clearanceMm": 103.0
@@ -777,10 +778,10 @@
         "toPoint": 2,
         "sampleMm": [
           875,
-          339
+          315
         ],
         "limitingPart": "L004",
-        "clearanceMm": 24.0
+        "clearanceMm": 48.0
       },
       {
         "name": "First seat approach",
@@ -788,10 +789,10 @@
         "toPoint": 4,
         "sampleMm": [
           1270,
-          339
+          315
         ],
-        "limitingPart": "L266",
-        "clearanceMm": 23.0
+        "limitingPart": "L004",
+        "clearanceMm": 51.74
       }
     ]
   },
@@ -864,6 +865,11 @@
           "hex": "#cdad81"
         }
       ],
+      "zRearFace": {
+        "frontMm": 37,
+        "oldMm": -85,
+        "targetMm": -37
+      },
       "wallFit": "transfer"
     },
     {
@@ -4154,6 +4160,11 @@
           "name": "Seat green",
           "hex": "#889a8b"
         }
+      ],
+      "shiftMm": [
+        30,
+        0,
+        0
       ]
     },
     {
@@ -4298,6 +4309,11 @@
           "name": "Seat green",
           "hex": "#889a8b"
         }
+      ],
+      "shiftMm": [
+        30,
+        0,
+        0
       ]
     },
     {
@@ -4382,6 +4398,11 @@
           "name": "Pale birch",
           "hex": "#e2c18e"
         }
+      ],
+      "shiftMm": [
+        30,
+        0,
+        0
       ]
     },
     {
