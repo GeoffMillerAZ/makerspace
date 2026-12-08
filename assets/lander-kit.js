@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=crown-retention-011';
+import {buildLanderGeometry} from './lander-geometry.js?v=crown-ribs-012';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -47,7 +47,7 @@ function benchIncludes(part,mode,active) {
   if (!part.bench || part.bench > active) return false;
   const drawer = Number(drawerPicker.value);
   const cabinet = drawers.find(item => item.id === drawer)?.case;
-  if (mode === 'crown-lid' || mode === 'crown-seats') return part.module === mode;
+  if (mode === 'crown-lid' || mode === 'crown-seats' || mode === 'crown-ribs') return part.module === mode;
   if (mode === 'pods') return part.module === podPicker.value;
   if (mode === 'drawers') return part.drawer === drawer;
   if (mode === 'tall') return part.module === 'tall' && part.case === cabinet;
@@ -117,6 +117,8 @@ function prepare(gltf,data) {
       size:bounds.getSize(new Vector3())};
   });
   const overlay = transferOverlay(assembly,data.transfer);
+  const ribInterfaces = new Set(data.parts.filter(part=>part.rib)
+    .flatMap(part=>[part.id,part.rib.anchor,part.rib.foot]));
   const assemblyCenter = new Box3().setFromObject(assembly).getCenter(new Vector3());
   const groups = new Map();
   for (const entry of objects) {
@@ -137,7 +139,8 @@ function prepare(gltf,data) {
       entry.pieces = toLocal(entry.object.parent,movement);
       entry.group = toLocal(entry.object.parent,outward);
       const drawer = data.drawers.find(item => item.id === entry.part.drawer);
-      const approach = entry.part.module === 'crown-bolts' ? [0,-.046,0]
+      const approach = entry.part.rib ? entry.part.rib.approachMm.map(mm=>mm/1000)
+        : entry.part.module === 'crown-bolts' ? [0,-.046,0]
         : drawer ? [-drawer.serviceTravelMm/1000,0,0]
         : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
       const route = entry.part.module === 'crown-lid'
@@ -171,8 +174,9 @@ function prepare(gltf,data) {
     }
     const drawer = Number(drawerPicker.value);
     const travel = Number(drawerTravel.value)/100;
-    const isolateCrown = !drawerView && !transferOnly && !bearingOnly &&
-      phases[active-1].key === 'crown-bolts' && crownDetail.checked && !inspectPart.value;
+    const crownOnly = !drawerView && !transferOnly && !bearingOnly && crownDetail.checked && !inspectPart.value;
+    const isolateCrown = crownOnly && phases[active-1].key === 'crown-bolts';
+    const isolateRibs = crownOnly && phases[active-1].key === 'crown-rib-fit';
     for (const object of context) object.visible = room.checked && (!bench || drawerView);
     lastVisible = [];
     for (const entry of objects) {
@@ -180,6 +184,7 @@ function prepare(gltf,data) {
       const available = transferOnly ? isTransfer(part) : bearingOnly ? isBearing(part) : drawerView ? isStair(part) :
         (bench ? benchIncludes(part,bench,active) : part.phase <= active);
       object.visible = available && (!inspectPart.value || part.id === inspectPart.value)
+        && (!isolateRibs || ribInterfaces.has(part.id))
         && (!isolateCrown || ['crown-lid','crown-seats','crown-bolts'].includes(part.module));
       if (object.visible) lastVisible.push(object);
       object.position.copy(origin);
@@ -235,7 +240,7 @@ function prepare(gltf,data) {
     if (bounds.isEmpty()) return;
     const aspect = stage.clientWidth / Math.max(1,stage.clientHeight);
     const inspected = allParts.find(part=>part.id === id);
-    const minimum = inspected?.seat || inspected?.hardware ? .24 : phases[step-1].bench === 'pods' ? .55 : 1.1;
+    const minimum = inspected?.seat || inspected?.rib || inspected?.hardware ? .24 : phases[step-1].bench === 'pods' ? .55 : 1.1;
     const distance = Math.max(minimum,bounds.getSize(new Vector3()).length()*1.68 / Math.min(1,aspect));
     model.setView({name:'detail',detail:{target:bounds.getCenter(new Vector3()).toArray(),orbit:[...angle,distance]}});
   };
@@ -521,7 +526,8 @@ function updatePhase(selected = '', mode = 'assembly') {
   else placeProgress.removeAttribute('aria-valuetext');
   crownWaypoints.hidden = !showCrownApproach;
   byId('kit-install-preview').hidden = !step.placement;
-  byId('kit-crown-detail-control').hidden = mode !== 'assembly' || step.key !== 'crown-bolts';
+  byId('kit-crown-detail-control').hidden = mode !== 'assembly' ||
+    !['crown-rib-fit','crown-bolts'].includes(step.key);
   byId('kit-pod-review').hidden = step.bench !== 'pods';
   byId('kit-canopy-review').hidden = mode !== 'assembly' || !/^(canopy|cupola|crown)-/.test(step.key);
   if (step.key.startsWith('insert-drawer-')) drawerPicker.value = step.key.slice('insert-drawer-'.length);
@@ -557,6 +563,7 @@ function updateSelection() {
   const upright = part?.module === 'uprights';
   const detail = upright ? ` · two separate boards, each ${uprightSection.join(' × ')} mm actual cross-section`
     : part?.seat?.slot ? ` · ${part.seat.slot.widthMm} mm wide recess routed ${part.seat.slot.depthMm} mm deep on the mating face`
+    : part?.rib ? ` · bridges ${part.rib.anchor} and ${part.rib.foot}`
     : part?.lid ? ' · four 9 mm nominal through-bores for the capture nuts'
     : '';
   byId('kit-part-note').textContent = part ? `Isolating ${part.id} · ${phases[part.phase-1].name}${detail}` : phases[Number(phase.value)-1].bench ? 'Bench work is shown on its own before installation.' : 'Installed parts from earlier phases stay visible.';
@@ -637,6 +644,8 @@ async function start() {
         focusPart(undefined,[-55,35]);
       } else if (drawerView || bearingView.getAttribute('aria-pressed') === 'true' || step.bench) {
         focusPart(undefined,drawerView ? [-67,73] : [-58,73]);
+      } else if (step.key === 'crown-rib-fit') {
+        focusPart(undefined,crownDetail.checked ? [-18,106] : [-35,40],true);
       } else if (step.detail) {
         focusPart(undefined,step.stair ? [-67,73] : step.key === 'crown-bolts' ? [-35,100] : [-35,69],true);
       } else {

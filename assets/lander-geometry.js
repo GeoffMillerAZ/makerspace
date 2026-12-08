@@ -67,7 +67,7 @@ function addOptions(assembly, entries, parts, pods) {
   }
   const finishes = new Map();
   for (const part of parts) {
-    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.seat && !part.hardware) continue;
+    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.seat && !part.rib && !part.hardware) continue;
     const color = part.finishes[0].hex;
     if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
     const material = finishes.get(color);
@@ -80,8 +80,8 @@ function addOptions(assembly, entries, parts, pods) {
         mesh.rotation.x = -Math.PI/2;
         mesh.position.y = lowerMm/1000;
         group.add(mesh);
-      } else if (part.seat) {
-        const {pointsMm,axis,startMm,thicknessMm,slot} = part.seat;
+      } else if (part.seat || part.rib) {
+        const {pointsMm,axis,startMm,thicknessMm,slot} = part.seat ?? part.rib;
         const transverse = axis === 'x';
         const addProfile = (points,start,depth) => {
           const mesh = new Mesh(extrudedProfile(points.map(([x,y]) => [transverse?-x:x,y]),depth),material);
@@ -93,6 +93,10 @@ function addOptions(assembly, entries, parts, pods) {
           }
           group.add(mesh);
         };
+        if (!slot) {
+          addProfile(pointsMm,startMm,thicknessMm);
+          return;
+        }
         const {centerMm,widthMm,depthMm,high} = slot;
         addProfile(pointsMm,startMm+(high?0:depthMm),thicknessMm-depthMm);
         const routedFace = startMm+(high?thicknessMm-depthMm:0);
