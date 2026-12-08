@@ -76,8 +76,8 @@ function addOptions(assembly, entries, parts, pods) {
   }
   function drawerPanel(parent, material, points, start, thickness, holes=[]) {
     const mesh = new Mesh(extrudedProfile(points,thickness,holes),material);
-    mesh.rotation.y = Math.PI/2;
-    mesh.position.x = start/1000;
+    mesh.rotation.y = -Math.PI/2;
+    mesh.position.x = (start+thickness)/1000;
     parent.add(mesh);
   }
   function module(id, build) {
@@ -114,7 +114,7 @@ function addOptions(assembly, entries, parts, pods) {
           const body = new Mesh(new CylinderGeometry(.0245,.0245,.022,48),material);
           for (const [mesh,x] of [[rim,x0+1.5],[body,x0+14]]) {
             mesh.rotation.z = Math.PI/2;
-            mesh.position.set(x/1000,y/1000,-z/1000);
+            mesh.position.set(x/1000,y/1000,z/1000);
             group.add(mesh);
           }
         }

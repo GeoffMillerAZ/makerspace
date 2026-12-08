@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
-import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=aft-taper-020';
+import {openSection} from './section-viewer.js?v=build-controls-023';
+import {buildLanderGeometry} from './lander-geometry.js?v=drawer-handedness-023';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -582,7 +582,11 @@ function updatePhase(selected = '', mode = 'assembly') {
   byId('kit-canopy-review').hidden = mode !== 'assembly' || !/^(canopy|cupola|crown)-/.test(step.key);
   const cradle = byId('kit-cradle-review');
   cradle.hidden = mode !== 'assembly' || !step.roofSeam;
-  if (step.roofSeam) cradle.firstElementChild.href = `lander-roof-fixtures.html#${step.roofSeam}`;
+  if (step.roofSeam) {
+    const link = cradle.firstElementChild;
+    link.href = `lander-roof-fixtures.html#${step.roofSeam}`;
+    link.textContent = step.key === 'aft-roof-rests' ? 'Open the CNC roof rest profiles' : 'Open the matching CNC cradle setup';
+  }
   byId('kit-case-review').hidden = mode !== 'assembly' || !['low','tall','keeper-fit'].includes(step.bench);
   if (mode === 'assembly' && step.key.startsWith('insert-drawer-')) {
     drawerPicker.value = step.key.slice('insert-drawer-'.length);

@@ -154,7 +154,7 @@ function mountInspection(stage, gltf, originalMaterials, renderer, environment, 
   orbit.maxPolarAngle = MathUtils.degToRad(175);
   orbit.listenToKeyEvents(canvas);
   orbit.addEventListener('change', renderSoon);
-  orbit.addEventListener('start', handlers.orbit);
+  if (handlers.orbit) orbit.addEventListener('start', handlers.orbit);
   let frame = 0;
   let width = 1;
   let height = 1;
