@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=crown-ribs-012';
+import {buildLanderGeometry} from './lander-geometry.js?v=aft-roof-frame-013';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -56,7 +56,7 @@ function benchIncludes(part,mode,active) {
 }
 
 function isBearing(part) {
-  return (part.node >= 614 && part.node <= 637 && !part.name.includes('isolation pad'))
+  return ['rear-roof-posts','rear-roof-caps'].includes(part.module) || (part.node >= 614 && part.node <= 637 && !part.name.includes('isolation pad'))
     || part.id.startsWith('R') || part.id.startsWith('SS') || part.id.startsWith('W0');
 }
 
@@ -140,6 +140,7 @@ function prepare(gltf,data) {
       entry.group = toLocal(entry.object.parent,outward);
       const drawer = data.drawers.find(item => item.id === entry.part.drawer);
       const approach = entry.part.rib ? entry.part.rib.approachMm.map(mm=>mm/1000)
+        : ['rear-roof-posts','rear-roof-caps'].includes(entry.part.module) ? [0,.065,0]
         : entry.part.module === 'crown-bolts' ? [0,-.046,0]
         : drawer ? [-drawer.serviceTravelMm/1000,0,0]
         : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
@@ -391,6 +392,10 @@ function presentStock(data) {
         const points = p.outline.map(([x,y]) => `${p.x+3+x},${p.y+3+y}`).join(' ');
         svg.append(svgElement('polygon',{points,fill:shade ?? '#75a58e',stroke:'#315f4b','stroke-width':2}));
       }
+      for (const opening of p.openings ?? []) {
+        const points = opening.map(([x,y]) => `${p.x+3+x},${p.y+3+y}`).join(' ');
+        svg.append(svgElement('polygon',{points,fill:'#f7f3eb',stroke:'#754933','stroke-width':3}));
+      }
       if (p.w >= 95 && p.h >= 34) {
         const label = svgElement('text',{x:p.x+8,y:p.y+25,'font-size':24,fill:'#173f35',stroke:'#fff','stroke-width':5,'paint-order':'stroke'});
         label.textContent = p.id;
@@ -478,7 +483,7 @@ function presentStock(data) {
   const cuts = data.boards.flat();
   const lengths = new Map();
   for (const {length} of cuts) lengths.set(length,(lengths.get(length) ?? 0)+1);
-  byId('kit-lumber-summary').textContent = `${[...lengths].map(([length,count]) => `${count} cuts at ${units(length)}`).join(' · ')} from ${data.boards.length} nominal 8 ft boards. An upright cut estimate only.`;
+  byId('kit-lumber-summary').textContent = `${[...lengths].map(([length,count]) => `${count} cuts at ${units(length)}`).join(' · ')} from ${data.boards.length} nominal 8 ft boards. Uprights and the two aft roof posts.`;
   for (const [i,board] of data.boards.entries()) {
     row(byId('kit-boards'),[`Board ${i+1}`,board.map(c => `${c.id} (${c.part}) · ${units(c.length)}`).join(', '),
       units(width-24-board.reduce((sum,c) => sum+c.length+4,0))]);
@@ -564,6 +569,8 @@ function updateSelection() {
   const detail = upright ? ` · two separate boards, each ${uprightSection.join(' × ')} mm actual cross-section`
     : part?.seat?.slot ? ` · ${part.seat.slot.widthMm} mm wide recess routed ${part.seat.slot.depthMm} mm deep on the mating face`
     : part?.rib ? ` · bridges ${part.rib.anchor} and ${part.rib.foot}`
+    : part?.deckOpening ? ' · 94 × 43 mm nominal through-opening for the aft post'
+    : part?.bearing ? ` · passes through ${part.bearing.cassette} and bears on ${part.bearing.beam}`
     : part?.lid ? ' · four 9 mm nominal through-bores for the capture nuts'
     : '';
   byId('kit-part-note').textContent = part ? `Isolating ${part.id} · ${phases[part.phase-1].name}${detail}` : phases[Number(phase.value)-1].bench ? 'Bench work is shown on its own before installation.' : 'Installed parts from earlier phases stay visible.';

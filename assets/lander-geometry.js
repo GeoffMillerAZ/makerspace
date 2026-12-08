@@ -24,13 +24,28 @@ function partGeometry(object, cuts, section) {
   return replacement;
 }
 
-function extrudedProfile(points,depth,holes=[]) {
+function extrudedProfile(points,depth,holes=[],pocket) {
   const shape = new Shape();
   points.forEach(([x,y],i) => shape[i ? 'lineTo' : 'moveTo'](x/1000,y/1000));
   shape.closePath();
   for (const {center,diameterMm} of holes) {
     const opening = new Path();
     opening.absarc(center[0]/1000,center[1]/1000,diameterMm/2000,0,2*Math.PI,true);
+    shape.holes.push(opening);
+  }
+  if (pocket) {
+    const [x,z,right,front] = pocket.map(mm=>mm/1000);
+    const r = .003;
+    const opening = new Path();
+    opening.moveTo(x+r,z);
+    opening.lineTo(right-r,z);
+    opening.quadraticCurveTo(right,z,right,z+r);
+    opening.lineTo(right,front-r);
+    opening.quadraticCurveTo(right,front,right-r,front);
+    opening.lineTo(x+r,front);
+    opening.quadraticCurveTo(x,front,x,front-r);
+    opening.lineTo(x,z+r);
+    opening.quadraticCurveTo(x,z,x+r,z);
     shape.holes.push(opening);
   }
   return new ExtrudeGeometry(shape,{depth:depth/1000,bevelEnabled:false,curveSegments:24});
@@ -67,16 +82,16 @@ function addOptions(assembly, entries, parts, pods) {
   }
   const finishes = new Map();
   for (const part of parts) {
-    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.seat && !part.rib && !part.hardware) continue;
+    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.deckOpening && !part.seat && !part.rib && !part.hardware) continue;
     const color = part.finishes[0].hex;
     if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
     const material = finishes.get(color);
     module(part.id, group => {
       if (part.box) {
         box(group,material,part.box.size.map(mm => mm/1000),part.box.center.map(mm => mm/1000));
-      } else if (part.lid) {
-        const {outlineMm,lowerMm,thicknessMm,bores} = part.lid;
-        const mesh = new Mesh(extrudedProfile(outlineMm,thicknessMm,bores),material);
+      } else if (part.lid || part.deckOpening) {
+        const {outlineMm,lowerMm,thicknessMm,bores,pocketMm} = part.lid ?? part.deckOpening;
+        const mesh = new Mesh(extrudedProfile(outlineMm,thicknessMm,bores,pocketMm),material);
         mesh.rotation.x = -Math.PI/2;
         mesh.position.y = lowerMm/1000;
         group.add(mesh);
@@ -205,7 +220,7 @@ export function buildLanderGeometry(gltf,data) {
     if (part.node === undefined) continue;
     const object = nodes.get(part.node);
     if (!object) throw new Error('Assembly part missing');
-    if (part.lid) {
+    if (part.lid || part.deckOpening) {
       object.visible = false;
       continue;
     }
