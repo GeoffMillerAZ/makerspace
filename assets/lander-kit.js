@@ -28,6 +28,7 @@ const playPlacement = byId('kit-play-placement');
 const placeProgress = byId('kit-placement');
 const crownDetail = byId('kit-crown-detail');
 const crownWaypoints = byId('kit-crown-waypoints');
+const roofWaypoints = byId('kit-roof-waypoints');
 let stairReadyPhase;
 let drawers = [];
 let placementFrame = 0;
@@ -143,17 +144,17 @@ function prepare(gltf,data) {
       entry.pieces = toLocal(entry.object.parent,movement);
       entry.group = toLocal(entry.object.parent,outward);
       const drawer = data.drawers.find(item => item.id === entry.part.drawer);
-      const roofDrop = data.phases[entry.part.phase-1].roofDropMm;
-      const approach = roofDrop ? [0,roofDrop/1000,0]
-        : entry.part.rib ? entry.part.rib.approachMm.map(mm=>mm/1000)
+      const approach = entry.part.rib ? entry.part.rib.approachMm.map(mm=>mm/1000)
         : ['rear-roof-posts','rear-roof-caps','side-roof-brackets'].includes(entry.part.module) ? [0,.065,0]
         : entry.part.module === 'crown-bolts' ? [0,-.046,0]
         : entry.part.module === 'wall-blocks' ? [0,0,.065]
         : entry.part.module === 'wall-bolts' ? [0,0,.185]
         : drawer ? [-drawer.serviceTravelMm/1000,0,0]
         : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
-      const route = entry.part.module === 'crown-lid'
-        ? data.crownApproach.map(point=>({at:point.at,offset:point.offsetMm.map(mm=>mm/1000)}))
+      const waypoints = entry.part.module === 'crown-lid'
+        ? data.crownApproach : data.phases[entry.part.phase-1].roofApproach;
+      const route = waypoints
+        ? waypoints.map(point=>({at:point.at,offset:point.offsetMm.map(mm=>mm/1000)}))
         : [{at:0,offset:approach},{at:100,offset:[0,0,0]}];
       entry.approach = route.map(({at,offset})=>({
         at,offset:toLocal(entry.object.parent,new Vector3(...offset))
@@ -563,15 +564,17 @@ function updatePhase(selected = '', mode = 'assembly') {
   cancelAnimationFrame(placementFrame);
   placeProgress.value = '100';
   const showCrownApproach = mode === 'assembly' && step.key === 'crown-fit';
-  const placed = showCrownApproach || step.roofDropMm ? 'Seated' : '100%';
+  const showRoofApproach = mode === 'assembly' && Boolean(step.roofApproach);
+  const placed = showCrownApproach || showRoofApproach ? 'Seated' : '100%';
   byId('kit-placement-value').value = placed;
-  if (showCrownApproach || step.roofDropMm) placeProgress.setAttribute('aria-valuetext',placed);
+  if (showCrownApproach || showRoofApproach) placeProgress.setAttribute('aria-valuetext',placed);
   else placeProgress.removeAttribute('aria-valuetext');
   crownWaypoints.hidden = !showCrownApproach;
+  roofWaypoints.hidden = !showRoofApproach;
   byId('kit-install-preview').hidden = mode !== 'assembly' || !step.placement;
-  playPlacement.textContent = step.roofDropMm ? 'Play final seating' : 'Play placement';
-  byId('kit-placement-note').textContent = step.roofDropMm
-    ? `Last ${step.roofDropMm} mm only. Check the full lift and handling space on site.`
+  playPlacement.textContent = showRoofApproach ? 'Play panel route' : 'Play placement';
+  byId('kit-placement-note').textContent = showRoofApproach
+    ? 'Model clearance from bench height. Measure overhead obstructions and verify lifting equipment and support on site.'
     : 'Illustrative placement. Check handling and clearance on site.';
   byId('kit-crown-detail-control').hidden = mode !== 'assembly' ||
     !['crown-rib-fit','crown-bolts'].includes(step.key);
@@ -743,15 +746,16 @@ async function start() {
     playPlacement.addEventListener('click', () => {
       cancelAnimationFrame(placementFrame);
       const start = performance.now();
-      const movingCrown = phases[Number(phase.value)-1].key === 'crown-fit';
+      const step = phases[Number(phase.value)-1];
+      const hasWaypoints = step.key === 'crown-fit' || step.roofApproach;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
         placeProgress.value = '0';
         syncPlacement();
         return;
       }
       function tick(now) {
-        const amount = Math.min(1,(now-start)/(movingCrown ? 4200 : 1350));
-        placeProgress.value = String(Math.round((movingCrown ? amount : 1-(1-amount)**3)*100));
+        const amount = Math.min(1,(now-start)/(hasWaypoints ? 4200 : 1350));
+        placeProgress.value = String(Math.round((hasWaypoints ? amount : 1-(1-amount)**3)*100));
         syncPlacement();
         if (amount < 1) placementFrame = requestAnimationFrame(tick);
       }
@@ -760,30 +764,31 @@ async function start() {
     function syncPlacement() {
       const step = phases[Number(phase.value)-1];
       let label = `${placeProgress.value}%`;
-      if (step.roofDropMm) {
-        const offset = step.roofDropMm * (1-Number(placeProgress.value)/100);
-        label = offset ? `${Number(offset.toFixed(1))} mm above seat` : 'Seated';
-        placeProgress.setAttribute('aria-valuetext',label);
-      } else if (step.key === 'crown-fit') {
-        const stop = data.crownApproach.find(point=>point.at === Number(placeProgress.value));
+      const stops = step.roofApproach ?? (step.key === 'crown-fit' ? data.crownApproach : null);
+      if (stops) {
+        const stop = stops.find(point=>point.at === Number(placeProgress.value));
         if (stop) label = stop.label;
         placeProgress.setAttribute('aria-valuetext',label);
       }
       byId('kit-placement-value').value = label;
       updateModel();
     }
-    for (const stop of data.crownApproach) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'view-button';
-      button.textContent = stop.label;
-      button.addEventListener('click', () => {
-        cancelAnimationFrame(placementFrame);
-        placeProgress.value = String(stop.at);
-        syncPlacement();
-      });
-      crownWaypoints.append(button);
+    function addPlacementStops(container,stops) {
+      for (const stop of stops) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'view-button';
+        button.textContent = stop.label;
+        button.addEventListener('click', () => {
+          cancelAnimationFrame(placementFrame);
+          placeProgress.value = String(stop.at);
+          syncPlacement();
+        });
+        container.append(button);
+      }
     }
+    addPlacementStops(crownWaypoints,data.crownApproach);
+    addPlacementStops(roofWaypoints,data.phases.find(step=>step.roofApproach).roofApproach);
     placeProgress.addEventListener('input', () => {
       cancelAnimationFrame(placementFrame);
       syncPlacement();

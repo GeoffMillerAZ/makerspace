@@ -673,7 +673,53 @@
       "placement": true,
       "stair": false,
       "detail": true,
-      "roofDropMm": 40,
+      "roofApproach": [
+        {
+          "at": 0,
+          "label": "At bench height",
+          "offsetMm": [
+            0,
+            -1550,
+            1800
+          ]
+        },
+        {
+          "at": 40,
+          "label": "Raised in front",
+          "offsetMm": [
+            0,
+            145,
+            1800
+          ]
+        },
+        {
+          "at": 80,
+          "label": "100 mm forward",
+          "offsetMm": [
+            0,
+            145,
+            100
+          ]
+        },
+        {
+          "at": 90,
+          "label": "Above seat",
+          "offsetMm": [
+            0,
+            145,
+            0
+          ]
+        },
+        {
+          "at": 100,
+          "label": "Seated",
+          "offsetMm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
       "roofSeam": "l169"
     },
     {
@@ -684,7 +730,53 @@
       "placement": true,
       "stair": false,
       "detail": true,
-      "roofDropMm": 40,
+      "roofApproach": [
+        {
+          "at": 0,
+          "label": "At bench height",
+          "offsetMm": [
+            0,
+            -1550,
+            1800
+          ]
+        },
+        {
+          "at": 40,
+          "label": "Raised in front",
+          "offsetMm": [
+            0,
+            145,
+            1800
+          ]
+        },
+        {
+          "at": 80,
+          "label": "100 mm forward",
+          "offsetMm": [
+            0,
+            145,
+            100
+          ]
+        },
+        {
+          "at": 90,
+          "label": "Above seat",
+          "offsetMm": [
+            0,
+            145,
+            0
+          ]
+        },
+        {
+          "at": 100,
+          "label": "Seated",
+          "offsetMm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
       "roofSeam": "l168"
     },
     {
@@ -695,7 +787,53 @@
       "placement": true,
       "stair": false,
       "detail": true,
-      "roofDropMm": 40,
+      "roofApproach": [
+        {
+          "at": 0,
+          "label": "At bench height",
+          "offsetMm": [
+            0,
+            -1550,
+            1800
+          ]
+        },
+        {
+          "at": 40,
+          "label": "Raised in front",
+          "offsetMm": [
+            0,
+            145,
+            1800
+          ]
+        },
+        {
+          "at": 80,
+          "label": "100 mm forward",
+          "offsetMm": [
+            0,
+            145,
+            100
+          ]
+        },
+        {
+          "at": 90,
+          "label": "Above seat",
+          "offsetMm": [
+            0,
+            145,
+            0
+          ]
+        },
+        {
+          "at": 100,
+          "label": "Seated",
+          "offsetMm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
       "roofSeam": "l170"
     },
     {
@@ -706,7 +844,53 @@
       "placement": true,
       "stair": false,
       "detail": true,
-      "roofDropMm": 40,
+      "roofApproach": [
+        {
+          "at": 0,
+          "label": "At bench height",
+          "offsetMm": [
+            0,
+            -1550,
+            1800
+          ]
+        },
+        {
+          "at": 40,
+          "label": "Raised in front",
+          "offsetMm": [
+            0,
+            145,
+            1800
+          ]
+        },
+        {
+          "at": 80,
+          "label": "100 mm forward",
+          "offsetMm": [
+            0,
+            145,
+            100
+          ]
+        },
+        {
+          "at": 90,
+          "label": "Above seat",
+          "offsetMm": [
+            0,
+            145,
+            0
+          ]
+        },
+        {
+          "at": 100,
+          "label": "Seated",
+          "offsetMm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
       "roofSeam": "l171"
     },
     {
@@ -717,7 +901,53 @@
       "placement": true,
       "stair": false,
       "detail": true,
-      "roofDropMm": 40,
+      "roofApproach": [
+        {
+          "at": 0,
+          "label": "At bench height",
+          "offsetMm": [
+            0,
+            -1550,
+            1800
+          ]
+        },
+        {
+          "at": 40,
+          "label": "Raised in front",
+          "offsetMm": [
+            0,
+            48,
+            1800
+          ]
+        },
+        {
+          "at": 80,
+          "label": "100 mm forward",
+          "offsetMm": [
+            0,
+            48,
+            100
+          ]
+        },
+        {
+          "at": 90,
+          "label": "Above seat",
+          "offsetMm": [
+            0,
+            48,
+            0
+          ]
+        },
+        {
+          "at": 100,
+          "label": "Seated",
+          "offsetMm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
       "roofSeam": "l169"
     },
     {
@@ -728,7 +958,53 @@
       "placement": true,
       "stair": false,
       "detail": true,
-      "roofDropMm": 40,
+      "roofApproach": [
+        {
+          "at": 0,
+          "label": "At bench height",
+          "offsetMm": [
+            0,
+            -1550,
+            1800
+          ]
+        },
+        {
+          "at": 40,
+          "label": "Raised in front",
+          "offsetMm": [
+            0,
+            48,
+            1800
+          ]
+        },
+        {
+          "at": 80,
+          "label": "100 mm forward",
+          "offsetMm": [
+            0,
+            48,
+            100
+          ]
+        },
+        {
+          "at": 90,
+          "label": "Above seat",
+          "offsetMm": [
+            0,
+            48,
+            0
+          ]
+        },
+        {
+          "at": 100,
+          "label": "Seated",
+          "offsetMm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
       "roofSeam": "l168"
     },
     {
@@ -739,7 +1015,53 @@
       "placement": true,
       "stair": false,
       "detail": true,
-      "roofDropMm": 40,
+      "roofApproach": [
+        {
+          "at": 0,
+          "label": "At bench height",
+          "offsetMm": [
+            0,
+            -1550,
+            1800
+          ]
+        },
+        {
+          "at": 40,
+          "label": "Raised in front",
+          "offsetMm": [
+            0,
+            48,
+            1800
+          ]
+        },
+        {
+          "at": 80,
+          "label": "100 mm forward",
+          "offsetMm": [
+            0,
+            48,
+            100
+          ]
+        },
+        {
+          "at": 90,
+          "label": "Above seat",
+          "offsetMm": [
+            0,
+            48,
+            0
+          ]
+        },
+        {
+          "at": 100,
+          "label": "Seated",
+          "offsetMm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
       "roofSeam": "l170"
     },
     {
@@ -750,7 +1072,53 @@
       "placement": true,
       "stair": false,
       "detail": true,
-      "roofDropMm": 40,
+      "roofApproach": [
+        {
+          "at": 0,
+          "label": "At bench height",
+          "offsetMm": [
+            0,
+            -1550,
+            1800
+          ]
+        },
+        {
+          "at": 40,
+          "label": "Raised in front",
+          "offsetMm": [
+            0,
+            48,
+            1800
+          ]
+        },
+        {
+          "at": 80,
+          "label": "100 mm forward",
+          "offsetMm": [
+            0,
+            48,
+            100
+          ]
+        },
+        {
+          "at": 90,
+          "label": "Above seat",
+          "offsetMm": [
+            0,
+            48,
+            0
+          ]
+        },
+        {
+          "at": 100,
+          "label": "Seated",
+          "offsetMm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
       "roofSeam": "l171"
     },
     {
@@ -761,8 +1129,81 @@
       "placement": true,
       "stair": false,
       "detail": true,
-      "roofDropMm": 40,
+      "roofApproach": [
+        {
+          "at": 0,
+          "label": "At bench height",
+          "offsetMm": [
+            0,
+            -1550,
+            1800
+          ]
+        },
+        {
+          "at": 40,
+          "label": "Raised in front",
+          "offsetMm": [
+            0,
+            48,
+            1800
+          ]
+        },
+        {
+          "at": 80,
+          "label": "100 mm forward",
+          "offsetMm": [
+            0,
+            48,
+            100
+          ]
+        },
+        {
+          "at": 90,
+          "label": "Above seat",
+          "offsetMm": [
+            0,
+            48,
+            0
+          ]
+        },
+        {
+          "at": 100,
+          "label": "Seated",
+          "offsetMm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
       "roofSeam": "l085"
+    },
+    {
+      "key": "slit-rebates",
+      "name": "Fit the upper slit window rebates",
+      "note": "Bring the five rebates in from the room side once all the canopy panels are seated. Check access and their retention detail.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
+    },
+    {
+      "key": "slit-infill",
+      "name": "Fit the upper slit window infill",
+      "note": "Offer the five infill pieces up from the room side. Confirm the supported edge and installation clearance on the bench.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
+    },
+    {
+      "key": "slit-bezels",
+      "name": "Close the upper slit window surrounds",
+      "note": "Fit the five removable surrounds from the room side. Remove all three slit-window layers before reversing any canopy lift.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
     },
     {
       "key": "crown-rib-bench",
@@ -1484,7 +1925,7 @@
       "id": "L012",
       "node": 426,
       "name": "ACCESS | observatory upper slit panoramic nose quiet clear infill",
-      "phase": 64,
+      "phase": 81,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -1496,7 +1937,7 @@
       "id": "L013",
       "node": 427,
       "name": "ACCESS | observatory upper slit port cheek quiet clear infill",
-      "phase": 64,
+      "phase": 81,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -1508,7 +1949,7 @@
       "id": "L014",
       "node": 428,
       "name": "ACCESS | observatory upper slit port shoulder quiet clear infill",
-      "phase": 64,
+      "phase": 81,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -1520,7 +1961,7 @@
       "id": "L015",
       "node": 429,
       "name": "ACCESS | observatory upper slit starboard cheek quiet clear infill",
-      "phase": 64,
+      "phase": 81,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -1532,7 +1973,7 @@
       "id": "L016",
       "node": 430,
       "name": "ACCESS | observatory upper slit starboard shoulder quiet clear infill",
-      "phase": 64,
+      "phase": 81,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -1870,7 +2311,7 @@
       "id": "L042",
       "node": 457,
       "name": "ART | atlas star inlay 1",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -1882,7 +2323,7 @@
       "id": "L043",
       "node": 458,
       "name": "ART | atlas star inlay 2",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -1894,7 +2335,7 @@
       "id": "L044",
       "node": 459,
       "name": "ART | atlas star inlay 3",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -1906,7 +2347,7 @@
       "id": "L045",
       "node": 460,
       "name": "ART | atlas star inlay 4",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -1918,7 +2359,7 @@
       "id": "L046",
       "node": 461,
       "name": "ART | atlas star inlay 5",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -1930,7 +2371,7 @@
       "id": "L047",
       "node": 462,
       "name": "ART | center atlas engraved moon",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Lunar",
@@ -1942,7 +2383,7 @@
       "id": "L048",
       "node": 463,
       "name": "ART | flight data inlaid line 1.1",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1955,7 +2396,7 @@
       "id": "L049",
       "node": 464,
       "name": "ART | flight data inlaid line 1.2",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -1968,7 +2409,7 @@
       "id": "L050",
       "node": 465,
       "name": "ART | flight data inlaid line 1.3",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1981,7 +2422,7 @@
       "id": "L051",
       "node": 466,
       "name": "ART | flight data inlaid line 1.4",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1994,7 +2435,7 @@
       "id": "L052",
       "node": 467,
       "name": "ART | flight data inlaid line 2.1",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Pale birch",
@@ -2007,7 +2448,7 @@
       "id": "L053",
       "node": 468,
       "name": "ART | flight data inlaid line 2.2",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -2020,7 +2461,7 @@
       "id": "L054",
       "node": 469,
       "name": "ART | flight data inlaid line 2.3",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Pale birch",
@@ -2033,7 +2474,7 @@
       "id": "L055",
       "node": 470,
       "name": "ART | flight data inlaid line 2.4",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Pale birch",
@@ -2046,7 +2487,7 @@
       "id": "L056",
       "node": 471,
       "name": "ART | lander ceiling amber practical 1",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Warm light",
@@ -2058,7 +2499,7 @@
       "id": "L057",
       "node": 472,
       "name": "ART | lander ceiling amber practical 2",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Warm light",
@@ -2070,7 +2511,7 @@
       "id": "L058",
       "node": 473,
       "name": "ART | lander ceiling amber practical 3",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Warm light",
@@ -2082,7 +2523,7 @@
       "id": "L059",
       "node": 474,
       "name": "ART | lander ceiling amber practical 4",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Warm light",
@@ -2094,7 +2535,7 @@
       "id": "L060",
       "node": 475,
       "name": "ART | lander den lintel amber light",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Warm light",
@@ -2111,7 +2552,7 @@
       "id": "L061",
       "node": 476,
       "name": "ART | lander nose name",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ivory",
@@ -2123,7 +2564,7 @@
       "id": "L062",
       "node": 477,
       "name": "ART | lander recessed nose nameplate",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Navy",
@@ -2135,7 +2576,7 @@
       "id": "L063",
       "node": 478,
       "name": "ART | lander station identification",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ivory",
@@ -2147,7 +2588,7 @@
       "id": "L066",
       "node": 481,
       "name": "ART | landing shoulder cyan status inlay 1",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -2159,7 +2600,7 @@
       "id": "L067",
       "node": 482,
       "name": "ART | landing shoulder cyan status inlay 2",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -2171,7 +2612,7 @@
       "id": "L068",
       "node": 483,
       "name": "ART | moon mare inlay one",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Sand",
@@ -2183,7 +2624,7 @@
       "id": "L069",
       "node": 484,
       "name": "ART | moon mare inlay two",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Sandlight",
@@ -2195,7 +2636,7 @@
       "id": "L070",
       "node": 485,
       "name": "ART | shareable console indicator 1",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -2207,7 +2648,7 @@
       "id": "L071",
       "node": 486,
       "name": "ART | shareable console indicator 2",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Warm light",
@@ -2219,7 +2660,7 @@
       "id": "L072",
       "node": 487,
       "name": "ART | shareable console indicator 3",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -2231,7 +2672,7 @@
       "id": "L073",
       "node": 488,
       "name": "ART | shareable console indicator 4",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Signal red",
@@ -2243,7 +2684,7 @@
       "id": "L074",
       "node": 489,
       "name": "ART | shareable console indicator 5",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Ice",
@@ -2255,7 +2696,7 @@
       "id": "L075",
       "node": 493,
       "name": "ART | station lower layered lunar rubble 1",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Sand",
@@ -2272,7 +2713,7 @@
       "id": "L076",
       "node": 494,
       "name": "ART | station lower layered lunar rubble 2",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Terracotta",
@@ -2289,7 +2730,7 @@
       "id": "L077",
       "node": 495,
       "name": "ART | station lower layered lunar rubble 3",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Navy",
@@ -2306,7 +2747,7 @@
       "id": "L078",
       "node": 496,
       "name": "ART | station port stray moon ridge 1",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Sand",
@@ -2323,7 +2764,7 @@
       "id": "L079",
       "node": 497,
       "name": "ART | station port stray moon ridge 2",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Terracotta",
@@ -2340,7 +2781,7 @@
       "id": "L080",
       "node": 498,
       "name": "ART | station port stray moon ridge 3",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Navy",
@@ -2357,7 +2798,7 @@
       "id": "L081",
       "node": 499,
       "name": "ART | station starboard side strata 1",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Sand",
@@ -2369,7 +2810,7 @@
       "id": "L082",
       "node": 500,
       "name": "ART | station starboard side strata 2",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Terracotta",
@@ -2381,7 +2822,7 @@
       "id": "L083",
       "node": 501,
       "name": "ART | station starboard side strata 3",
-      "phase": 91,
+      "phase": 94,
       "finishes": [
         {
           "name": "Navy",
@@ -2633,7 +3074,7 @@
       "id": "L096",
       "node": 515,
       "name": "CLADDING | Inset flat crown lid",
-      "phase": 85,
+      "phase": 88,
       "finishes": [
         {
           "name": "Navy",
@@ -2714,7 +3155,7 @@
         ]
       },
       "module": "crown-lid",
-      "bench": 82
+      "bench": 85
     },
     {
       "id": "L097",
@@ -3161,7 +3602,7 @@
       "id": "L130",
       "node": 550,
       "name": "CLADDING | observatory seam batten 2",
-      "phase": 88,
+      "phase": 91,
       "finishes": [
         {
           "name": "Navy",
@@ -3169,14 +3610,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 87,
+      "bench": 90,
       "module": "roof"
     },
     {
       "id": "L131",
       "node": 551,
       "name": "CLADDING | observatory seam batten 3",
-      "phase": 88,
+      "phase": 91,
       "finishes": [
         {
           "name": "Navy",
@@ -3184,14 +3625,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 87,
+      "bench": 90,
       "module": "roof"
     },
     {
       "id": "L132",
       "node": 552,
       "name": "CLADDING | observatory seam batten 4",
-      "phase": 88,
+      "phase": 91,
       "finishes": [
         {
           "name": "Navy",
@@ -3199,14 +3640,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 87,
+      "bench": 90,
       "module": "roof"
     },
     {
       "id": "L133",
       "node": 553,
       "name": "CLADDING | observatory seam batten 5",
-      "phase": 88,
+      "phase": 91,
       "finishes": [
         {
           "name": "Navy",
@@ -3214,14 +3655,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 87,
+      "bench": 90,
       "module": "roof"
     },
     {
       "id": "L134",
       "node": 554,
       "name": "CLADDING | observatory seam batten 6",
-      "phase": 88,
+      "phase": 91,
       "finishes": [
         {
           "name": "Navy",
@@ -3229,14 +3670,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 87,
+      "bench": 90,
       "module": "roof"
     },
     {
       "id": "L135",
       "node": 555,
       "name": "CLADDING | observatory seam batten 7",
-      "phase": 88,
+      "phase": 91,
       "finishes": [
         {
           "name": "Navy",
@@ -3244,14 +3685,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 87,
+      "bench": 90,
       "module": "roof"
     },
     {
       "id": "L136",
       "node": 556,
       "name": "CLADDING | observatory seam batten 8",
-      "phase": 88,
+      "phase": 91,
       "finishes": [
         {
           "name": "Navy",
@@ -3259,14 +3700,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 87,
+      "bench": 90,
       "module": "roof"
     },
     {
       "id": "L137",
       "node": 557,
       "name": "CLADDING | observatory seam batten 9",
-      "phase": 88,
+      "phase": 91,
       "finishes": [
         {
           "name": "Navy",
@@ -3274,14 +3715,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 87,
+      "bench": 90,
       "module": "roof"
     },
     {
       "id": "L138",
       "node": 558,
       "name": "CLADDING | observatory seam batten 10",
-      "phase": 88,
+      "phase": 91,
       "finishes": [
         {
           "name": "Navy",
@@ -3289,14 +3730,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 87,
+      "bench": 90,
       "module": "roof"
     },
     {
       "id": "L140",
       "node": 560,
       "name": "CLADDING | observatory upper slit panoramic nose dark glazing rebate",
-      "phase": 63,
+      "phase": 80,
       "finishes": [
         {
           "name": "Brass",
@@ -3309,7 +3750,7 @@
       "id": "L141",
       "node": 561,
       "name": "CLADDING | observatory upper slit panoramic nose shaped window bezel",
-      "phase": 65,
+      "phase": 82,
       "finishes": [
         {
           "name": "Navy",
@@ -3322,7 +3763,7 @@
       "id": "L142",
       "node": 562,
       "name": "CLADDING | observatory upper slit port cheek dark glazing rebate",
-      "phase": 63,
+      "phase": 80,
       "finishes": [
         {
           "name": "Brass",
@@ -3335,7 +3776,7 @@
       "id": "L143",
       "node": 563,
       "name": "CLADDING | observatory upper slit port cheek shaped window bezel",
-      "phase": 65,
+      "phase": 82,
       "finishes": [
         {
           "name": "Navy",
@@ -3348,7 +3789,7 @@
       "id": "L144",
       "node": 564,
       "name": "CLADDING | observatory upper slit port shoulder dark glazing rebate",
-      "phase": 63,
+      "phase": 80,
       "finishes": [
         {
           "name": "Brass",
@@ -3361,7 +3802,7 @@
       "id": "L145",
       "node": 565,
       "name": "CLADDING | observatory upper slit port shoulder shaped window bezel",
-      "phase": 65,
+      "phase": 82,
       "finishes": [
         {
           "name": "Navy",
@@ -3384,7 +3825,7 @@
       "id": "L146",
       "node": 566,
       "name": "CLADDING | observatory upper slit starboard cheek dark glazing rebate",
-      "phase": 63,
+      "phase": 80,
       "finishes": [
         {
           "name": "Brass",
@@ -3397,7 +3838,7 @@
       "id": "L147",
       "node": 567,
       "name": "CLADDING | observatory upper slit starboard cheek shaped window bezel",
-      "phase": 65,
+      "phase": 82,
       "finishes": [
         {
           "name": "Navy",
@@ -3410,7 +3851,7 @@
       "id": "L148",
       "node": 568,
       "name": "CLADDING | observatory upper slit starboard shoulder dark glazing rebate",
-      "phase": 63,
+      "phase": 80,
       "finishes": [
         {
           "name": "Brass",
@@ -3423,7 +3864,7 @@
       "id": "L149",
       "node": 569,
       "name": "CLADDING | observatory upper slit starboard shoulder shaped window bezel",
-      "phase": 65,
+      "phase": 82,
       "finishes": [
         {
           "name": "Navy",
@@ -4752,7 +5193,7 @@
       "id": "L217",
       "node": 639,
       "name": "STORAGE_INTERIOR | aft shared lunar star atlas mounting plate",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Navy",
@@ -4770,7 +5211,7 @@
       "id": "L218",
       "node": 640,
       "name": "STORAGE_INTERIOR | bayside book and sample cargo cabinet",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4782,7 +5223,7 @@
       "id": "L219",
       "node": 641,
       "name": "STORAGE_INTERIOR | cargo matching machined pull 1",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Brass",
@@ -4794,7 +5235,7 @@
       "id": "L220",
       "node": 642,
       "name": "STORAGE_INTERIOR | cargo matching machined pull 2",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Brass",
@@ -4806,7 +5247,7 @@
       "id": "L221",
       "node": 643,
       "name": "STORAGE_INTERIOR | cargo matching removable tray 1",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Oxidized",
@@ -4818,7 +5259,7 @@
       "id": "L222",
       "node": 644,
       "name": "STORAGE_INTERIOR | cargo matching removable tray 2",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Oxidized",
@@ -4830,7 +5271,7 @@
       "id": "L223",
       "node": 645,
       "name": "STORAGE_INTERIOR | lander aft flight data chart 1",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Blue gray",
@@ -4843,7 +5284,7 @@
       "id": "L224",
       "node": 646,
       "name": "STORAGE_INTERIOR | lander aft flight data chart 2",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Blue gray",
@@ -4856,7 +5297,7 @@
       "id": "L225",
       "node": 647,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 1",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Navy",
@@ -4868,7 +5309,7 @@
       "id": "L226",
       "node": 648,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 2",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Navy",
@@ -4880,7 +5321,7 @@
       "id": "L227",
       "node": 649,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 3",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Navy",
@@ -4892,7 +5333,7 @@
       "id": "L228",
       "node": 650,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 4",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Navy",
@@ -4904,7 +5345,7 @@
       "id": "L229",
       "node": 651,
       "name": "STORAGE_INTERIOR | Lander port game controls dark case",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Oxidized",
@@ -4916,7 +5357,7 @@
       "id": "L230",
       "node": 652,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick knob",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Sienna",
@@ -4928,7 +5369,7 @@
       "id": "L231",
       "node": 653,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick pedestal",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Graphite",
@@ -4940,7 +5381,7 @@
       "id": "L232",
       "node": 654,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick shaft",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Steel",
@@ -4952,7 +5393,7 @@
       "id": "L233",
       "node": 655,
       "name": "STORAGE_INTERIOR | Lander port game controls separate removable top",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Ink",
@@ -4964,7 +5405,7 @@
       "id": "L234",
       "node": 656,
       "name": "STORAGE_INTERIOR | Lander port game controls separate unplugged service enclosure",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Navy",
@@ -4976,7 +5417,7 @@
       "id": "L235",
       "node": 657,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 1",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Ice",
@@ -4988,7 +5429,7 @@
       "id": "L236",
       "node": 658,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 2",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Warm light",
@@ -5000,7 +5441,7 @@
       "id": "L237",
       "node": 659,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 3",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Signal red",
@@ -5012,7 +5453,7 @@
       "id": "L238",
       "node": 660,
       "name": "STORAGE_INTERIOR | Lander starboard game controls dark case",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Oxidized",
@@ -5024,7 +5465,7 @@
       "id": "L239",
       "node": 661,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick knob",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Sienna",
@@ -5036,7 +5477,7 @@
       "id": "L240",
       "node": 662,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick pedestal",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Graphite",
@@ -5048,7 +5489,7 @@
       "id": "L241",
       "node": 663,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick shaft",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Steel",
@@ -5060,7 +5501,7 @@
       "id": "L242",
       "node": 664,
       "name": "STORAGE_INTERIOR | Lander starboard game controls separate removable top",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Ink",
@@ -5072,7 +5513,7 @@
       "id": "L243",
       "node": 665,
       "name": "STORAGE_INTERIOR | Lander starboard game controls separate unplugged service enclosure",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Navy",
@@ -5084,7 +5525,7 @@
       "id": "L244",
       "node": 666,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 1",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Ice",
@@ -5096,7 +5537,7 @@
       "id": "L245",
       "node": 667,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 2",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Warm light",
@@ -5108,7 +5549,7 @@
       "id": "L246",
       "node": 668,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 3",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Signal red",
@@ -5120,7 +5561,7 @@
       "id": "L247",
       "node": 669,
       "name": "STORAGE_INTERIOR | loose standard back pillow 1",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Seat green",
@@ -5137,7 +5578,7 @@
       "id": "L248",
       "node": 670,
       "name": "STORAGE_INTERIOR | loose standard back pillow 2",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Cream",
@@ -5149,7 +5590,7 @@
       "id": "L249",
       "node": 671,
       "name": "STORAGE_INTERIOR | pretend kitchen basin",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Charcoal",
@@ -5161,7 +5602,7 @@
       "id": "L250",
       "node": 672,
       "name": "STORAGE_INTERIOR | pretend kitchen brushed sink rim",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Steel",
@@ -5173,7 +5614,7 @@
       "id": "L251",
       "node": 673,
       "name": "STORAGE_INTERIOR | reading bench integrated toy box",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Pale birch",
@@ -5185,7 +5626,7 @@
       "id": "L252",
       "node": 674,
       "name": "STORAGE_INTERIOR | reading bench separately purchased soft pad",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Pad",
@@ -5197,7 +5638,7 @@
       "id": "L253",
       "node": 675,
       "name": "STORAGE_INTERIOR | reading nook finished pillow",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Sienna",
@@ -5209,7 +5650,7 @@
       "id": "L254",
       "node": 676,
       "name": "STORAGE_INTERIOR | reading nook geometry book 1",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Navy",
@@ -5221,7 +5662,7 @@
       "id": "L255",
       "node": 677,
       "name": "STORAGE_INTERIOR | reading nook geometry book 2",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Sienna",
@@ -5233,7 +5674,7 @@
       "id": "L256",
       "node": 678,
       "name": "STORAGE_INTERIOR | reading nook geometry book 3",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Ivory",
@@ -5245,7 +5686,7 @@
       "id": "L257",
       "node": 679,
       "name": "STORAGE_INTERIOR | reading nook geometry book 4",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Teal",
@@ -5257,7 +5698,7 @@
       "id": "L258",
       "node": 680,
       "name": "STORAGE_INTERIOR | reading nook removable shelf",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Pale birch",
@@ -5269,7 +5710,7 @@
       "id": "L259",
       "node": 681,
       "name": "STORAGE_INTERIOR | ready-made nominal cover and pad 1",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Seat green",
@@ -5286,7 +5727,7 @@
       "id": "L260",
       "node": 682,
       "name": "STORAGE_INTERIOR | ready-made nominal cover and pad 2",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Pad",
@@ -5298,7 +5739,7 @@
       "id": "L261",
       "node": 683,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 1",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Charcoal",
@@ -5310,7 +5751,7 @@
       "id": "L262",
       "node": 684,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 2",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Charcoal",
@@ -5322,7 +5763,7 @@
       "id": "L263",
       "node": 685,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 3",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Charcoal",
@@ -5334,7 +5775,7 @@
       "id": "L264",
       "node": 686,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 4",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Charcoal",
@@ -5346,7 +5787,7 @@
       "id": "L265",
       "node": 687,
       "name": "STORAGE_INTERIOR | science and pretend-home service surface",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Pale birch",
@@ -5358,7 +5799,7 @@
       "id": "L266",
       "node": 688,
       "name": "STORAGE_INTERIOR | separate cushion seat cassette 1",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Pale birch",
@@ -5375,7 +5816,7 @@
       "id": "L267",
       "node": 689,
       "name": "STORAGE_INTERIOR | separate cushion seat cassette 2",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Pale birch",
@@ -5387,7 +5828,7 @@
       "id": "L268",
       "node": 690,
       "name": "STORAGE_INTERIOR | separate pretend science sample 1",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Teal",
@@ -5399,7 +5840,7 @@
       "id": "L269",
       "node": 691,
       "name": "STORAGE_INTERIOR | separate pretend science sample 2",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Cream",
@@ -5411,7 +5852,7 @@
       "id": "L270",
       "node": 692,
       "name": "STORAGE_INTERIOR | separate pretend science sample 3",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Terracotta",
@@ -5423,7 +5864,7 @@
       "id": "L271",
       "node": 693,
       "name": "STORAGE_INTERIOR | service worktop end-standard 1",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Birch",
@@ -5435,7 +5876,7 @@
       "id": "L272",
       "node": 694,
       "name": "STORAGE_INTERIOR | service worktop end-standard 2",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Birch",
@@ -5447,7 +5888,7 @@
       "id": "L273",
       "node": 695,
       "name": "STORAGE_INTERIOR | shared angular command instrument chassis",
-      "phase": 90,
+      "phase": 93,
       "finishes": [
         {
           "name": "Navy",
@@ -5459,7 +5900,7 @@
       "id": "L274",
       "node": 696,
       "name": "STORAGE_INTERIOR | shared bridge instrument mullion",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Birch",
@@ -5471,7 +5912,7 @@
       "id": "L275",
       "node": 697,
       "name": "STORAGE_INTERIOR | shelf for figures and samples",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Birch",
@@ -5483,7 +5924,7 @@
       "id": "L276",
       "node": 698,
       "name": "STORAGE_INTERIOR | short faucet prop",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Steel",
@@ -5495,7 +5936,7 @@
       "id": "L277",
       "node": 699,
       "name": "STORAGE_INTERIOR | single pretend cooktop",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Charcoal",
@@ -5507,7 +5948,7 @@
       "id": "L278",
       "node": 700,
       "name": "STORAGE_INTERIOR | warm birch sealed aft liner",
-      "phase": 89,
+      "phase": 92,
       "finishes": [
         {
           "name": "Birch",
@@ -13306,7 +13747,7 @@
     },
     {
       "id": "C01",
-      "phase": 89,
+      "phase": 92,
       "name": "Fixed workbench cabinet back",
       "finishes": [
         {
@@ -13328,7 +13769,7 @@
     },
     {
       "id": "K01",
-      "phase": 85,
+      "phase": 88,
       "name": "Crown lid backing strip 1",
       "module": "crown-lid",
       "box": {
@@ -13349,11 +13790,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 82
+      "bench": 85
     },
     {
       "id": "K02",
-      "phase": 85,
+      "phase": 88,
       "name": "Crown lid backing strip 2",
       "module": "crown-lid",
       "box": {
@@ -13374,11 +13815,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 82
+      "bench": 85
     },
     {
       "id": "N02",
-      "phase": 93,
+      "phase": 96,
       "name": "Port light pod \u00b7 Backing plate",
       "module": "light-pod-1",
       "pod": {
@@ -13396,11 +13837,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N03",
-      "phase": 94,
+      "phase": 97,
       "name": "Port light pod \u00b7 Inner spacer 1",
       "module": "light-pod-1",
       "pod": {
@@ -13418,11 +13859,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N04",
-      "phase": 94,
+      "phase": 97,
       "name": "Port light pod \u00b7 Inner spacer 2",
       "module": "light-pod-1",
       "pod": {
@@ -13440,11 +13881,11 @@
           "hex": "#586b7a"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N05",
-      "phase": 94,
+      "phase": 97,
       "name": "Port light pod \u00b7 Inner spacer 3",
       "module": "light-pod-1",
       "pod": {
@@ -13462,11 +13903,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N06",
-      "phase": 94,
+      "phase": 97,
       "name": "Port light pod \u00b7 Ivory collar",
       "module": "light-pod-1",
       "pod": {
@@ -13484,11 +13925,11 @@
           "hex": "#e3dcc9"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N07",
-      "phase": 95,
+      "phase": 98,
       "name": "Port light pod \u00b7 Removable bezel",
       "module": "light-pod-1",
       "pod": {
@@ -13506,11 +13947,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N08",
-      "phase": 96,
+      "phase": 99,
       "name": "Port light pod \u00b7 removable insert envelope",
       "module": "light-pod-1",
       "pod": {
@@ -13530,7 +13971,7 @@
     },
     {
       "id": "N09",
-      "phase": 93,
+      "phase": 96,
       "name": "Starboard light pod \u00b7 Backing plate",
       "module": "light-pod-2",
       "pod": {
@@ -13548,11 +13989,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N10",
-      "phase": 94,
+      "phase": 97,
       "name": "Starboard light pod \u00b7 Inner spacer 1",
       "module": "light-pod-2",
       "pod": {
@@ -13570,11 +14011,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N11",
-      "phase": 94,
+      "phase": 97,
       "name": "Starboard light pod \u00b7 Inner spacer 2",
       "module": "light-pod-2",
       "pod": {
@@ -13592,11 +14033,11 @@
           "hex": "#586b7a"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N12",
-      "phase": 94,
+      "phase": 97,
       "name": "Starboard light pod \u00b7 Inner spacer 3",
       "module": "light-pod-2",
       "pod": {
@@ -13614,11 +14055,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N13",
-      "phase": 94,
+      "phase": 97,
       "name": "Starboard light pod \u00b7 Ivory collar",
       "module": "light-pod-2",
       "pod": {
@@ -13636,11 +14077,11 @@
           "hex": "#e3dcc9"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N14",
-      "phase": 95,
+      "phase": 98,
       "name": "Starboard light pod \u00b7 Removable bezel",
       "module": "light-pod-2",
       "pod": {
@@ -13658,11 +14099,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 92
+      "bench": 95
     },
     {
       "id": "N15",
-      "phase": 96,
+      "phase": 99,
       "name": "Starboard light pod \u00b7 removable insert envelope",
       "module": "light-pod-2",
       "pod": {
@@ -13682,7 +14123,7 @@
     },
     {
       "id": "K03",
-      "phase": 84,
+      "phase": 87,
       "name": "Aft port crown seat \u00b7 Lamination 1",
       "module": "crown-seats",
       "seat": {
@@ -13745,11 +14186,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 81
+      "bench": 84
     },
     {
       "id": "K04",
-      "phase": 84,
+      "phase": 87,
       "name": "Aft port crown seat \u00b7 Lamination 2",
       "module": "crown-seats",
       "seat": {
@@ -13812,11 +14253,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 81
+      "bench": 84
     },
     {
       "id": "K05",
-      "phase": 84,
+      "phase": 87,
       "name": "Aft starboard crown seat \u00b7 Lamination 1",
       "module": "crown-seats",
       "seat": {
@@ -13879,11 +14320,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 81
+      "bench": 84
     },
     {
       "id": "K06",
-      "phase": 84,
+      "phase": 87,
       "name": "Aft starboard crown seat \u00b7 Lamination 2",
       "module": "crown-seats",
       "seat": {
@@ -13946,11 +14387,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 81
+      "bench": 84
     },
     {
       "id": "K07",
-      "phase": 84,
+      "phase": 87,
       "name": "Port crown seat \u00b7 Lamination 1",
       "module": "crown-seats",
       "seat": {
@@ -14009,11 +14450,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 81
+      "bench": 84
     },
     {
       "id": "K08",
-      "phase": 84,
+      "phase": 87,
       "name": "Port crown seat \u00b7 Lamination 2",
       "module": "crown-seats",
       "seat": {
@@ -14072,11 +14513,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 81
+      "bench": 84
     },
     {
       "id": "K09",
-      "phase": 84,
+      "phase": 87,
       "name": "Starboard crown seat \u00b7 Lamination 1",
       "module": "crown-seats",
       "seat": {
@@ -14135,11 +14576,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 81
+      "bench": 84
     },
     {
       "id": "K10",
-      "phase": 84,
+      "phase": 87,
       "name": "Starboard crown seat \u00b7 Lamination 2",
       "module": "crown-seats",
       "seat": {
@@ -14198,11 +14639,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 81
+      "bench": 84
     },
     {
       "id": "K11",
-      "phase": 85,
+      "phase": 88,
       "name": "Crown capture nut 1",
       "module": "crown-lid",
       "hardware": {
@@ -14231,11 +14672,11 @@
           "hex": "#677484"
         }
       ],
-      "bench": 82
+      "bench": 85
     },
     {
       "id": "K15",
-      "phase": 86,
+      "phase": 89,
       "name": "Crown washer and bolt 1",
       "module": "crown-bolts",
       "hardware": {
@@ -14273,7 +14714,7 @@
     },
     {
       "id": "K12",
-      "phase": 85,
+      "phase": 88,
       "name": "Crown capture nut 2",
       "module": "crown-lid",
       "hardware": {
@@ -14302,11 +14743,11 @@
           "hex": "#677484"
         }
       ],
-      "bench": 82
+      "bench": 85
     },
     {
       "id": "K16",
-      "phase": 86,
+      "phase": 89,
       "name": "Crown washer and bolt 2",
       "module": "crown-bolts",
       "hardware": {
@@ -14344,7 +14785,7 @@
     },
     {
       "id": "K13",
-      "phase": 85,
+      "phase": 88,
       "name": "Crown capture nut 3",
       "module": "crown-lid",
       "hardware": {
@@ -14373,11 +14814,11 @@
           "hex": "#677484"
         }
       ],
-      "bench": 82
+      "bench": 85
     },
     {
       "id": "K17",
-      "phase": 86,
+      "phase": 89,
       "name": "Crown washer and bolt 3",
       "module": "crown-bolts",
       "hardware": {
@@ -14415,7 +14856,7 @@
     },
     {
       "id": "K14",
-      "phase": 85,
+      "phase": 88,
       "name": "Crown capture nut 4",
       "module": "crown-lid",
       "hardware": {
@@ -14444,11 +14885,11 @@
           "hex": "#677484"
         }
       ],
-      "bench": 82
+      "bench": 85
     },
     {
       "id": "K18",
-      "phase": 86,
+      "phase": 89,
       "name": "Crown washer and bolt 4",
       "module": "crown-bolts",
       "hardware": {
@@ -14486,7 +14927,7 @@
     },
     {
       "id": "K19",
-      "phase": 83,
+      "phase": 86,
       "name": "Aft port crown backing rib \u00b7 Lamination 1",
       "module": "crown-ribs",
       "rib": {
@@ -14557,11 +14998,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 80
+      "bench": 83
     },
     {
       "id": "K20",
-      "phase": 83,
+      "phase": 86,
       "name": "Aft port crown backing rib \u00b7 Lamination 2",
       "module": "crown-ribs",
       "rib": {
@@ -14632,11 +15073,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 80
+      "bench": 83
     },
     {
       "id": "K21",
-      "phase": 83,
+      "phase": 86,
       "name": "Aft starboard crown backing rib \u00b7 Lamination 1",
       "module": "crown-ribs",
       "rib": {
@@ -14707,11 +15148,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 80
+      "bench": 83
     },
     {
       "id": "K22",
-      "phase": 83,
+      "phase": 86,
       "name": "Aft starboard crown backing rib \u00b7 Lamination 2",
       "module": "crown-ribs",
       "rib": {
@@ -14782,11 +15223,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 80
+      "bench": 83
     },
     {
       "id": "K23",
-      "phase": 83,
+      "phase": 86,
       "name": "Port crown backing rib \u00b7 Lamination 1",
       "module": "crown-ribs",
       "rib": {
@@ -14845,11 +15286,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 80
+      "bench": 83
     },
     {
       "id": "K24",
-      "phase": 83,
+      "phase": 86,
       "name": "Port crown backing rib \u00b7 Lamination 2",
       "module": "crown-ribs",
       "rib": {
@@ -14908,11 +15349,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 80
+      "bench": 83
     },
     {
       "id": "K25",
-      "phase": 83,
+      "phase": 86,
       "name": "Starboard crown backing rib \u00b7 Lamination 1",
       "module": "crown-ribs",
       "rib": {
@@ -14975,11 +15416,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 80
+      "bench": 83
     },
     {
       "id": "K26",
-      "phase": 83,
+      "phase": 86,
       "name": "Starboard crown backing rib \u00b7 Lamination 2",
       "module": "crown-ribs",
       "rib": {
@@ -15042,7 +15483,7 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 80
+      "bench": 83
     },
     {
       "id": "F01",
