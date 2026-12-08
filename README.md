@@ -51,6 +51,7 @@ paths, and pushes only the committed `site/` contents to `live` without force-pu
 GitHub Pages publishes from `live` at `/`. No custom GitHub Actions workflow is used.
 GitHub's built-in Pages deployment still runs on its hosting service.
 
-The owner approved public interior models. Original photographs, camera/pose/depth
+The owner approved public clean interior models. The original textured scan is private.
+Original photographs, camera/pose/depth
 and location archives, private evidence, and local reconstruction planning stay in
-ignored directories. The original scan's furniture remains fused into its mesh.
+ignored directories. The original scan remains immutable in ignored local sources/.

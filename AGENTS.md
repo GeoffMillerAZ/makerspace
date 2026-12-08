@@ -8,7 +8,8 @@ work. Keep original scans under ignored `sources/` immutable. `model/` and `evid
 are local engineering material and are not published. No CLAUDE.md files.
 
 The owner explicitly authorized publishing the home interior models on GitHub Pages
-on 2026-12-07. Publish only reviewed GLBs in `site/assets/models/` and their public
+on 2026-12-07. The original textured capture must remain private and must not be republished.
+Publish only reviewed clean GLBs in `site/assets/models/` and their public
 revision descriptions. Raw photos, camera/pose/depth archives, location metadata,
 private local paths and remote-session details remain local.
 

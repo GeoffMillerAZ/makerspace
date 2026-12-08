@@ -33,13 +33,13 @@ class PublicationChecks(unittest.TestCase):
         self.run_check(False)
 
     def test_changed_model_refused(self):
-        model = self.root / 'site/assets/models/room-scan-001.glb'
+        model = self.root / 'site/assets/models/furniture-003.glb'
         with model.open('ab') as f:
             f.write(b'changed')
         self.run_check(False)
 
     def test_empty_advertised_scene_refused(self):
-        model = self.root / 'site/assets/models/room-scan-001.glb'
+        model = self.root / 'site/assets/models/furniture-003.glb'
         raw = model.read_bytes()
         size = struct.unpack_from('<I', raw, 12)[0]
         doc = json.loads(raw[20:20 + size])
@@ -58,12 +58,12 @@ class PublicationChecks(unittest.TestCase):
         self.run_check(False)
 
     def test_unlisted_model_refused(self):
-        shutil.copyfile(self.root / 'site/assets/models/room-scan-001.glb', self.root / 'site/assets/models/unlisted.glb')
+        shutil.copyfile(self.root / 'site/assets/models/furniture-003.glb', self.root / 'site/assets/models/unlisted.glb')
         self.run_check(False)
 
     def test_new_revision_then_duplicate_refused(self):
         initial_count = len(json.loads((self.root / 'site/playhouse/progress.json').read_text())['revisions'])
-        cmd = ['python3', 'scripts/add_revision.py', 'site/assets/models/room-scan-001.glb',
+        cmd = ['python3', 'scripts/add_revision.py', 'site/assets/models/furniture-003.glb',
                '--id', 'fixture-002', '--title', 'Test fixture', '--phase', 'room-shell',
                '--description', 'Synthetic publication workflow fixture, not reconstruction proof.',
                '--note', 'This copy is for testing only.', '--furniture', 'Fused scan']
