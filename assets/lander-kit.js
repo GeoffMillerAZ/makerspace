@@ -497,6 +497,7 @@ function updatePhase(selected = '', mode = 'assembly') {
   byId('kit-placement-value').value = '100%';
   byId('kit-install-preview').hidden = !step.placement;
   byId('kit-pod-review').hidden = step.bench !== 'pods';
+  byId('kit-canopy-review').hidden = mode !== 'assembly' || !/^(canopy|cupola|crown)-/.test(step.key);
   if (step.key.startsWith('insert-drawer-')) drawerPicker.value = step.key.slice('insert-drawer-'.length);
   if (!step.bench) {
     drawerTravel.value = '0';

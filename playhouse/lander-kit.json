@@ -9689,6 +9689,46 @@
     {
       "part": "C01",
       "reason": "Verify joints before crediting the cabinet back as bracing"
+    },
+    {
+      "part": "L167",
+      "reason": "Aft access return: resolve the mating edge before cutting. See canopy seam review."
+    },
+    {
+      "part": "L162",
+      "reason": "Aft access return: resolve the mating edge before cutting. See canopy seam review."
+    },
+    {
+      "part": "L168",
+      "reason": "Aft taper: resolve the mating edge before cutting. See canopy seam review."
+    },
+    {
+      "part": "L163",
+      "reason": "Aft taper: resolve the mating edge before cutting. See canopy seam review."
+    },
+    {
+      "part": "L169",
+      "reason": "Long aft edge: resolve the mating edge before cutting. See canopy seam review."
+    },
+    {
+      "part": "L164",
+      "reason": "Long aft edge: resolve the mating edge before cutting. See canopy seam review."
+    },
+    {
+      "part": "L170",
+      "reason": "Port access edge: resolve the mating edge before cutting. See canopy seam review."
+    },
+    {
+      "part": "L165",
+      "reason": "Port access edge: resolve the mating edge before cutting. See canopy seam review."
+    },
+    {
+      "part": "L171",
+      "reason": "Port front wing: resolve the mating edge before cutting. See canopy seam review."
+    },
+    {
+      "part": "L166",
+      "reason": "Port front wing: resolve the mating edge before cutting. See canopy seam review."
     }
   ],
   "podGeometry": {
