@@ -27,6 +27,7 @@ const drawerTravel = byId('kit-drawer-travel');
 const playPlacement = byId('kit-play-placement');
 const placeProgress = byId('kit-placement');
 const crownDetail = byId('kit-crown-detail');
+const crownWaypoints = byId('kit-crown-waypoints');
 let stairReadyPhase;
 let drawers = [];
 let placementFrame = 0;
@@ -97,6 +98,12 @@ function transferOverlay(assembly,data) {
   };
 }
 
+function placementOffset(waypoints,progress) {
+  const end = waypoints.findIndex((point,i)=>i > 0 && point.at >= progress);
+  const a = waypoints[end-1], b = waypoints[end];
+  return a.offset.clone().lerp(b.offset,(progress-a.at)/(b.at-a.at));
+}
+
 function prepare(gltf,data) {
   const {assembly,entries} = buildLanderGeometry(gltf,data);
   const context = gltf.scene.children.filter(object => object !== assembly);
@@ -112,7 +119,6 @@ function prepare(gltf,data) {
   const overlay = transferOverlay(assembly,data.transfer);
   const assemblyCenter = new Box3().setFromObject(assembly).getCenter(new Vector3());
   const groups = new Map();
-  const crownLift = data.parts.find(part=>part.lid).lid.placementMm/1000;
   for (const entry of objects) {
     const id = entry.part.drawer ? `drawer-${entry.part.drawer}` : entry.part.case ? `case-${entry.part.case}` : entry.part.module ?? `phase-${entry.part.phase}`;
     if (!groups.has(id)) groups.set(id,[]);
@@ -131,11 +137,15 @@ function prepare(gltf,data) {
       entry.pieces = toLocal(entry.object.parent,movement);
       entry.group = toLocal(entry.object.parent,outward);
       const drawer = data.drawers.find(item => item.id === entry.part.drawer);
-      const approach = entry.part.module === 'crown-lid' ? [0,crownLift,0]
-        : entry.part.module === 'crown-bolts' ? [0,-.046,0]
+      const approach = entry.part.module === 'crown-bolts' ? [0,-.046,0]
         : drawer ? [-drawer.serviceTravelMm/1000,0,0]
         : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
-      entry.approach = toLocal(entry.object.parent,new Vector3(...approach));
+      const route = entry.part.module === 'crown-lid'
+        ? data.crownApproach.map(point=>({at:point.at,offset:point.offsetMm.map(mm=>mm/1000)}))
+        : [{at:0,offset:approach},{at:100,offset:[0,0,0]}];
+      entry.approach = route.map(({at,offset})=>({
+        at,offset:toLocal(entry.object.parent,new Vector3(...offset))
+      }));
       entry.travel = toLocal(entry.object.parent,new Vector3(-data.drawerStroke/1000,0,0));
     }
   }
@@ -176,7 +186,7 @@ function prepare(gltf,data) {
       const amount = drawerView || transferOnly ? 0 : pieces && !bench && active !== part.phase ? 0 : fraction;
       object.position.addScaledVector(pieces ? entry.pieces : entry.group,amount);
       if (!bench && !drawerView && phases[active-1].placement && part.phase === active) {
-        object.position.addScaledVector(entry.approach,1-Number(placeProgress.value)/100);
+        object.position.add(placementOffset(entry.approach,Number(placeProgress.value)));
       }
       const inPlacement = phases[active-1].placement && active === part.phase && Number(placeProgress.value) < 100;
       if (!inPlacement && part.drawer === drawer && (drawerView || bench === 'dryfit' || (!bench && active >= part.phase))) {
@@ -212,10 +222,11 @@ function prepare(gltf,data) {
         bounds.union(current);
         if (phases[step-1].placement) {
           const parent = entry.object.parent;
-          const offset = parent.localToWorld(entry.approach.clone()).sub(parent.localToWorld(new Vector3()));
-          const progress = Number(placeProgress.value)/100;
-          bounds.union(current.clone().translate(offset.clone().multiplyScalar(progress)));
-          bounds.union(current.clone().translate(offset.multiplyScalar(progress-1)));
+          const currentOffset = parent.localToWorld(placementOffset(entry.approach,Number(placeProgress.value)));
+          for (const point of entry.approach) {
+            const delta = parent.localToWorld(point.offset.clone()).sub(currentOffset);
+            bounds.union(current.clone().translate(delta));
+          }
         }
       }
     } else {
@@ -503,7 +514,12 @@ function updatePhase(selected = '', mode = 'assembly') {
   const step = phases[number-1];
   cancelAnimationFrame(placementFrame);
   placeProgress.value = '100';
-  byId('kit-placement-value').value = '100%';
+  const showCrownApproach = mode === 'assembly' && step.key === 'crown-fit';
+  const placed = showCrownApproach ? 'Seated' : '100%';
+  byId('kit-placement-value').value = placed;
+  if (showCrownApproach) placeProgress.setAttribute('aria-valuetext',placed);
+  else placeProgress.removeAttribute('aria-valuetext');
+  crownWaypoints.hidden = !showCrownApproach;
   byId('kit-install-preview').hidden = !step.placement;
   byId('kit-crown-detail-control').hidden = mode !== 'assembly' || step.key !== 'crown-bolts';
   byId('kit-pod-review').hidden = step.bench !== 'pods';
@@ -653,22 +669,41 @@ async function start() {
     playPlacement.addEventListener('click', () => {
       cancelAnimationFrame(placementFrame);
       const start = performance.now();
+      const movingCrown = phases[Number(phase.value)-1].key === 'crown-fit';
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
         placeProgress.value = '0';
         syncPlacement();
         return;
       }
       function tick(now) {
-        const amount = Math.min(1,(now-start)/1350);
-        placeProgress.value = String(Math.round((1-(1-amount)**3)*100));
+        const amount = Math.min(1,(now-start)/(movingCrown ? 4200 : 1350));
+        placeProgress.value = String(Math.round((movingCrown ? amount : 1-(1-amount)**3)*100));
         syncPlacement();
         if (amount < 1) placementFrame = requestAnimationFrame(tick);
       }
       placementFrame = requestAnimationFrame(tick);
     });
     function syncPlacement() {
-      byId('kit-placement-value').value = `${placeProgress.value}%`;
+      let label = `${placeProgress.value}%`;
+      if (phases[Number(phase.value)-1].key === 'crown-fit') {
+        const stop = data.crownApproach.find(point=>point.at === Number(placeProgress.value));
+        if (stop) label = stop.label;
+        placeProgress.setAttribute('aria-valuetext',label);
+      }
+      byId('kit-placement-value').value = label;
       updateModel();
+    }
+    for (const stop of data.crownApproach) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'view-button';
+      button.textContent = stop.label;
+      button.addEventListener('click', () => {
+        cancelAnimationFrame(placementFrame);
+        placeProgress.value = String(stop.at);
+        syncPlacement();
+      });
+      crownWaypoints.append(button);
     }
     placeProgress.addEventListener('input', () => {
       cancelAnimationFrame(placementFrame);

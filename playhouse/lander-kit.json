@@ -513,8 +513,8 @@
     },
     {
       "key": "crown-fit",
-      "name": "Lower the flat crown lid",
-      "note": "Lower the lid, backing strips and capture nuts together from 20 mm above the seated position. Verify actual access above the crown.",
+      "name": "Bring in and seat the flat crown lid",
+      "note": "Keep the lid flat. Raise it in front of the cockpit, slide it 1,200 mm over the cupola, then lower it 45 mm onto the seats. Measure the clear path above the lid before lifting.",
       "bench": null,
       "placement": true,
       "stair": false,
@@ -838,6 +838,44 @@
     "centerShiftMm": 270,
     "minRunnerSeamToCenterPostMm": 112
   },
+  "crownApproach": [
+    {
+      "at": 0,
+      "label": "In front",
+      "offsetMm": [
+        0,
+        -434,
+        1200
+      ]
+    },
+    {
+      "at": 35,
+      "label": "Lifted",
+      "offsetMm": [
+        0,
+        45,
+        1200
+      ]
+    },
+    {
+      "at": 78,
+      "label": "Over the seats",
+      "offsetMm": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "at": 100,
+      "label": "Seated",
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
   "transfer": {
     "pathMm": [
       [
