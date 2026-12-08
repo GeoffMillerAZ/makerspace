@@ -235,7 +235,8 @@ function prepare(gltf,data) {
       const {object,part,origin} = entry;
       const available = transferOnly ? isTransfer(part) : bearingOnly ? isBearing(part) : drawerView ? isStair(part) :
         (bench ? benchIncludes(part,bench,active) : installedAt(part,active) || service?.marks.includes(part.id));
-      object.visible = available && (!inspectPart.value || part.id === inspectPart.value)
+      // Three.js skips an object only when visible is explicitly false.
+      object.visible = Boolean(available) && (!inspectPart.value || part.id === inspectPart.value)
         && !service?.hidden.includes(part.id)
         && (!isolateRibs || ribInterfaces.has(part.id))
         && (!isolateCrown || ['crown-lid','crown-seats','crown-bolts'].includes(part.module));
@@ -288,10 +289,12 @@ function prepare(gltf,data) {
     if (!model || !focus.length || !focus[0]) return;
     const bounds = new Box3();
     if (introduced) {
-      const service = phases[step-1].service;
+      const currentStep = phases[step-1];
+      const service = currentStep.service;
+      const targets = service ? serviceParts(service) : currentStep.reviewParts ?? currentStep.fitParts;
       for (const entry of objects) {
         if (!entry.object.visible ||
-            (service ? !serviceParts(service).includes(entry.part.id) : (phases[step-1].bench ? entry.part.bench : entry.part.phase) !== step)) continue;
+            (targets ? !targets.includes(entry.part.id) : (currentStep.bench ? entry.part.bench : entry.part.phase) !== step)) continue;
         const current = new Box3().setFromObject(entry.object);
         bounds.union(current);
         if (phases[step-1].key === 'drawer-latch-cover' && entry.coverService) {
@@ -522,6 +525,7 @@ function presentStock(data, query) {
     const parts = allParts.filter(part => {
       if (part.name.includes('isolation pad')) return false;
       if (step.service) return serviceParts(step.service).includes(part.id);
+      if (step.reviewParts) return step.reviewParts.includes(part.id);
       if (step.bench === 'panel-pair') return step.fitParts.includes(part.id);
       if (step.bench === 'dryfit') return part.drawer===Number(drawerPicker.value) ||
         part.module==='tall' && part.case===cabinet && part.bench!==undefined;
@@ -531,6 +535,7 @@ function presentStock(data, query) {
     const body = byId('kit-phase-stock-items');
     body.replaceChildren();
     const partSummary = step.service ? `Parts moved for service (${parts.length})`
+        : step.reviewParts ? `Parts to inspect (${parts.length})`
         : step.inspection ? `Clearance checks (${parts.length})`
         : `${['dryfit','panel-pair'].includes(step.bench) ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
     const removalSummary = removed.length ? `Temporary parts removed (${removed.length})` : '';
