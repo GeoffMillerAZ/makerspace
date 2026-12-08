@@ -886,7 +886,8 @@
     490,
     491,
     492,
-    538
+    538,
+    587
   ],
   "parts": [
     {
@@ -3106,21 +3107,6 @@
       "module": "roof"
     },
     {
-      "id": "L167",
-      "node": 587,
-      "name": "CLADDING | sealed lower roof facet aft access return",
-      "phase": 52,
-      "finishes": [
-        {
-          "name": "Lunar",
-          "hex": "#d6dad5"
-        }
-      ],
-      "wallFit": "cabin",
-      "bench": 50,
-      "module": "roof"
-    },
-    {
       "id": "L168",
       "node": 588,
       "name": "CLADDING | sealed lower roof facet aft taper port",
@@ -3169,6 +3155,14 @@
           "hex": "#d6dad5"
         }
       ],
+      "panelCut": {
+        "normal": [
+          -0.4197581,
+          -0.2105789,
+          -0.8828701
+        ],
+        "offsetMm": -1005.793
+      },
       "wallFit": "cabin",
       "bench": 50,
       "module": "roof"
@@ -9723,14 +9717,6 @@
       "reason": "Verify joints before crediting the cabinet back as bracing"
     },
     {
-      "part": "L167",
-      "reason": "Aft access return: resolve the mating edge before cutting. See canopy seam review."
-    },
-    {
-      "part": "L162",
-      "reason": "Aft access return: resolve the mating edge before cutting. See canopy seam review."
-    },
-    {
       "part": "L168",
       "reason": "Aft taper: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
     },
@@ -9761,6 +9747,14 @@
     {
       "part": "L166",
       "reason": "Port front wing: verify backing, trim and actual stock on the revised cut joint. See canopy seam review."
+    },
+    {
+      "part": "L170",
+      "reason": "Verify the direct aft corner joint and design its removable trim."
+    },
+    {
+      "part": "L162",
+      "reason": "Resolve the tapered upper corner and duplicate trim before cutting."
     }
   ],
   "podGeometry": {
@@ -14579,90 +14573,6 @@
           "split": false,
           "x": 2083,
           "y": 943
-        },
-        {
-          "id": "P110",
-          "part": "L167",
-          "stock": "threeQuarter",
-          "w": 248,
-          "h": 28,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              9.3
-            ],
-            [
-              0.4,
-              7.8
-            ],
-            [
-              1.7,
-              7.3
-            ],
-            [
-              234.4,
-              0.0
-            ],
-            [
-              236.3,
-              0.4
-            ],
-            [
-              238.3,
-              1.8
-            ],
-            [
-              239.8,
-              3.7
-            ],
-            [
-              240.1,
-              4.3
-            ],
-            [
-              240.9,
-              6.3
-            ],
-            [
-              241.6,
-              10.4
-            ],
-            [
-              241.2,
-              11.8
-            ],
-            [
-              239.8,
-              12.3
-            ],
-            [
-              8.1,
-              21.3
-            ],
-            [
-              6.2,
-              20.9
-            ],
-            [
-              4.3,
-              19.5
-            ],
-            [
-              2.7,
-              17.6
-            ],
-            [
-              1.4,
-              15.3
-            ],
-            [
-              0.7,
-              13.3
-            ]
-          ],
-          "x": 708,
-          "y": 668
         }
       ],
       "offcut": {
@@ -29940,90 +29850,6 @@
           "split": false,
           "x": 2083,
           "y": 943
-        },
-        {
-          "id": "P110",
-          "part": "L167",
-          "stock": "threeQuarter",
-          "w": 248,
-          "h": 28,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              9.3
-            ],
-            [
-              0.4,
-              7.8
-            ],
-            [
-              1.7,
-              7.3
-            ],
-            [
-              234.4,
-              0.0
-            ],
-            [
-              236.3,
-              0.4
-            ],
-            [
-              238.3,
-              1.8
-            ],
-            [
-              239.8,
-              3.7
-            ],
-            [
-              240.1,
-              4.3
-            ],
-            [
-              240.9,
-              6.3
-            ],
-            [
-              241.6,
-              10.4
-            ],
-            [
-              241.2,
-              11.8
-            ],
-            [
-              239.8,
-              12.3
-            ],
-            [
-              8.1,
-              21.3
-            ],
-            [
-              6.2,
-              20.9
-            ],
-            [
-              4.3,
-              19.5
-            ],
-            [
-              2.7,
-              17.6
-            ],
-            [
-              1.4,
-              15.3
-            ],
-            [
-              0.7,
-              13.3
-            ]
-          ],
-          "x": 708,
-          "y": 668
         }
       ],
       "offcut": {
