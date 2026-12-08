@@ -1,0 +1,212 @@
+{
+  "referenceCode": "https://codes-conv.iccsafe.org/content/IRC2024V1.1/chapter-3-building-planning",
+  "referenceForceN": 889.6,
+  "outboardPanelToCaseGapMm": 20.0,
+  "outboardStations": [
+    {
+      "station": "GO01",
+      "zMm": 2029,
+      "bottomMm": 21,
+      "dividerEdges": [
+        "M009"
+      ],
+      "overlapWithEdgeMm": [
+        12.0
+      ],
+      "overlapsExistingGuardOrHandholdBounds": [
+        "L006",
+        "M234"
+      ],
+      "clearanceWith30MmZoneMm": 227.0,
+      "clearanceWith38MmZoneMm": 223.0
+    },
+    {
+      "station": "GO02",
+      "zMm": 1808,
+      "bottomMm": 21,
+      "dividerEdges": [
+        "M010",
+        "M015"
+      ],
+      "overlapWithEdgeMm": [
+        15.0,
+        15.0
+      ],
+      "overlapsExistingGuardOrHandholdBounds": [
+        "L006",
+        "M234",
+        "M235"
+      ],
+      "clearanceWith30MmZoneMm": 6.0,
+      "clearanceWith38MmZoneMm": 2.0
+    },
+    {
+      "station": "GO03",
+      "zMm": 1567,
+      "bottomMm": 21,
+      "dividerEdges": [
+        "M016",
+        "M037"
+      ],
+      "overlapWithEdgeMm": [
+        15.0,
+        15.0
+      ],
+      "overlapsExistingGuardOrHandholdBounds": [
+        "L006",
+        "M235",
+        "M236"
+      ],
+      "clearanceWith30MmZoneMm": 6.0,
+      "clearanceWith38MmZoneMm": 2.0
+    },
+    {
+      "station": "GO04",
+      "zMm": 1325,
+      "bottomMm": 21,
+      "dividerEdges": [
+        "M038",
+        "M059"
+      ],
+      "overlapWithEdgeMm": [
+        15.0,
+        15.0
+      ],
+      "overlapsExistingGuardOrHandholdBounds": [
+        "L006",
+        "M236",
+        "M237"
+      ],
+      "clearanceWith30MmZoneMm": 6.0,
+      "clearanceWith38MmZoneMm": 2.0
+    },
+    {
+      "station": "GO05",
+      "zMm": 1083,
+      "bottomMm": 21,
+      "dividerEdges": [
+        "M060",
+        "M081"
+      ],
+      "overlapWithEdgeMm": [
+        15.0,
+        15.0
+      ],
+      "overlapsExistingGuardOrHandholdBounds": [
+        "L006",
+        "M237",
+        "M238"
+      ],
+      "clearanceWith30MmZoneMm": 6.0,
+      "clearanceWith38MmZoneMm": 2.0
+    },
+    {
+      "station": "GO06",
+      "zMm": 842,
+      "bottomMm": 21,
+      "dividerEdges": [
+        "M082",
+        "M121"
+      ],
+      "overlapWithEdgeMm": [
+        15.0,
+        15.0
+      ],
+      "overlapsExistingGuardOrHandholdBounds": [
+        "L006",
+        "M238",
+        "M239"
+      ],
+      "clearanceWith30MmZoneMm": 6.0,
+      "clearanceWith38MmZoneMm": 2.0
+    },
+    {
+      "station": "GO07",
+      "zMm": 600,
+      "bottomMm": 21,
+      "dividerEdges": [
+        "M122",
+        "M161"
+      ],
+      "overlapWithEdgeMm": [
+        15.0,
+        15.0
+      ],
+      "overlapsExistingGuardOrHandholdBounds": [
+        "L006",
+        "L041",
+        "M239",
+        "M240"
+      ],
+      "clearanceWith30MmZoneMm": 6.0,
+      "clearanceWith38MmZoneMm": 2.0
+    },
+    {
+      "station": "GO08",
+      "zMm": -78,
+      "bottomMm": 101,
+      "dividerEdges": [
+        "M162"
+      ],
+      "overlapWithEdgeMm": [
+        15.0
+      ],
+      "overlapsExistingGuardOrHandholdBounds": [
+        "L021",
+        "M240"
+      ],
+      "clearanceWith30MmZoneMm": 6.0,
+      "clearanceWith38MmZoneMm": 2.0
+    }
+  ],
+  "inboardSingleCaseScreen": [
+    {
+      "stair": 1,
+      "zMm": 1929.0,
+      "leverMm": 1161.6,
+      "cleatSpacingMm": 72.0,
+      "momentNm": 1033.4,
+      "upperReactionKn": 14.35
+    },
+    {
+      "stair": 2,
+      "zMm": 1687.5,
+      "leverMm": 1335.8,
+      "cleatSpacingMm": 247.0,
+      "momentNm": 1188.4,
+      "upperReactionKn": 4.81
+    },
+    {
+      "stair": 3,
+      "zMm": 1446.0,
+      "leverMm": 1510.1,
+      "cleatSpacingMm": 421.0,
+      "momentNm": 1343.4,
+      "upperReactionKn": 3.19
+    },
+    {
+      "stair": 4,
+      "zMm": 1204.0,
+      "leverMm": 1684.7,
+      "cleatSpacingMm": 595.0,
+      "momentNm": 1498.8,
+      "upperReactionKn": 2.52
+    },
+    {
+      "stair": 5,
+      "zMm": 962.5,
+      "leverMm": 1858.9,
+      "cleatSpacingMm": 769.0,
+      "momentNm": 1653.8,
+      "upperReactionKn": 2.15
+    },
+    {
+      "stair": 6,
+      "zMm": 721.0,
+      "leverMm": 2033.2,
+      "cleatSpacingMm": 944.0,
+      "momentNm": 1808.8,
+      "upperReactionKn": 1.92
+    }
+  ]
+}
