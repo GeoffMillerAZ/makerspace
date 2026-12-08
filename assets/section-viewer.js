@@ -72,7 +72,8 @@ export async function openSection(stage, source, signal, handlers) {
   let environment;
   try {
     signal.throwIfAborted();
-    const bounds = new Box3().setFromObject(gltf.scene);
+    const subject = handlers.prepare?.(gltf) ?? gltf.scene;
+    const bounds = new Box3().setFromObject(subject);
     const size = bounds.getSize(new Vector3());
     if (bounds.isEmpty() || !Number.isFinite(size.length()) || size.length() === 0) {
       throw new Error('Section model has no usable bounds');
@@ -142,7 +143,9 @@ function mountInspection(stage, gltf, originalMaterials, renderer, environment, 
   arrow.textContent = '↕';
   grip.append(arrow);
   surface.append(canvas, grip);
-  stage.querySelector('model-viewer').after(surface);
+  const standardViewer = stage.querySelector('model-viewer');
+  if (standardViewer) standardViewer.after(surface);
+  else stage.append(surface);
 
   const camera = new PerspectiveCamera(35, 1, diameter * 0.001, diameter * 100);
   const orbit = new OrbitControls(camera, canvas);
@@ -189,12 +192,12 @@ function mountInspection(stage, gltf, originalMaterials, renderer, environment, 
     renderSoon();
   }
 
-  function setView({name, detail}, snapshot) {
+  function setView({name, detail, distanceScale = 1}, snapshot) {
     camera.fov = snapshot?.fov ?? 35;
     const aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
     const halfFov = MathUtils.degToRad(camera.fov / 2);
     const fit = diameter * 0.53 / Math.sin(Math.min(halfFov, Math.atan(aspect * Math.tan(halfFov))));
-    let radius = fit;
+    let radius = fit * distanceScale;
     let [theta, phi] = {
       overview: [-35, 45], top: [0, 0], front: [0, 90], side: [90, 90], detail: [-35, 45]
     }[name];
@@ -285,6 +288,12 @@ function mountInspection(stage, gltf, originalMaterials, renderer, environment, 
   return {
     setCut,
     setView,
+    refresh: renderSoon,
+    scaleDistance(factor) {
+      camera.position.sub(orbit.target).multiplyScalar(factor).add(orbit.target);
+      orbit.update();
+      renderSoon();
+    },
     dispose() {
       cancelAnimationFrame(frame);
       resize.disconnect();
