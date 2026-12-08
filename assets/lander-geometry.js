@@ -117,7 +117,7 @@ function addOptions(assembly, entries, parts, pods) {
             group.add(mesh);
           }
         }
-      } else if (part.box) {
+      } else if (part.box && !part.polygon) {
         box(group,material,part.box.size.map(mm => mm/1000),part.box.center.map(mm => mm/1000));
       } else if (part.bored) {
         const {outlineMm,thicknessMm,bores,frontMm} = part.bored;

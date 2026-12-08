@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js?v=part-edges-024';
-import {buildLanderGeometry} from './lander-geometry.js?v=shared-wall-025';
+import {buildLanderGeometry} from './lander-geometry.js?v=integrated-build-026';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -61,12 +61,12 @@ function benchIncludes(part,mode,active) {
 }
 
 function isBearing(part) {
-  return ['rear-roof-posts','rear-roof-caps','side-roof-brackets'].includes(part.module) || (part.node >= 614 && part.node <= 637 && !part.name.includes('isolation pad'))
-    || part.id.startsWith('R') || part.id.startsWith('SS') || part.id.startsWith('W0');
+  return ['rear-roof-posts','rear-roof-caps','side-roof-brackets','front-posts','front-header','landing-dock'].includes(part.module) || (part.node >= 614 && part.node <= 637 && !part.name.includes('isolation pad'))
+    || part.module?.startsWith('runner-') || part.id.startsWith('SS') || part.id.startsWith('W0');
 }
 
 function isStair(part) {
-  return ['low','tall','drawers','guard','stair'].includes(part.module);
+  return ['low','tall','drawers','guard','stair','inboard-rail'].includes(part.module);
 }
 
 
@@ -610,7 +610,7 @@ function updatePhase(selected = '', mode = 'assembly') {
   byId('kit-phase-note').textContent = mode === 'transfer'
     ? `The fixed returns are about ${transferEvidence.openingMm} mm apart. A ${transferEvidence.diameterMm} mm crouch proxy along the marked route leaves about ${transferEvidence.marginMm} mm minimum radial clearance to modeled parts. Compare footprints at the landing, returns and seat approach. Check the full motion, footwear, landing and guards with a physical mockup.`
     : mode === 'bearing'
-    ? `The six paired uprights meet the runners and beams in the model. The blue blocks bridge the wall-to-beam gap. The model includes receiver plates and bolts that release from inside the habitat. Wall anchors and beam bores need engineering. Gold parts show three added deck-seam support envelopes. The deck edges still project ${bearingEvidence.frontEdgeProjectionMm} mm in front of the front beam and ${bearingEvidence.rearEdgeProjectionMm} mm behind the rear beam. Moving the middle pair and beam splice ${bearingEvidence.centerShiftMm} mm reduces the longest clear span from ${bearingEvidence.previousClearSpanMm} to ${bearingEvidence.longestClearBeamSpanMm} mm. Member sizing, edge support and connections need engineering.`
+    ? `Five paired uprights carry the modeled deck beams. The front header spans the doorway with ${bearingEvidence.longestClearBeamSpanMm.toLocaleString()} mm between the post faces. The landing rim reaches the fixed case side. Check the beam sections, load path, connections and floor before relying on the assembly. The wall blocks and accessible bolts show the intended lateral restraint.`
     : `${step.name}. ${step.note}`;
   syncPhases();
 
