@@ -87,6 +87,7 @@ async function loadRevisions() {
 document.querySelector('#local-model').addEventListener('change', async e => {
   const file = e.target.files[0]; if (!file) return;
   const header = new DataView(await file.slice(0, 12).arrayBuffer());
+  if (e.target.files[0] !== file) return;
   if (!/\.glb$/i.test(file.name) || file.size < 20 || file.size > 100 * 1048576 || header.byteLength < 12 || header.getUint32(0, true) !== 0x46546c67 || header.getUint32(4, true) !== 2 || header.getUint32(8, true) !== file.size) {
     localStatus.textContent = 'Choose a valid GLB 2.0 file smaller than 100 MiB. The current model is unchanged.'; return;
   }
@@ -98,8 +99,13 @@ document.querySelector('#local-model').addEventListener('change', async e => {
     const json = JSON.parse(await file.slice(20, 20 + jsonSize).text());
     if ((json.extensionsUsed ?? []).some(x => ['KHR_draco_mesh_compression', 'EXT_meshopt_compression', 'KHR_texture_basisu'].includes(x))) throw new Error();
     if ([...(json.buffers ?? []), ...(json.images ?? [])].some(x => x.uri && !x.uri.startsWith('data:'))) throw new Error();
-  } catch { localStatus.textContent = 'Choose an uncompressed, self-contained GLB with embedded geometry and images. The current model is unchanged.'; return; }
+  } catch {
+    if (e.target.files[0] === file) localStatus.textContent = 'Choose an uncompressed, self-contained GLB with embedded geometry and images. The current model is unchanged.';
+    return;
+  }
+  if (e.target.files[0] !== file) return;
   const previous = localURL; localURL = URL.createObjectURL(file);
+  viewer.alt = `Local preview: ${file.name}. This model has not been published or reviewed.`;
   waiting(); viewer.src = localURL;
   if (previous) URL.revokeObjectURL(previous);
   document.querySelector('#revision-code').textContent = 'LOCAL PREVIEW / NOT PUBLISHED';
@@ -110,6 +116,6 @@ document.querySelector('#local-model').addEventListener('change', async e => {
   localStatus.textContent = 'Local file open. Nothing was uploaded.';
   selector.selectedIndex = -1;
 });
-window.addEventListener('pagehide', () => { dispose(); if (localURL) URL.revokeObjectURL(localURL); });
+window.addEventListener('pagehide', event => { dispose(); if (localURL && !event.persisted) URL.revokeObjectURL(localURL); });
 waiting();
 loadRevisions();
