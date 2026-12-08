@@ -343,6 +343,49 @@
         "kitSha256": "1e0e3e11ebbd3060abab9c80ff2436a7a3a5dcbdbb703ea2fe12dcb3d84d89c9",
         "materials": "lander-build-materials-035.csv"
       }
+    },
+    {
+      "bytes": 4668372,
+      "sha256": "1e8512d9b096e951fd7f6231f455ad776a0be1e096485b2f77a311071aab1c92",
+      "triangles": 74384,
+      "model": "lunar-lander-assembly-036.glb",
+      "recipeSha256": "186e30450ea61ce9d8c04d92835665dbb662ecc24618e0102f1997d289818df0",
+      "parts": 701,
+      "review": {
+        "page": "lander-open-036.html",
+        "kit": "lander-open-036.json",
+        "kitSha256": "fc442feffe871e7f75b9b3f822edab57d6bf2870ded3dd1718e17127eea390e3",
+        "landingProfiles": [
+          "lander-landing-036-sheet-20.svg"
+        ],
+        "buildSections": [
+          "lower-base",
+          "landing-cubby-backing-stair",
+          "landing-case-joint-review",
+          "original-3",
+          "rear-brace-feet",
+          "rear-beam-near",
+          "lower-frame-setout",
+          "rear-permanent-restraint-check",
+          "withdraw-rear-stair-diagonal",
+          "front-header",
+          "stair-edge-deck-seats",
+          "deck-dock-rim",
+          "deck-cassette-1",
+          "withdraw-front-raker-stair",
+          "rear-frame-bench",
+          "front-frame-shoes",
+          "outboard-lower-saddles",
+          "stair-guards",
+          "outboard-open-infill",
+          "habitat-wall-returns",
+          "belly-cleats-1",
+          "service-wall-tie-access",
+          "review-assembled"
+        ],
+        "deckSeatGuides": "lander-deck-seat-setout-036.html",
+        "materials": "lander-build-materials-036.csv"
+      }
     }
   ]
 }

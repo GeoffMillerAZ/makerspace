@@ -171,7 +171,8 @@ function installedAt(part,phase) {
 }
 
 function isStair(part) {
-  return ['low','tall','drawers','guard','stair','inboard-rail','shared-stair-wall'].includes(part.module);
+  return ['low','tall','drawers','guard','stair','inboard-rail','shared-stair-wall'].includes(part.module)
+    || part.module?.startsWith('outboard-guard');
 }
 
 
