@@ -326,32 +326,56 @@
       {
         "node": 614,
         "runner": 1,
-        "modeledFootAreaMm2": 6764.0
+        "modeledFootAreaMm2": 6764.0,
+        "centerMm": [
+          910.0,
+          -25.0
+        ]
       },
       {
         "node": 615,
         "runner": 2,
-        "modeledFootAreaMm2": 6764.0
+        "modeledFootAreaMm2": 6764.0,
+        "centerMm": [
+          910.0,
+          -1042.0
+        ]
       },
       {
         "node": 616,
         "runner": 1,
-        "modeledFootAreaMm2": 6764.0
+        "modeledFootAreaMm2": 6764.0,
+        "centerMm": [
+          1625.0,
+          -25.0
+        ]
       },
       {
         "node": 617,
         "runner": 2,
-        "modeledFootAreaMm2": 6764.0
+        "modeledFootAreaMm2": 6764.0,
+        "centerMm": [
+          1625.0,
+          -1042.0
+        ]
       },
       {
         "node": 618,
         "runner": 1,
-        "modeledFootAreaMm2": 6764.0
+        "modeledFootAreaMm2": 6764.0,
+        "centerMm": [
+          3340.0,
+          -25.0
+        ]
       },
       {
         "node": 619,
         "runner": 2,
-        "modeledFootAreaMm2": 6764.0
+        "modeledFootAreaMm2": 6764.0,
+        "centerMm": [
+          3340.0,
+          -1042.0
+        ]
       }
     ],
     "seams": [
