@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js?v=part-edges-024';
-import {buildLanderGeometry} from './lander-geometry.js?v=nose-cassette-024';
+import {buildLanderGeometry} from './lander-geometry.js?v=shared-wall-025';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');

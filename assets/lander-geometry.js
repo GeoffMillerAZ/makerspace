@@ -210,10 +210,16 @@ function addOptions(assembly, entries, parts, pods) {
         mesh.position.set(center[0],center[1],center[2]-depth/2);
         group.add(mesh);
       } else {
-        const {points,x,thickness} = part.polygon;
+        const {points,x,thickness,cutouts=[]} = part.polygon;
         const shape = new Shape();
         points.forEach(([z,y],i) => shape[i ? 'lineTo' : 'moveTo'](z/1000,y/1000));
         shape.closePath();
+        for (const loop of cutouts) {
+          const opening = new Path();
+          loop.forEach(([z,y],i) => opening[i ? 'lineTo' : 'moveTo'](z/1000,y/1000));
+          opening.closePath();
+          shape.holes.push(opening);
+        }
         const mesh = new Mesh(new ExtrudeGeometry(shape,{depth:thickness/1000,bevelEnabled:false}),material);
         mesh.rotation.y = -Math.PI/2;
         mesh.position.x = (x+thickness)/1000;
