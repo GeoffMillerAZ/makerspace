@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="704mm" height="254mm" viewBox="0 0 704 254">
+<svg xmlns="http://www.w3.org/2000/svg" width="704mm" height="259.6mm" viewBox="0 0 704 259.6">
 <title>Stair 3 fixture layout, engrave centerlines only, millimetres</title>
-<g fill="none" stroke="#18281d" stroke-width="0.25"><path d="M20 40H684"/><path d="M40 20V234"/><path d="M20 214H684"/><path d="M664 20V234"/><path d="M196 20V35 M196 219V234"/><path d="M508 20V35 M508 219V234"/></g>
+<g fill="none" stroke="#18281d" stroke-width="0.25"><path d="M20 40H684"/><path d="M40 20V239.6"/><path d="M20 219.6H684"/><path d="M664 20V239.6"/><path d="M196 20V35 M196 224.6V239.6"/><path d="M508 20V35 M508 224.6V239.6"/></g>
 </svg>

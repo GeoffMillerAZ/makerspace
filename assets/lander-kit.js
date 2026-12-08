@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=wall-tie-access-015';
+import {buildLanderGeometry} from './lander-geometry.js?v=drawer-slide-fit-016';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -532,23 +532,26 @@ function updatePhase(selected = '', mode = 'assembly') {
   if (showCrownApproach) placeProgress.setAttribute('aria-valuetext',placed);
   else placeProgress.removeAttribute('aria-valuetext');
   crownWaypoints.hidden = !showCrownApproach;
-  byId('kit-install-preview').hidden = !step.placement;
+  byId('kit-install-preview').hidden = mode !== 'assembly' || !step.placement;
   byId('kit-crown-detail-control').hidden = mode !== 'assembly' ||
     !['crown-rib-fit','crown-bolts'].includes(step.key);
   byId('kit-pod-review').hidden = step.bench !== 'pods';
   byId('kit-canopy-review').hidden = mode !== 'assembly' || !/^(canopy|cupola|crown)-/.test(step.key);
-  if (step.key.startsWith('insert-drawer-')) drawerPicker.value = step.key.slice('insert-drawer-'.length);
+  if (mode === 'assembly' && step.key.startsWith('insert-drawer-')) {
+    drawerPicker.value = step.key.slice('insert-drawer-'.length);
+  }
   if (!step.bench) {
     drawerTravel.value = '0';
     byId('kit-drawer-value').value = '0 mm';
     updateAisle?.();
   }
   inspectPart.replaceChildren(new Option('All visible parts',''));
-  for (const part of allParts.filter(p => (mode === 'transfer' ? isTransfer(p) : mode === 'bearing' ? isBearing(p) : step.bench ? benchIncludes(p,step.bench,number) : p.phase <= number) && !p.name.includes('isolation pad'))) {
+  for (const part of allParts.filter(p => (mode === 'transfer' ? isTransfer(p) : mode === 'bearing' ? isBearing(p)
+    : mode === 'storage' ? isStair(p) : step.bench ? benchIncludes(p,step.bench,number) : p.phase <= number) && !p.name.includes('isolation pad'))) {
     inspectPart.add(new Option(`${part.id} · ${part.name.split(' | ').at(-1)}`,part.id));
   }
   inspectPart.value = selected;
-  storage.setAttribute('aria-pressed','false');
+  storage.setAttribute('aria-pressed',mode === 'storage');
   bearingView.setAttribute('aria-pressed',mode === 'bearing');
   transferView.setAttribute('aria-pressed',mode === 'transfer');
   byId('kit-phase-count').value = `Phase ${number} of ${phases.length}`;
@@ -742,7 +745,7 @@ async function start() {
         updatePhase();
         return;
       }
-      phase.value = '7';
+      phase.value = String(phases.length);
       room.checked = false;
       updatePhase('', 'bearing');
     });
@@ -752,10 +755,8 @@ async function start() {
         return;
       }
       phase.value = String(stairReadyPhase);
-      updatePhase();
-      storage.setAttribute('aria-pressed','true');
-      byId('kit-phase-stock').hidden = true;
       room.checked = false;
+      updatePhase('', 'storage');
       drawerTravel.value = '100';
       byId('kit-aisle').open = true;
       byId('kit-phase-note').textContent = 'Stair drawer preview. Select a pullout to see its full travel. The case above it and fixed guards stay in place. Verify actual walkway clearance, slide loading and protection against a drawer being left open.';

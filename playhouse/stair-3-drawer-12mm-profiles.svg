@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="806mm" height="1081mm" viewBox="0 0 806 1081">
+<svg xmlns="http://www.w3.org/2000/svg" width="811.6mm" height="1081mm" viewBox="0 0 811.6 1081">
 <title>Stair 3 empty bench-trial drawer profiles in millimetres</title>
 <g fill="none" stroke="#162f27" stroke-width="0.5">
-<rect id="M033" x="12" y="12" width="624" height="425"/>
-<rect id="M034" x="12" y="445" width="425" height="624"/>
-<rect id="M032" x="445" y="445" width="174" height="624"/>
-<rect id="M035" x="644" y="12" width="150" height="425"/>
-<rect id="M036" x="627" y="445" width="150" height="425"/>
+<rect id="M035" x="12" y="12" width="624" height="425"/>
+<rect id="M036" x="12" y="445" width="425" height="624"/>
+<rect id="M034" x="445" y="445" width="179.6" height="624"/>
+<rect id="M037" x="644" y="12" width="155.6" height="425"/>
+<rect id="M038" x="632.6" y="445" width="155.6" height="425"/>
 </g>
 </svg>
