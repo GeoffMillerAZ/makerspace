@@ -388,6 +388,35 @@
     "rearEdgeProjectionMm": 65.0,
     "longestClearBeamSpanMm": 1909
   },
+  "transfer": {
+    "pathMm": [
+      [
+        418,
+        450
+      ],
+      [
+        418,
+        339
+      ],
+      [
+        1010,
+        339
+      ],
+      [
+        1100,
+        339
+      ],
+      [
+        1270,
+        339
+      ]
+    ],
+    "diameterMm": 460,
+    "bottomMm": 1234,
+    "topMm": 2120,
+    "marginMm": 23,
+    "openingMm": 514
+  },
   "omitNodes": [
     402,
     404,
@@ -449,19 +478,20 @@
     {
       "id": "L004",
       "node": 406,
-      "name": "ACCESS | fixed aft latch transfer return",
+      "name": "ACCESS | fixed rear landing return",
       "phase": 19,
       "finishes": [
         {
           "name": "Birch",
           "hex": "#cdad81"
         }
-      ]
+      ],
+      "wallFit": "transfer"
     },
     {
       "id": "L005",
       "node": 407,
-      "name": "ACCESS | fixed forward hinge transfer return",
+      "name": "ACCESS | fixed forward landing return",
       "phase": 19,
       "finishes": [
         {
@@ -1003,7 +1033,8 @@
           "name": "Pale birch",
           "hex": "#e2c18e"
         }
-      ]
+      ],
+      "wallFit": "cabin"
     },
     {
       "id": "L049",
@@ -1015,7 +1046,8 @@
           "name": "Ice",
           "hex": "#89dee2"
         }
-      ]
+      ],
+      "wallFit": "cabin"
     },
     {
       "id": "L050",
@@ -1027,7 +1059,8 @@
           "name": "Pale birch",
           "hex": "#e2c18e"
         }
-      ]
+      ],
+      "wallFit": "cabin"
     },
     {
       "id": "L051",
@@ -1039,7 +1072,8 @@
           "name": "Pale birch",
           "hex": "#e2c18e"
         }
-      ]
+      ],
+      "wallFit": "cabin"
     },
     {
       "id": "L052",
@@ -1051,7 +1085,8 @@
           "name": "Pale birch",
           "hex": "#e2c18e"
         }
-      ]
+      ],
+      "wallFit": "cabin"
     },
     {
       "id": "L053",
@@ -1063,7 +1098,8 @@
           "name": "Ice",
           "hex": "#89dee2"
         }
-      ]
+      ],
+      "wallFit": "cabin"
     },
     {
       "id": "L054",
@@ -1075,7 +1111,8 @@
           "name": "Pale birch",
           "hex": "#e2c18e"
         }
-      ]
+      ],
+      "wallFit": "cabin"
     },
     {
       "id": "L055",
@@ -1087,7 +1124,8 @@
           "name": "Pale birch",
           "hex": "#e2c18e"
         }
-      ]
+      ],
+      "wallFit": "cabin"
     },
     {
       "id": "L056",

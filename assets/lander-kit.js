@@ -12,6 +12,8 @@ const status = byId('kit-status');
 const explodeMode = byId('kit-explode-mode');
 const storage = byId('kit-storage');
 const bearingView = byId('kit-bearing-view');
+const transferView = byId('kit-transfer-view');
+let transferEvidence;
 let bearingEvidence;
 const paint = byId('kit-paint');
 const drawerPicker = byId('kit-drawer');
@@ -117,7 +119,8 @@ function fitWallSide(object,policy) {
     for (let i=0; i<position.count; i++) {
       const z = position.getZ(i);
       if (z <= -.36) continue;
-      const fitted = policy === 'brace' ? z+.120*Math.min(1,(z+.36)/.164)
+      const fitted = policy === 'transfer' ? .037+(z-.037)*(.122/.161)
+        : policy === 'brace' ? z+.120*Math.min(1,(z+.36)/.164)
         : Math.min(.09,z+(.09-edge)*Math.min(1,(z+.36)/(edge+.36)));
       position.setZ(i,fitted);
     }
@@ -147,6 +150,32 @@ function isStair(part) {
   return ['low','tall','drawers','guard','stair'].includes(part.module);
 }
 
+
+function isTransfer(part) {
+  return isStair(part) || (part.node >= 626 && part.node <= 630) ||
+    [405,406,407,422,423,437,681,688].includes(part.node);
+}
+
+function transferOverlay(assembly,data) {
+  const group = new Group();
+  const guide = new MeshStandardMaterial({color:0x14a6a0,emissive:0x075b57,roughness:.68});
+  const profile = new MeshStandardMaterial({color:0x239a92,transparent:true,opacity:.4,depthWrite:false});
+  const points = data.pathMm.map(([x,z])=>new Vector3(x/1000,data.bottomMm/1000,-z/1000));
+  for (const [i,point] of points.slice(1).entries()) {
+    const a = points[i];
+    const axis = point.clone().sub(a);
+    const link = new Mesh(new CylinderGeometry(.009,.009,axis.length(),8),guide);
+    link.position.copy(a).lerp(point,.5);
+    link.quaternion.setFromUnitVectors(new Vector3(0,1,0),axis.normalize());
+    group.add(link);
+  }
+  const probe = new Mesh(new CylinderGeometry(data.diameterMm/2000,data.diameterMm/2000,.005,40),profile);
+  probe.position.copy(points.at(-1));
+  group.add(probe);
+  group.visible = false;
+  assembly.add(group);
+  return group;
+}
 
 function prepare(gltf,data) {
   const nodes = new Map();
@@ -183,6 +212,7 @@ function prepare(gltf,data) {
     return {object,part,origin:object.position.clone(),center:bounds.getCenter(new Vector3()),
       size:bounds.getSize(new Vector3())};
   });
+  const overlay = transferOverlay(assembly,data.transfer);
   const assemblyCenter = new Box3().setFromObject(assembly).getCenter(new Vector3());
   const groups = new Map();
   for (const entry of objects) {
@@ -214,18 +244,20 @@ function prepare(gltf,data) {
     const pieces = explodeMode.value === 'parts';
     const drawerView = storage.getAttribute('aria-pressed') === 'true';
     const bearingOnly = bearingView.getAttribute('aria-pressed') === 'true';
+    const transferOnly = transferView.getAttribute('aria-pressed') === 'true';
+    overlay.visible = transferOnly && !inspectPart.value;
     const drawer = Number(drawerPicker.value);
     const travel = Number(drawerTravel.value)/100;
     for (const object of context) object.visible = room.checked && (!bench || drawerView);
     lastVisible = [];
     for (const entry of objects) {
       const {object,part,origin} = entry;
-      const available = bearingOnly ? isBearing(part) : drawerView ? isStair(part) :
+      const available = transferOnly ? isTransfer(part) : bearingOnly ? isBearing(part) : drawerView ? isStair(part) :
         (bench ? benchIncludes(part,bench,active) : part.phase <= active);
       object.visible = available && (!inspectPart.value || part.id === inspectPart.value);
       if (object.visible) lastVisible.push(object);
       object.position.copy(origin);
-      const amount = drawerView ? 0 : pieces && !bench && active !== part.phase ? 0 : fraction;
+      const amount = drawerView || transferOnly ? 0 : pieces && !bench && active !== part.phase ? 0 : fraction;
       object.position.addScaledVector(pieces ? entry.pieces : entry.group,amount);
       if (!bench && !drawerView && phases[active-1].placement && part.phase === active) {
         object.position.addScaledVector(entry.approach,1-Number(placeProgress.value)/100);
@@ -244,6 +276,7 @@ function prepare(gltf,data) {
     const message = placement ? 'Illustrative placement in progress.'
       : drawerView ? `Side drawer preview · ${Math.round(data.drawerStroke*travel)} mm extension. Guards remain visible.`
       : inspectPart.value ? `Showing part ${inspectPart.value}.`
+      : transferOnly ? 'Showing the modeled transfer path and test footprint.'
       : bearingOnly ? 'Showing the modeled cockpit support path.'
       : active === phases.length ? 'Showing the full assembly.'
       : `${bench ? 'On the bench' : 'In the room'} · phase ${active} of ${phases.length}.`;
@@ -411,14 +444,17 @@ function updatePhase(selected = '', mode = 'assembly') {
     updateAisle?.();
   }
   inspectPart.replaceChildren(new Option('All visible parts',''));
-  for (const part of allParts.filter(p => (mode === 'bearing' ? isBearing(p) : step.bench ? benchIncludes(p,step.bench,number) : p.phase <= number) && !p.name.includes('isolation pad'))) {
+  for (const part of allParts.filter(p => (mode === 'transfer' ? isTransfer(p) : mode === 'bearing' ? isBearing(p) : step.bench ? benchIncludes(p,step.bench,number) : p.phase <= number) && !p.name.includes('isolation pad'))) {
     inspectPart.add(new Option(`${part.id} · ${part.name.split(' | ').at(-1)}`,part.id));
   }
   inspectPart.value = selected;
   storage.setAttribute('aria-pressed','false');
   bearingView.setAttribute('aria-pressed',mode === 'bearing');
+  transferView.setAttribute('aria-pressed',mode === 'transfer');
   byId('kit-phase-count').value = `Phase ${number} of ${phases.length}`;
-  byId('kit-phase-note').textContent = mode === 'bearing'
+  byId('kit-phase-note').textContent = mode === 'transfer'
+    ? `The fixed returns are about ${transferEvidence.openingMm} mm apart. A ${transferEvidence.diameterMm} mm crouch proxy along the marked route leaves about ${transferEvidence.marginMm} mm minimum radial clearance to modeled parts. The route ends at the cabin approach. Check the full motion, footwear, landing and guards with a physical mockup.`
+    : mode === 'bearing'
     ? `The six paired uprights meet the runners and beams in the model. Gold parts show three added deck-seam support envelopes. The deck edges still project ${bearingEvidence.frontEdgeProjectionMm} mm in front of the front beam and ${bearingEvidence.rearEdgeProjectionMm} mm behind the rear beam. The longest beam span between upright faces is ${bearingEvidence.longestClearBeamSpanMm} mm. Member sizing, edge support and connections need engineering.`
     : `${step.name}. ${step.note}`;
   syncPhases();
@@ -439,6 +475,7 @@ async function start() {
   const data = await response.json();
   allParts = data.parts;
   bearingEvidence = data.bearing;
+  transferEvidence = data.transfer;
   phases = data.phases;
   stairReadyPhase = data.stairReadyPhase;
   drawers = data.drawers;
@@ -487,7 +524,9 @@ async function start() {
     const reset = () => {
       const active = Number(phase.value);
       const drawerView = storage.getAttribute('aria-pressed') === 'true';
-      if (drawerView || bearingView.getAttribute('aria-pressed') === 'true' || phases[active-1].bench || phases[active-1].stair) {
+      if (transferView.getAttribute('aria-pressed') === 'true') {
+        focusPart(undefined,[-55,35]);
+      } else if (drawerView || bearingView.getAttribute('aria-pressed') === 'true' || phases[active-1].bench || phases[active-1].stair) {
         focusPart(undefined,drawerView ? [-67,73] : [-58,73]);
       } else {
         model.setView({name:'overview',distanceScale:1+Number(spread.value)/400});
@@ -495,7 +534,7 @@ async function start() {
     };
     resetView = reset;
     model.setCut({direction:'Top',percent:0,showPlane:false});
-    for (const control of [phase,spread,room,inspectPart,explodeMode,storage,bearingView,drawerPicker,drawerTravel,
+    for (const control of [phase,spread,room,inspectPart,explodeMode,storage,bearingView,transferView,drawerPicker,drawerTravel,
                             byId('kit-start'),byId('kit-reset'),byId('kit-rear')]) control.disabled = false;
     syncPhases = stepper(phase,'kit-prev-phase','kit-next-phase',updatePhase);
     byId('kit-start').addEventListener('click', () => {
@@ -538,6 +577,15 @@ async function start() {
     placeProgress.addEventListener('input', () => {
       cancelAnimationFrame(placementFrame);
       syncPlacement();
+    });
+    transferView.addEventListener('click', () => {
+      if (transferView.getAttribute('aria-pressed') === 'true') {
+        updatePhase();
+        return;
+      }
+      phase.value = String(phases.length);
+      room.checked = false;
+      updatePhase('', 'transfer');
     });
     bearingView.addEventListener('click', () => {
       if (bearingView.getAttribute('aria-pressed') === 'true') {
