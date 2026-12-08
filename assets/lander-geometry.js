@@ -1,5 +1,5 @@
 import {Box3,BoxGeometry,CylinderGeometry,ExtrudeGeometry,Group,Mesh,MeshStandardMaterial,Path,Shape,Vector3} from 'three';
-import {trimPanel} from './lander-panel-cut.js';
+import {trimPanel} from './lander-panel-cut.js?v=aft-taper-020';
 
 function partGeometry(object, cuts, section) {
   object.updateWorldMatrix(true, true);

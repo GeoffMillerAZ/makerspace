@@ -678,7 +678,7 @@
     {
       "key": "canopy-fit-taper",
       "name": "Review the aft taper lower roof panel in place",
-      "note": "L168. Inspect the lower roof panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
+      "note": "L168. The two side seams are cut vertically in the room. The liner tops meet the sloped clearance plane beneath it. Check the cuts on the bench and confirm the full overhead handling path before lifting.",
       "bench": null,
       "placement": false,
       "stair": false,
@@ -2414,6 +2414,16 @@
           "hex": "#d6dad5"
         }
       ],
+      "panelCuts": [
+        {
+          "normal": [
+            0.37897844,
+            0,
+            -0.9254055
+          ],
+          "offsetMm": 1360.284
+        }
+      ],
       "wallFit": "cabin"
     },
     {
@@ -3500,6 +3510,14 @@
             -0.63749
           ],
           "offsetMm": -1908.066
+        },
+        {
+          "normal": [
+            -0.31352533,
+            -0.89179389,
+            -0.32619859
+          ],
+          "offsetMm": -3137.657
         }
       ],
       "wallFit": "cabin"
@@ -3523,6 +3541,14 @@
             -0.63749
           ],
           "offsetMm": -1908.066
+        },
+        {
+          "normal": [
+            -0.31352533,
+            -0.89179389,
+            -0.32619859
+          ],
+          "offsetMm": -3137.657
         }
       ],
       "wallFit": "cabin"
@@ -3672,6 +3698,22 @@
             0.635062
           ],
           "offsetMm": 1063.761
+        },
+        {
+          "normal": [
+            0.60587296,
+            0,
+            -0.79556141
+          ],
+          "offsetMm": 1777.5
+        },
+        {
+          "normal": [
+            -0.37897844,
+            0,
+            0.9254055
+          ],
+          "offsetMm": -1358.284
         }
       ],
       "wallFit": "cabin",
@@ -3687,6 +3729,16 @@
         {
           "name": "Lunar",
           "hex": "#d6dad5"
+        }
+      ],
+      "panelCuts": [
+        {
+          "normal": [
+            -0.60587296,
+            0,
+            0.79556141
+          ],
+          "offsetMm": -1775.5
         }
       ],
       "wallFit": "cabin",

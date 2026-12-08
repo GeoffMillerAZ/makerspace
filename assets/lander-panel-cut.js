@@ -8,7 +8,12 @@ export function trimPanel(geometry,{normal,offsetMm}) {
   const index = geometry.index;
   const border = new Map();
   const vertices = [];
-  const append = (...points) => {
+  const append = (a,b,c) => {
+    // Test the coordinates as stored by the output buffer. A clipped
+    // sliver can collapse after Float32 rounding.
+    const points = [a,b,c].map(p=>new Vector3(Math.fround(p.x),Math.fround(p.y),Math.fround(p.z)));
+    const [p,q,r] = points;
+    if (q.clone().sub(p).cross(r.clone().sub(p)).lengthSq() === 0) return;
     for (const point of points) vertices.push(point.x,point.y,point.z);
   };
 
