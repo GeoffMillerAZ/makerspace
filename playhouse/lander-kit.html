@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunar Lander build review · Makerspace</title>
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/lander-kit.css">
+<link rel="stylesheet" href="../assets/lander-kit.css?v=module-rework">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
-<script type="module" src="../assets/lander-kit.js?v=phases-16"></script>
+<script type="module" src="../assets/lander-kit.js?v=module-rework"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to build review</a>
 <header class="topbar"><nav class="nav wrap" aria-label="Main"><a class="identity" href="../"><img src="../assets/mark.svg" alt="" width="38" height="38">Makerspace</a><div class="navlinks"><a href="./">Room model</a><a href="concepts.html">Concepts</a></div></nav></header>
 <main id="main" class="wrap">
-<header class="project-header"><div><p class="eyebrow">Playhouse / wider wall</p><h1>Lunar Lander build review</h1><p>Inspect the full concept, isolate construction phases and estimate stock. Frame sizing and connections are provisional.</p></div></header>
+<header class="project-header"><div><p class="eyebrow">Playhouse / wider wall</p><h1>Lunar Lander build review</h1><p>Compare bench assembly and installation for the revised Lander. Open the side drawers, inspect the wall fit and estimate stock.</p></div></header>
 <div class="kit-layout">
 <section class="viewer-panel" aria-labelledby="assembly-heading">
-<div class="viewer-top"><h2 id="assembly-heading">Assembly model</h2><span>HYBRID STUDY</span></div>
-<div id="kit-stage" class="model-stage showing-section"><img id="kit-poster" src="../assets/concepts/lunar-command-lander-r03-studio.png" alt="Lunar Lander r03 design render"></div>
+<div class="viewer-top"><h2 id="assembly-heading">Assembly model</h2><span>MODULE STUDY</span></div>
+<div id="kit-stage" class="model-stage showing-section"><img id="kit-poster" src="../assets/concepts/lunar-command-lander-r03-studio.png" alt="Lunar Lander r03 concept render. The revised modules appear in the interactive model."></div>
 <div class="kit-controls">
 <label for="kit-room"><input id="kit-room" type="checkbox" disabled> Show room and furniture</label>
 <div class="kit-stepper" aria-label="Build phase navigation">
@@ -27,11 +27,20 @@
 <output id="kit-phase-count" aria-live="polite"></output>
 </div>
 <label for="kit-phase">Construction phase <select id="kit-phase" disabled></select></label>
-<label for="kit-explode-mode">Explode <select id="kit-explode-mode" disabled><option value="phases">Phase groups</option><option value="parts">Parts in current phase</option></select></label>
+<label for="kit-explode-mode">Explode <select id="kit-explode-mode" disabled><option value="phases">Assembly groups</option><option value="parts">Parts in current phase</option></select></label>
 <label for="kit-spread">Spread <input id="kit-spread" type="range" min="0" max="100" value="0" disabled> <output id="kit-percent" for="kit-spread">0%</output></label>
 <button class="view-button" id="kit-reset" disabled>Reset camera</button>
 <button class="view-button" id="kit-rear" disabled>Rear view</button>
-<button class="view-button" id="kit-storage" aria-pressed="false" disabled>Stair storage cutaway</button>
+<button class="view-button" id="kit-storage" aria-pressed="false" disabled>Show stair drawers</button>
+</div>
+<div class="kit-controls" id="kit-install-preview" hidden>
+<button class="view-button" id="kit-play-placement">Play placement</button>
+<label for="kit-placement">Placement progress <input id="kit-placement" type="range" min="0" max="100" value="100"><output id="kit-placement-value" for="kit-placement">100%</output></label>
+<span class="quiet">Illustrative movement. Check lifting and transport clearance on site.</span>
+</div>
+<div class="kit-controls kit-drawers">
+<label for="kit-drawer">Side drawer <select id="kit-drawer" disabled></select></label>
+<label for="kit-drawer-travel">Drawer extension <input id="kit-drawer-travel" type="range" min="0" max="100" value="0" disabled><output id="kit-drawer-value" for="kit-drawer-travel">0 mm</output></label>
 </div>
 <p id="section-help" class="hint">Drag to orbit. Scroll or pinch to zoom. Focus the model and use arrow keys to pan.</p>
 <p id="kit-status" class="viewer-note" role="status">Loading interactive model…</p>
@@ -43,11 +52,16 @@
 <label for="kit-part">Inspect a model part</label>
 <select id="kit-part" disabled><option value="">All visible parts</option></select>
 <p id="kit-part-note" class="quiet"></p>
-<h2>Fitting the back to the wall</h2>
-<p>The stair, habitat and cockpit closure panels share one plane, 10 mm in front of the reconstructed wall. They start above the baseboard. A final scribed trim piece can close the fitting gap after the wall is measured. Rear view hides the room so the closure panels are easy to inspect.</p>
+<h2>Using the wall-side space</h2>
+<p>The habitat cabinet has its own back and returns that can be assembled before it goes against the wall. The revised cabin facets and extended floor use the depth behind the old shell. The cabinet back has a baseboard relief and a nominal 10 mm fitting gap to the modeled wall. Actual trim, spacers and wall ties depend on a field survey.</p>
+<h2>Using the stair volume</h2>
+<p id="kit-drawer-capacity"></p>
+<p>Every step above the first has side storage. The two tallest step cases and the landing use stacked drawers, keeping their contents easier to reach. The upper stair guard is a separate assembly, and the cockpit landing is open. Measure the actual drawer aisle and have the landing, guards and cabinet supports reviewed together.</p>
 <h2>Protecting the hardwood</h2>
 <p>Start with a low-profile, tied base or load-spreading runners over a floor-compatible protection layer. Keep the walking surface at its current height if possible. The model shows two proposed runners occupying the original pad height. The runner seams, contact pressure and protection layer still need detailing.</p>
-<p>Evaluate restraint into verified wall framing first, without holes in the hardwood. The two ties in the deck phase show how solid spacers could bridge the gap behind the closure panels. Provide removable access for inspection. Their positions are illustrative. The upstairs joists, wall framing and stair support need to be surveyed to confirm whether that works. A protective platform alone cannot prevent sliding or tipping. If the wall cannot provide adequate restraint, revisit the layout or use a ground-level design.</p>
+<p>Evaluate restraint into verified wall framing first, without holes in the hardwood. The two ties in the deck phase show how solid spacers could bridge the remaining gap. Preserve access from inside the module. Their positions are illustrative. The upstairs joists, wall framing and stair support need to be surveyed to confirm whether that works. A protective platform alone cannot prevent sliding or tipping. If the wall cannot provide adequate restraint, revisit the layout or use a ground-level design.</p>
+<h2>Assembly and a future move</h2>
+<p>Keep the stair cases, floor cassettes and cockpit trim removable. Use accessible, designed mechanical connections between major modules. Permanently joined smaller cases can still travel as units. Label matched parts and document the reversal order. Check the stair and door route against each finished module before committing to its size.</p>
 <h2>Guided assembly</h2>
 <p>Use numbered CNC templates to locate frame members and keep modules square. Pocket screws are candidates for cabinet assembly. Size the deck and stair joints separately and pick rated brackets and their specified fasteners where the design calls for them.</p>
 </aside>
@@ -55,6 +69,7 @@
 <section class="kit-section" aria-labelledby="plywood-heading">
 <h2 id="plywood-heading">Plywood sheets</h2>
 <p>Rectangular rough blanks surround the modeled parts. The layouts use 4 × 8 ft stock, 12 mm edge clearance and 8 mm between blanks. Shaded profiles show the outer envelope of planar pieces where available. They omit holes and concave details. Dashed blanks reserve stock for pieces needing a planned split. Final profiles, grain, seams and machining are still open.</p>
+<p id="kit-packing"></p>
 <div class="kit-stepper" aria-label="Sheet navigation">
 <button class="view-button" id="kit-prev-sheet" disabled>Previous sheet</button>
 <label for="kit-sheet">Sheet <select id="kit-sheet" disabled></select></label>

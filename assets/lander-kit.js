@@ -1,4 +1,4 @@
-import {Box3, BoxGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
+import {Box3, BoxGeometry, CylinderGeometry, ExtrudeGeometry, Group, Mesh, MeshStandardMaterial, Shape, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
 
 const byId = id => document.getElementById(id);
@@ -12,27 +12,15 @@ const status = byId('kit-status');
 const explodeMode = byId('kit-explode-mode');
 const storage = byId('kit-storage');
 const paint = byId('kit-paint');
-const phases = [
-  ['Floor protection and runners', 'Locate protected bearings and verify the upstairs joists before sizing the runners.', [-.15,-.35,0]],
-  ['Paired 2×4 uprights', 'Each upright consists of two separate nominal 2×4s. Keep the assembly square and confirm bearing and connections.', [-.15,-.15,0]],
-  ['Deck beams and wall ties', 'Set the beams on the uprights. Check spans, lateral restraint, connections and wall framing before sizing hardware.', [0,.1,.12]],
-  ['Deck floor modules', 'Fit the removable deck modules and verify bearing at seams, supported edges and the transfer opening.', [0,.32,.12]],
-  ['Stair boxes and landing support', 'Locate the six stair boxes and landing support. Confirm stair footing and floor reactions. These are closed box envelopes.', [-1.1,0,.35]],
-  ['Treads and landing surface', 'Fit the tread surfaces and upper landing. Field-check risers, clearance and the transition onto the deck.', [-1.1,.25,.35]],
-  ['Fixed stair and cockpit guards', 'Fit the protective side panels, cockpit barriers and handholds. Keep the continuous guard until the stair storage access is engineered.', [-1.4,.36,.35]],
-  ['Gate and transfer returns', 'Install the inward gate and its transfer returns. Check the motion and full-size passage before choosing hardware.', [-1.4,.48,.65]],
-  ['Planetary habitat panels', 'Fit the lower wall modules around the habitat opening and keep the passage clear.', [.38,.45,0]],
-  ['Cockpit hull and nose', 'Set the cockpit facets and projecting trim. Keep the decorative nose and its mounts independent of the guard.', [.4,.7,0]],
-  ['Flat rear closure', 'Align the ten rear panels on the common wall-side plane and preserve removable access to the wall ties.', [.4,.6,-.48]],
-  ['Canopy, windows and portholes', 'Fit the roof facets and framed glazing. Check panel retention and any barrier role before fabrication.', [.45,1.02,0]],
-  ['Cabinets, shelves and stair bins', 'Fit fixed storage first. Use Stair storage cutaway to inspect the three proposed inserts. Their side access remains unresolved.', [1.1,.25,.4]],
-  ['Workbench and interior fixtures', 'Fit the fixed workbench and its plywood back. Credit the back as bracing only after its joints and load path are verified.', [1.1,.45,.4]],
-  ['Seats and controls', 'Fit the cushions and removable controls. Check reach, seat retention and service access.', [1.2,.68,.55]],
-  ['Layered trim and lighting', 'Fit separately painted layers and removable low-voltage lights. Confirm wiring access and clearance.', [.5,1.1,.9]]
-];
-const lastPhase = phases.length;
-const binPhase = 13;
-const uprightPhase = 2;
+const drawerPicker = byId('kit-drawer');
+const drawerTravel = byId('kit-drawer-travel');
+const playPlacement = byId('kit-play-placement');
+const placeProgress = byId('kit-placement');
+let stairReadyPhase;
+let drawers = [];
+let placementFrame = 0;
+let phases = [];
+
 const stockNames = {threeQuarter:'¾ in plywood',half:'½ in plywood'};
 const units = length => `${length} mm (${(length / 25.4).toFixed(2)} in)`;
 let model;
@@ -68,7 +56,7 @@ function addOptions(assembly, entries, parts) {
   const trim = new MeshStandardMaterial({color: 0x263443, roughness: .7});
   const lens = new MeshStandardMaterial({color: 0x5be7fa, emissive: 0x22aacc, emissiveIntensity: .75});
   const restraint = new MeshStandardMaterial({color: 0x586b7a, roughness: .85});
-  const bin = new MeshStandardMaterial({color: 0x358578, roughness: .8});
+
   function box(parent, material, size, position) {
     const mesh = new Mesh(new BoxGeometry(...size), material);
     mesh.position.fromArray(position);
@@ -80,17 +68,32 @@ function addOptions(assembly, entries, parts) {
     build(group);
     entries.set(id,group);
   }
-  for (const [index,z] of [-.145,-1.042].entries()) {
+  for (const [index,z] of [-.025,-1.042].entries()) {
     module(`R0${index+1}`, group => box(group,restraint,[2.54,.054,.14],[2.125,.027,z]));
   }
   for (const [index,x] of [.91,3.34].entries()) {
-    module(`W0${index+1}`, group => box(group,restraint,[.075,.09,.2],[x,1.12,0]));
+    module(`W0${index+1}`, group => box(group,restraint,[.075,.09,.105],[x,1.12,.0475]));
   }
-  const rearFinish = new MeshStandardMaterial({color: 0xb79d73, roughness: .82});
-  for (const {id,rearPanel} of parts) {
-    if (!rearPanel) continue;
-    module(id, group => box(group,rearFinish,
-      rearPanel.size.map(mm => mm/1000),rearPanel.center.map(mm => mm/1000)));
+  const finishes = new Map();
+  for (const part of parts) {
+    if (!part.box && !part.polygon) continue;
+    const color = part.finishes[0].hex;
+    if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
+    const material = finishes.get(color);
+    module(part.id, group => {
+      if (part.box) {
+        box(group,material,part.box.size.map(mm => mm/1000),part.box.center.map(mm => mm/1000));
+      } else {
+        const {points,x,thickness} = part.polygon;
+        const shape = new Shape();
+        points.forEach(([z,y],i) => shape[i ? 'lineTo' : 'moveTo'](z/1000,y/1000));
+        shape.closePath();
+        const mesh = new Mesh(new ExtrudeGeometry(shape,{depth:thickness/1000,bevelEnabled:false}),material);
+        mesh.rotation.y = -Math.PI/2;
+        mesh.position.x = (x+thickness)/1000;
+        group.add(mesh);
+      }
+    });
   }
   module('C01', group => box(group,restraint,[1.010,.590,.018],[2.328,.316,-.151]));
   module('N01', group => box(group,trim,[.72,.05,.075],[2.133,1.457,-1.545]));
@@ -103,15 +106,42 @@ function addOptions(assembly, entries, parts) {
       group.add(light);
     });
   }
-  for (const [index,z] of [-1.20,-.96,-.72].entries()) {
-    module(`B0${index+1}`, group => {
-      const h = [.24,.32,.40][index];
-      box(group,bin,[.42,.015,.185],[.32,.08,z]);
-      for (const x of [.117,.523]) box(group,bin,[.014,h,.185],[x,.08+h/2,z]);
-      for (const offset of [-.086,.086]) box(group,bin,[.42,h,.014],[.32,.08+h/2,z+offset]);
-    });
-  }
 }
+
+function fitWallSide(object,policy) {
+  const edge = {crown:-.135,deck:-.077,floor:-.057,cabin:-.058}[policy];
+  object.traverse(mesh => {
+    if (!mesh.isMesh) return;
+    mesh.geometry = mesh.geometry.clone();
+    const position = mesh.geometry.attributes.position;
+    for (let i=0; i<position.count; i++) {
+      const z = position.getZ(i);
+      if (z <= -.36) continue;
+      const fitted = policy === 'brace' ? z+.120*Math.min(1,(z+.36)/.164)
+        : Math.min(.09,z+(.09-edge)*Math.min(1,(z+.36)/(edge+.36)));
+      position.setZ(i,fitted);
+    }
+    position.needsUpdate = true;
+    mesh.geometry.computeVertexNormals();
+    mesh.geometry.computeBoundingBox();
+    mesh.geometry.computeBoundingSphere();
+  });
+}
+
+function benchIncludes(part,mode,active) {
+  if (!part.bench || part.bench > active) return false;
+  const drawer = Number(drawerPicker.value);
+  const cabinet = drawers.find(item => item.id === drawer)?.case;
+  if (mode === 'drawers') return part.drawer === drawer;
+  if (mode === 'tall') return part.module === 'tall' && part.case === cabinet;
+  if (mode === 'dryfit') return part.drawer === drawer || part.module === 'tall' && part.case === cabinet;
+  return part.module === mode;
+}
+
+function isStair(part) {
+  return ['low','tall','drawers','guard','stair'].includes(part.module);
+}
+
 
 function prepare(gltf,data) {
   const nodes = new Map();
@@ -123,6 +153,7 @@ function prepare(gltf,data) {
   if (!assembly) throw new Error('Assembly root missing');
   const context = gltf.scene.children.filter(object => object !== assembly);
   const entries = new Map();
+  for (const index of data.omitNodes) if (nodes.has(index)) nodes.get(index).visible = false;
   for (const part of data.parts) {
     if (part.node === undefined) continue;
     const object = nodes.get(part.node);
@@ -132,61 +163,94 @@ function prepare(gltf,data) {
       object.visible = false;
       continue;
     }
-    entries.set(part.id, cuts.length ? partGeometry(object,cuts,data.uprightSectionMm) : object);
+    if (part.wallFit) fitWallSide(object,part.wallFit);
+    const entry = cuts.length ? partGeometry(object,cuts,data.uprightSectionMm) : object;
+    entry.position.z += part.rearShift ?? 0;
+    entries.set(part.id,entry);
   }
   addOptions(assembly,entries,data.parts);
-  const perPhase = new Map();
+  const toLocal = (parent,vector) => parent.worldToLocal(vector.clone())
+    .sub(parent.worldToLocal(new Vector3()));
   const objects = data.parts.filter(part => !part.name.includes('isolation pad')).map(part => {
     const object = entries.get(part.id);
     if (!object) throw new Error('Proposed part missing');
-    const ordinal = perPhase.get(part.phase) ?? 0;
-    perPhase.set(part.phase,ordinal+1);
-    const toLocal = vector => object.parent.worldToLocal(vector)
-      .sub(object.parent.worldToLocal(new Vector3()));
-    const motion = toLocal(new Vector3(...phases[part.phase-1][2]));
-    const angle = ordinal * 2.399963;
-    const radius = Math.min(.8,.12 + Math.sqrt(ordinal)*.145);
-    const separate = toLocal(new Vector3(Math.cos(angle)*radius,
-      ((ordinal%5)-2)*.11,Math.sin(angle)*radius));
-    if (part.id.startsWith('B')) motion.x -= .82;
-    return {object,part,motion,separate,origin:object.position.clone()};
+    const bounds = new Box3().setFromObject(object);
+    return {object,part,origin:object.position.clone(),center:bounds.getCenter(new Vector3()),
+      size:bounds.getSize(new Vector3())};
   });
+  const assemblyCenter = new Box3().setFromObject(assembly).getCenter(new Vector3());
+  const groups = new Map();
+  for (const entry of objects) {
+    const id = entry.part.drawer ? `drawer-${entry.part.drawer}` : entry.part.case ? `case-${entry.part.case}` : entry.part.module ?? `phase-${entry.part.phase}`;
+    if (!groups.has(id)) groups.set(id,[]);
+    groups.get(id).push(entry);
+  }
+  for (const group of groups.values()) {
+    const center = group.reduce((sum,entry) => sum.add(entry.center),new Vector3()).divideScalar(group.length);
+    const outward = center.clone().sub(assemblyCenter);
+    if (outward.lengthSq() < .0001) outward.set(0,1,0);
+    outward.setLength(.72);
+    for (const entry of group) {
+      const axis = ['x','y','z'].reduce((a,b) => entry.size[a] <= entry.size[b] ? a : b);
+      const movement = entry.center.clone().sub(center).multiplyScalar(.46);
+      movement[axis] += entry.center[axis] >= center[axis] ? .14 : -.14;
+      entry.pieces = toLocal(entry.object.parent,movement);
+      entry.group = toLocal(entry.object.parent,outward);
+      entry.approach = toLocal(entry.object.parent,new Vector3(
+        entry.part.phase === 2 ? 0 : -.85,.20,entry.part.phase === 2 ? .85 : .25));
+      entry.travel = toLocal(entry.object.parent,new Vector3(-data.drawerStroke/1000,0,0));
+    }
+  }
+  let lastVisible = [];
   updateModel = () => {
     const active = Number(phase.value);
+    const bench = phases[active-1].bench;
     const fraction = Number(spread.value)/100;
-    const partsMode = explodeMode.value === 'parts';
-    const cutaway = storage.getAttribute('aria-pressed') === 'true';
-    for (const object of context) object.visible = room.checked && !cutaway;
-    for (const {object,part,motion,separate,origin} of objects) {
-      const name = part.name.toLowerCase();
-      const stair = (part.phase === 5 || part.phase === 6) && !/step box [456]$/.test(name);
-      object.visible = cutaway ? stair || part.id.startsWith('B') :
-        part.phase <= active && (!inspectPart.value || part.id === inspectPart.value);
+    const pieces = explodeMode.value === 'parts';
+    const drawerView = storage.getAttribute('aria-pressed') === 'true';
+    const drawer = Number(drawerPicker.value);
+    const travel = Number(drawerTravel.value)/100;
+    for (const object of context) object.visible = room.checked && (!bench || drawerView);
+    lastVisible = [];
+    for (const entry of objects) {
+      const {object,part,origin} = entry;
+      const available = drawerView ? isStair(part) :
+        (bench ? benchIncludes(part,bench,active) : part.phase <= active);
+      object.visible = available && (!inspectPart.value || part.id === inspectPart.value);
+      if (object.visible) lastVisible.push(object);
       object.position.copy(origin);
-      const amount = cutaway || (partsMode && active !== part.phase) ? 0 : fraction;
-      object.position.addScaledVector(partsMode ? separate : motion,amount);
-      if (part.phase === uprightPhase) {
+      const amount = drawerView ? 0 : pieces && !bench && active !== part.phase ? 0 : fraction;
+      object.position.addScaledVector(pieces ? entry.pieces : entry.group,amount);
+      if (!bench && !drawerView && phases[active-1].placement && part.phase === active) {
+        object.position.addScaledVector(entry.approach,1-Number(placeProgress.value)/100);
+      }
+      if (part.drawer === drawer && (drawerView || bench === 'dryfit' || (!bench && active >= part.phase))) {
+        object.position.addScaledVector(entry.travel,travel);
+      }
+      if (part.module === 'uprights') {
         for (const stud of object.children) {
           const {originalX,boardSide} = stud.userData;
-          if (boardSide) stud.position.x = originalX + boardSide * (partsMode ? amount * .11 : 0);
+          if (boardSide) stud.position.x = originalX + boardSide * (pieces ? amount * .11 : 0);
         }
       }
     }
-    const message = cutaway ? 'Showing three proposed stair bins with the guard removed in this view.'
+    const placement = !bench && !drawerView && phases[active-1].placement && Number(placeProgress.value) < 100;
+    const message = placement ? 'Illustrative placement in progress.'
+      : drawerView ? `Side drawer preview · ${Math.round(data.drawerStroke*travel)} mm extension. Guards remain visible.`
       : inspectPart.value ? `Showing part ${inspectPart.value}.`
-      : active === lastPhase ? 'Showing the full assembly with proposed upright, trim, lighting and bin modules.'
-      : `Showing construction through phase ${active} of ${lastPhase}.`;
+      : active === phases.length ? 'Showing the full assembly.'
+      : `${bench ? 'On the bench' : 'In the room'} · phase ${active} of ${phases.length}.`;
     if (status.textContent !== message) status.textContent = message;
     model?.refresh();
   };
-  focusPart = id => {
-    const object = entries.get(id);
-    if (!object || !model) return;
-    const bounds = new Box3().setFromObject(object);
-    const distance = Math.max(1.45,bounds.getSize(new Vector3()).length()*2.35);
-    model.setView({name:'detail',detail:{
-      target:bounds.getCenter(new Vector3()).toArray(),orbit:[-35,76,distance]
-    }});
+  focusPart = (id,angle = [-45,72]) => {
+    const focus = id ? [entries.get(id)] : lastVisible;
+    if (!model || !focus.length || !focus[0]) return;
+    const bounds = focus.reduce((box,object) => box.union(new Box3().setFromObject(object)),new Box3());
+    if (bounds.isEmpty()) return;
+    const aspect = stage.clientWidth / Math.max(1,stage.clientHeight);
+    const distance = Math.max(1.1,bounds.getSize(new Vector3()).length()*1.68 / Math.min(1,aspect));
+    model.setView({name:'detail',detail:{target:bounds.getCenter(new Vector3()).toArray(),orbit:[...angle,distance]}});
   };
   return assembly;
 }
@@ -205,7 +269,9 @@ function selectablePart(part) {
   button.textContent = `${part.id} · ${part.name.split(' | ').at(-1)}`;
   button.disabled = !model;
   button.addEventListener('click', () => {
-    phase.value = String(Math.max(Number(phase.value),part.phase));
+    if (part.drawer) drawerPicker.value = String(part.drawer);
+    else if (part.case > 1) drawerPicker.value = String(drawers.find(item => item.case === part.case).id);
+    phase.value = String(part.bench ?? Math.max(Number(phase.value),part.phase));
     updatePhase(part.id);
     focusPart(part.id);
     byId('assembly-heading').scrollIntoView({block:'start'});
@@ -250,6 +316,8 @@ function finishCell(finishes) {
 function presentStock(data) {
   const byPart = new Map(data.parts.map(p => [p.id,p]));
   const [width,height] = data.sheetSize;
+  const oldCount = data.shelfBaseline.reduce((sum,row) => sum+row.count,0);
+  byId('kit-packing').textContent = `${data.sheets.length} rough-stock sheets, down from ${oldCount} with the same blanks placed in rows. Some blanks rotate 90°. Confirm grain and face direction before final nesting.`;
   for (const [i,item] of data.sheets.entries()) sheet.add(new Option(`Sheet ${i+1} · ${stockNames[item.stock]}`,i));
   function renderSheet() {
     const item = data.sheets[Number(sheet.value)];
@@ -279,7 +347,7 @@ function presentStock(data) {
         label.textContent = p.id;
         svg.append(label);
       }
-      const columns = [p.id,selectablePart(byPart.get(p.part)),`${p.w} × ${p.h} mm${p.split?' · split allowance':''}`];
+      const columns = [p.id,selectablePart(byPart.get(p.part)),`${p.w} × ${p.h} mm${p.split?' · split allowance':''}${p.rotated?' · rotated 90°':''}`];
       if (paint.checked) columns.push(finishCell(finishes));
       row(table,columns);
     }
@@ -325,35 +393,49 @@ let syncPhases;
 let uprightSection = [];
 function updatePhase(selected = '') {
   const number = Number(phase.value);
-  const restore = !selected && (inspectPart.value || storage.getAttribute('aria-pressed') === 'true');
+  const step = phases[number-1];
+  cancelAnimationFrame(placementFrame);
+  placeProgress.value = '100';
+  byId('kit-placement-value').value = '100%';
+  byId('kit-install-preview').hidden = !step.placement;
+  if (!step.bench) {
+    drawerTravel.value = '0';
+    byId('kit-drawer-value').value = '0 mm';
+  }
   inspectPart.replaceChildren(new Option('All visible parts',''));
-  for (const part of allParts.filter(p => p.phase <= number && !p.name.includes('isolation pad'))) {
+  for (const part of allParts.filter(p => (step.bench ? benchIncludes(p,step.bench,number) : p.phase <= number) && !p.name.includes('isolation pad'))) {
     inspectPart.add(new Option(`${part.id} · ${part.name.split(' | ').at(-1)}`,part.id));
   }
   inspectPart.value = selected;
   storage.setAttribute('aria-pressed','false');
-  byId('kit-phase-count').value = `Phase ${number} of ${lastPhase}`;
-  byId('kit-phase-note').textContent = `${phases[number-1][0]}. ${phases[number-1][1]}`;
+  byId('kit-phase-count').value = `Phase ${number} of ${phases.length}`;
+  byId('kit-phase-note').textContent = `${step.name}. ${step.note}`;
   syncPhases();
 
   updateSelection();
-  if (restore) resetView?.();
+  if (!selected) resetView?.();
 }
 function updateSelection() {
   const part = allParts.find(p => p.id === inspectPart.value);
-  const upright = part?.phase === uprightPhase;
+  const upright = part?.module === 'uprights';
   const detail = upright ? ` · two separate boards, each ${uprightSection.join(' × ')} mm actual cross-section` : '';
-  byId('kit-part-note').textContent = part ? `Isolating ${part.id} · ${phases[part.phase-1][0]}${detail}` : 'Earlier phases stay visible as you advance.';
+  byId('kit-part-note').textContent = part ? `Isolating ${part.id} · ${phases[part.phase-1].name}${detail}` : phases[Number(phase.value)-1].bench ? 'Bench work is shown on its own before installation.' : 'Installed parts from earlier phases stay visible.';
   updateModel?.();
 }
 async function start() {
-  const response = await fetch('./lander-kit.json?v=phases-16',{signal:abort.signal});
+  const response = await fetch('./lander-kit.json?v=module-rework',{signal:abort.signal});
   if (!response.ok) throw new Error('Stock estimate unavailable');
   const data = await response.json();
   allParts = data.parts;
+  phases = data.phases;
+  stairReadyPhase = data.stairReadyPhase;
+  drawers = data.drawers;
+  for (const drawer of drawers) drawerPicker.add(new Option(drawer.label,drawer.id));
+  const capacity = drawers.reduce((sum,{depth,width,height}) => sum+depth*width*height/1e6,0);
+  byId('kit-drawer-capacity').textContent = `${drawers.length} modeled drawer envelopes provide about ${Math.round(capacity)} L of combined nominal interior volume. This is a spatial estimate before hardware, corner relief and fit tolerances.`;
   uprightSection = data.uprightSectionMm;
-  phases.forEach(([name],index) => phase.add(new Option(`${index+1} · ${name}`,index+1)));
-  phase.value = String(lastPhase);
+  phases.forEach(({name},index) => phase.add(new Option(`${index+1} · ${name}`,index+1)));
+  phase.value = String(phases.length);
   const renderSheet = presentStock(data);
   try {
     model = await openSection(stage,`../assets/models/${data.source}`,abort.signal,{
@@ -361,59 +443,92 @@ async function start() {
       label:'Lunar Lander assembly model',
       lost: () => { status.textContent = '3D rendering stopped. Reload to restore the assembly view.'; }
     });
-    const distanceScale = () => 1 + Number(spread.value) / 250;
-    const reset = () => model.setView({name:'overview',distanceScale:distanceScale()});
+    const reset = () => {
+      const active = Number(phase.value);
+      const drawerView = storage.getAttribute('aria-pressed') === 'true';
+      if (drawerView || phases[active-1].bench || phases[active-1].stair) {
+        focusPart(undefined,drawerView ? [-67,73] : [-58,73]);
+      } else {
+        model.setView({name:'overview',distanceScale:1+Number(spread.value)/400});
+      }
+    };
     resetView = reset;
     model.setCut({direction:'Top',percent:0,showPlane:false});
-    reset();
-    for (const control of [phase,spread,room,inspectPart,explodeMode,storage,byId('kit-start'),byId('kit-reset'),byId('kit-rear')]) control.disabled = false;
+    for (const control of [phase,spread,room,inspectPart,explodeMode,storage,drawerPicker,drawerTravel,
+                            byId('kit-start'),byId('kit-reset'),byId('kit-rear')]) control.disabled = false;
     syncPhases = stepper(phase,'kit-prev-phase','kit-next-phase',updatePhase);
     byId('kit-start').addEventListener('click', () => {
       phase.value = '1';
       updatePhase();
-      reset();
     });
-    const viewStorage = () => model.setView({name:'detail',detail:{target:[1.45,.04,-3.4],orbit:[-72,74,4.15]}});
-    byId('kit-reset').addEventListener('click', () => {
-      if (storage.getAttribute('aria-pressed') === 'true') viewStorage();
-      else reset();
+    byId('kit-reset').addEventListener('click',reset);
+    explodeMode.addEventListener('change', () => { updateModel(); reset(); });
+    function syncDrawer() {
+      byId('kit-drawer-value').value = `${Math.round(data.drawerStroke*Number(drawerTravel.value)/100)} mm`;
+      updateModel();
+    }
+    drawerPicker.addEventListener('change', () => {
+      if (phases[Number(phase.value)-1].bench) updatePhase();
+      syncDrawer();
+      if (phases[Number(phase.value)-1].bench) reset();
     });
-    explodeMode.addEventListener('change',updateModel);
+    drawerTravel.addEventListener('input',syncDrawer);
+    playPlacement.addEventListener('click', () => {
+      cancelAnimationFrame(placementFrame);
+      const start = performance.now();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        placeProgress.value = '0';
+        syncPlacement();
+        return;
+      }
+      function tick(now) {
+        const amount = Math.min(1,(now-start)/1350);
+        placeProgress.value = String(Math.round((1-(1-amount)**3)*100));
+        syncPlacement();
+        if (amount < 1) placementFrame = requestAnimationFrame(tick);
+      }
+      placementFrame = requestAnimationFrame(tick);
+    });
+    function syncPlacement() {
+      byId('kit-placement-value').value = `${placeProgress.value}%`;
+      updateModel();
+    }
+    placeProgress.addEventListener('input', () => {
+      cancelAnimationFrame(placementFrame);
+      syncPlacement();
+    });
     storage.addEventListener('click', () => {
       if (storage.getAttribute('aria-pressed') === 'true') {
         updatePhase();
-        reset();
         return;
       }
-      phase.value = String(binPhase);
-      room.checked = false;
+      phase.value = String(stairReadyPhase);
       updatePhase();
       storage.setAttribute('aria-pressed','true');
-      byId('kit-phase-note').textContent = 'Stair storage cutaway. Three proposed bins sit inside the higher stair boxes. The cutaway hides the outer guard and solid box placeholders to reveal the reserved volume. Side access and guard continuity still need a design.';
-      viewStorage();
-      updateModel();
+      room.checked = false;
+      drawerTravel.value = '100';
+      byId('kit-phase-note').textContent = 'Stair drawer preview. Select a pullout to see its full travel. The case above it and fixed guards stay in place. Verify actual walkway clearance, slide loading and protection against a drawer being left open.';
+      syncDrawer();
+      reset();
     });
     byId('kit-rear').addEventListener('click', () => {
+      phase.value = String(phases.length);
       room.checked = false;
       updatePhase();
-      model.setView({name:'rear',distanceScale:distanceScale()});
+      model.setView({name:'rear',distanceScale:1+Number(spread.value)/400});
     });
     phase.addEventListener('change', () => updatePhase());
     inspectPart.addEventListener('change', () => {
-      if (storage.getAttribute('aria-pressed') === 'true') updatePhase(inspectPart.value);
-      else updateSelection();
+      updateSelection();
       if (inspectPart.value) focusPart(inspectPart.value);
       else reset();
     });
-    room.addEventListener('change', () => {
-      if (storage.getAttribute('aria-pressed') === 'true') updatePhase();
-      else updateModel();
+    room.addEventListener('change',updateModel);
+    spread.addEventListener('change', () => {
+      if (inspectPart.value) focusPart(inspectPart.value);
+      else reset();
     });
-    let lastScale = distanceScale();
     spread.addEventListener('input', () => {
-      const nextScale = distanceScale();
-      model.scaleDistance(nextScale / lastScale);
-      lastScale = nextScale;
       byId('kit-percent').value = `${spread.value}%`;
       updateModel();
     });
@@ -434,5 +549,6 @@ start().catch(error => {
 window.addEventListener('pagehide',event => {
   if (event.persisted) return;
   abort.abort();
+  cancelAnimationFrame(placementFrame);
   model?.dispose();
 });
