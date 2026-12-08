@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Playhouse",
-  "latest": "room-closet-004",
+  "latest": "room-walkin-005",
   "revisions": [
     {
       "id": "shell-002",
@@ -39,17 +39,33 @@
       "id": "room-closet-004",
       "number": 4,
       "phase": "furniture",
-      "title": "Room with TV-wall closet estimate",
+      "title": "Earlier shallow closet estimate (superseded)",
       "date": "2026-12-07",
       "model": "../assets/models/room-closet-004.glb",
       "bytes": 1394216,
       "sha256": "7d822741bfae0d40ef60769db035cdc4d7c9922a5fae41d4fd719041197b7b92",
-      "heading": "Room with TV-wall closet estimate",
+      "heading": "Earlier shallow closet estimate (superseded)",
       "tag": "UNSCANNED CLOSET ESTIMATE / NEEDS SCAN",
       "description": "The clean room and original furniture, plus a translucent estimate of the additional closet left of the original TV. The existing wall and closed door remain intact.",
-      "note": "The TV-wall closet door is confirmed by the owner. Its translucent interior is an unscanned estimate inferred from surrounding geometry. Choose revision 003 to hide the estimate. This is separate from the girls bedroom closet and proposed playhouse passage. Dimensions and structure remain unverified.",
+      "note": "Superseded by revision 005 after the owner identified a large walk-in closet. This older shallow envelope was an unscanned assumption. Choose 005 for the larger illustrative estimate or 003 to hide all estimates. The original room geometry is preserved.",
       "geometry": "21,622 triangles",
       "furniture": "18 separate assemblies"
+    },
+    {
+      "id": "room-walkin-005",
+      "number": 5,
+      "phase": "furniture",
+      "title": "Room with walk-in closet estimate",
+      "date": "2026-12-07",
+      "model": "../assets/models/room-walkin-005-r02.glb",
+      "bytes": 1394288,
+      "sha256": "a86f87ce2c6f6ed79b94bf4ea3e8446d98a91488514d944cfe70a5ef2688399d",
+      "heading": "Room with walk-in closet estimate",
+      "tag": "UNSCANNED WALK-IN ESTIMATE / NEEDS SCAN",
+      "description": "Clean room and original furniture with a larger, translucent D01 walk-in closet estimate. The owner believes this unscanned closet is comparable to its neighbor. The existing wall and closed door remain intact.",
+      "note": "Illustrative unscanned walk-in envelope, about 1.45 by 1.66 m, with a 2.13 m visual wall height. These are modeling assumptions, not measured interior or ceiling dimensions. Revision 005 supersedes the shallow estimate in 004. Choose revision 003 to hide the estimate. This is separate from the girls bedroom closet and the possible playhouse passage. Source room and furniture geometry are unchanged. The translucent estimate is inset from existing wall and jamb geometry to avoid overlapping surfaces.",
+      "geometry": "21,622 triangles",
+      "furniture": "18 original separate assemblies; estimate independent"
     }
   ],
   "concepts": "concepts.html"
