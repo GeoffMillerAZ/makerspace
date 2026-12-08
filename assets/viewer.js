@@ -1,67 +1,11 @@
+import { createStage } from './model-stage.js';
 const viewer = document.querySelector('#room-model');
-const loading = document.querySelector('#loading');
-const loadText = document.querySelector('#loading-text');
-const progress = document.querySelector('#load-progress');
 const selector = document.querySelector('#revision');
 const revisionStatus = document.querySelector('#revision-status');
 const localStatus = document.querySelector('#local-status');
 const download = document.querySelector('#download-model');
 let localURL;
-let loadTimer;
-const views = {overview: '-35deg 45deg 110%', top: '0deg 0deg 110%', front: '0deg 90deg 110%', side: '90deg 90deg 110%'};
-
-function setView(name) {
-  viewer.cameraTarget = 'auto auto auto';
-  viewer.cameraOrbit = views[name];
-  viewer.fieldOfView = '35deg';
-  viewer.jumpCameraToGoal?.();
-  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
-}
-function waiting() {
-  clearTimeout(loadTimer);
-  loading.hidden = false;
-  loading.classList.remove('error');
-  loadText.textContent = 'Loading the room model…';
-  progress.hidden = false;
-  progress.value = 0;
-  document.querySelector('#retry-model')?.remove();
-  loadTimer = setTimeout(() => failure('The model is taking longer than expected. You can retry or download the GLB.'), 45000);
-}
-function failure(message = 'The 3D model could not be displayed. Try again or download the GLB to open it in a 3D application.') {
-  clearTimeout(loadTimer);
-  loading.hidden = false;
-  loading.classList.add('error');
-  loadText.textContent = message;
-  progress.hidden = true;
-  if (!document.querySelector('#retry-model')) {
-    const retry = document.createElement('button');
-    retry.id = 'retry-model'; retry.className = 'button secondary'; retry.textContent = 'Retry model';
-    retry.addEventListener('click', () => {
-      const src = viewer.src;
-      viewer.removeAttribute('src');
-      waiting();
-      requestAnimationFrame(() => { viewer.src = src; });
-    });
-    loading.append(retry);
-  }
-}
-viewer.addEventListener('progress', e => { progress.value = e.detail.totalProgress; });
-viewer.addEventListener('load', () => { clearTimeout(loadTimer); loading.hidden = true; setView('overview'); });
-viewer.addEventListener('error', () => failure());
-viewer.addEventListener('camera-change', e => {
-  if (e.detail.source === 'user-interaction') document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-});
-document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-document.querySelector('#reset-view').addEventListener('click', () => setView('overview'));
-const full = document.querySelector('#fullscreen');
-if (!document.fullscreenEnabled) full.hidden = true;
-full.addEventListener('click', async () => {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.querySelector('.viewer-panel').requestFullscreen();
-  } catch { revisionStatus.textContent = 'Full screen is unavailable. Use the view controls to explore the model.'; }
-});
-document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement ? 'Exit full screen' : 'Expand'; });
+const { waiting, setView, dispose } = createStage(viewer, revisionStatus);
 
 function modelURL(path) {
   const url = new URL(path, location.href);
@@ -116,7 +60,7 @@ async function loadRevisions() {
       const active = !published && data.work?.phase === li.dataset.phase;
       li.classList.toggle('active', active);
       const state = data.work?.status === 'blocked' ? 'Paused at a modeling issue' : data.work?.status === 'review' ? 'Model under review' : 'In progress · Model not yet published';
-      li.querySelector('span').textContent = published ? 'Published for review' : active ? state : 'Planned · Not modeled yet';
+      li.querySelector('span').textContent = published ? 'Published for review' : li.dataset.phase === 'capture' ? 'Private reference · Not published' : active ? state : 'Planned · Not modeled yet';
     }
     if (data.work) {
       const message = document.createElement('p');
@@ -166,7 +110,6 @@ document.querySelector('#local-model').addEventListener('change', async e => {
   localStatus.textContent = 'Local file open. Nothing was uploaded.';
   selector.selectedIndex = -1;
 });
-window.addEventListener('pagehide', () => { clearTimeout(loadTimer); if (localURL) URL.revokeObjectURL(localURL); });
+window.addEventListener('pagehide', () => { dispose(); if (localURL) URL.revokeObjectURL(localURL); });
 waiting();
 loadRevisions();
-customElements.whenDefined('model-viewer').then(() => { if (viewer.loaded) { clearTimeout(loadTimer); loading.hidden = true; } });

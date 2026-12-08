@@ -35,5 +35,11 @@
       "geometry": "21,574 triangles",
       "furniture": "18 separate assemblies"
     }
-  ]
+  ],
+  "work": {
+    "phase": "layout",
+    "status": "review",
+    "summary": "Three playhouse studies are being checked for taller-child access, furniture circulation, headroom and CNC assembly. Concept downloads will appear after review.",
+    "updatedAt": "2026-12-08T04:04:30.301232+00:00"
+  }
 }
