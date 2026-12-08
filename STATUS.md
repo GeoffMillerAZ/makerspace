@@ -4,9 +4,9 @@
 
 - Showcase: https://geoffmilleraz.github.io/makerspace/ .
 - Room review: https://geoffmilleraz.github.io/makerspace/playhouse/ .
-- Concept comparison candidate: https://geoffmilleraz.github.io/makerspace/playhouse/concepts.html .
-- Existing live Pages build: `15094b2e0f8bb27575286c8717e61ca6ba91e1d6`.
-  The reviewed concepts and closet revision are staged for publication.
+- Concept comparison: https://geoffmilleraz.github.io/makerspace/playhouse/concepts.html .
+- Live Pages build `f1310fb86fb058dad114f07e2479a9d00c3cf476` is built.
+  Three concept sets, 16 concept GLBs, 20 review PNGs and closet revision 004 are live.
 - Pages uses the `live` branch root with HTTPS. The publisher sends only checked
   `site/` files. No custom hosted CI or automatic model-generation job exists.
 
@@ -68,7 +68,9 @@
   concept/appearance values fell back truthfully. Full-size image links remain available.
 - Public PNG metadata inspected: generated render text has no private paths/location
   strings; EXIF directories contain resolution/color-space/pixel dimensions only.
-- Public release and served-file/browser download readback remain to be completed.
+- Public release verified: all 54 served site files match local SHA256. All three
+  concepts load in live Chrome, and an actual closet-enabled concept download matches
+  its reviewed checksum. The retired original-scan URL still returns HTTP 404.
   Local receipts stay in ignored `evidence/`. Full mobile/browser, no-JS, failure/retry
   and human accessibility coverage is not claimed.
 
