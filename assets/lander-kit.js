@@ -524,11 +524,13 @@ function presentStock(data) {
     });
     const body = byId('kit-phase-stock-items');
     body.replaceChildren();
-    byId('kit-phase-stock-summary').textContent =
-      step.service ? `Parts moved for service (${parts.length})`
+    const partSummary = step.service ? `Parts moved for service (${parts.length})`
         : step.inspection ? `Clearance checks (${parts.length})`
-        : removed.length ? `Temporary parts removed in this phase (${removed.length})`
         : `${['dryfit','panel-pair'].includes(step.bench) ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
+    const removalSummary = removed.length ? `Temporary parts removed (${removed.length})` : '';
+    byId('kit-phase-stock-summary').textContent = parts.length || !removed.length
+      ? [partSummary,removalSummary].filter(Boolean).join(' · ')
+      : removalSummary;
     for (const part of removed) {
       const li = document.createElement('li');
       li.textContent = `${part.id} · ${part.name}`;
