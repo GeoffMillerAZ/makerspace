@@ -220,6 +220,17 @@ function placementOffset(waypoints,progress) {
   return a.offset.clone().lerp(b.offset,t);
 }
 
+function applyPlacement(object, route, progress, turn) {
+  const [a,b,t] = placementSegment(route,progress);
+  if (turn) {
+    const {pivot,axis} = turn;
+    const rotation = new Quaternion().setFromAxisAngle(axis,a.angle+(b.angle-a.angle)*t);
+    object.position.sub(pivot).applyQuaternion(rotation).add(pivot);
+    object.quaternion.premultiply(rotation);
+  }
+  object.position.add(a.offset.clone().lerp(b.offset,t));
+}
+
 function serviceParts(service) {
   return service.parts ?? [service.part];
 }
@@ -305,29 +316,35 @@ function prepare(gltf,data) {
       const waypoints = entry.part.module === 'crown-lid'
         ? data.crownApproach : step.panelApproach ?? step.roofApproach;
       const route = waypoints
-        ? waypoints.map(point=>({at:point.at,offset:point.offsetMm.map(mm=>mm/1000)}))
+        ? waypoints.map(point=>({at:point.at,offset:point.offsetMm.map(mm=>mm/1000),
+                                angle:(point.pitchDeg ?? 0)*Math.PI/180}))
         : [{at:0,offset:approach},{at:100,offset:[0,0,0]}];
-      entry.approach = route.map(({at,offset})=>({
-        at,offset:toLocal(entry.object.parent,new Vector3(...offset))
+      entry.approach = route.map(({at,offset,angle})=>({
+        at,angle,offset:toLocal(entry.object.parent,new Vector3(...offset))
       }));
+      const turnAbout = (pivot, axis) => {
+        const parent = entry.object.parent;
+        const worldPivot = assembly.getWorldPosition(new Vector3())
+          .add(new Vector3(...pivot.map(mm=>mm/1000)));
+        const handedness = Math.sign(parent.matrixWorld.determinant());
+        return {pivot:parent.worldToLocal(worldPivot),
+                axis:toLocal(parent,axis).normalize().multiplyScalar(handedness)};
+      };
+      if (step.placementPivotMm) {
+        entry.placementTurn = turnAbout(step.placementPivotMm,new Vector3(1,0,0));
+      }
       const serviceStep = serviceSteps.get(entry.part.id);
       if (serviceStep) {
         entry.serviceRoute = serviceStep.panelApproach.map(({at,offsetMm,yawDeg=0})=>({
           at,offset:toLocal(entry.object.parent,new Vector3(...offsetMm.map(mm=>mm/1000))),
-          yaw:yawDeg*Math.PI/180
+          angle:yawDeg*Math.PI/180
         }));
         if (serviceStep.service.pivotMm) {
           // Portable exports remove the assembly translation and retain its reflection.
-          const worldPivot = assembly.getWorldPosition(new Vector3())
-            .add(new Vector3(...serviceStep.service.pivotMm.map(mm=>mm/1000)));
-          const handedness = Math.sign(entry.object.parent.matrixWorld.determinant());
-          entry.turn = {
-            pivot:entry.object.parent.worldToLocal(worldPivot),
-            axis:toLocal(entry.object.parent,new Vector3(0,1,0)).normalize().multiplyScalar(handedness),
-            orientation:entry.object.quaternion.clone()
-          };
+          entry.turn = turnAbout(serviceStep.service.pivotMm,new Vector3(0,1,0));
         }
       }
+      if (entry.turn || entry.placementTurn) entry.orientation = entry.object.quaternion.clone();
       if (entry.part.latchCover) {
         entry.coverService = toLocal(entry.object.parent,new Vector3(entry.part.latchCover.serviceMm/1000,0,0));
       }
@@ -383,7 +400,10 @@ function prepare(gltf,data) {
         && (!isolateCrown || ['crown-lid','crown-seats','crown-bolts'].includes(part.module));
       if (object.visible) lastVisible.push(object);
       object.position.copy(origin);
-      if (entry.turn) object.quaternion.copy(entry.turn.orientation);
+      if (entry.orientation) object.quaternion.copy(entry.orientation);
+      if (service?.staged?.parts.includes(part.id)) {
+        object.position.add(toLocal(object.parent,new Vector3(...service.staged.offsetMm.map(mm=>mm/1000))));
+      }
       const currentPart = active === (bench ? part.bench : part.phase);
       if (highlightNew?.checked && object.visible && currentPart && !drawerView && !bearingOnly && !transferOnly) {
         object.traverse(mesh => {
@@ -403,18 +423,11 @@ function prepare(gltf,data) {
       const amount = drawerView || transferOnly || pieces && (!bench || separateBenchParts) && !currentPart ? 0 : fraction;
       object.position.addScaledVector(pieces ? entry.pieces : entry.group,amount);
       if (service && serviceParts(service).includes(part.id)) {
-        const [a,b,t] = placementSegment(entry.serviceRoute,Number(placeProgress.value));
-        if (entry.turn) {
-          const {pivot,axis} = entry.turn;
-          const rotation = new Quaternion().setFromAxisAngle(axis,a.yaw+(b.yaw-a.yaw)*t);
-          object.position.sub(pivot).applyQuaternion(rotation).add(pivot);
-          object.quaternion.premultiply(rotation);
-        }
-        object.position.add(a.offset.clone().lerp(b.offset,t));
+        applyPlacement(object,entry.serviceRoute,Number(placeProgress.value),entry.turn);
       } else if (!drawerView && coverFit && entry.coverService) {
         object.position.addScaledVector(entry.coverService,1-Number(placeProgress.value)/100);
       } else if (!bench && !drawerView && phases[active-1].placement && part.phase === active) {
-        object.position.add(placementOffset(entry.approach,Number(placeProgress.value)));
+        applyPlacement(object,entry.approach,Number(placeProgress.value),entry.placementTurn);
       }
       const inPlacement = phases[active-1].placement && active === part.phase && Number(placeProgress.value) < 100;
       if (!inPlacement && part.drawer === drawer && (drawerView || ['dryfit','keeper-fit'].includes(bench) || (!bench && active >= part.phase))) {
@@ -459,6 +472,18 @@ function prepare(gltf,data) {
           const progress = Number(placeProgress.value)/100;
           bounds.union(current.clone().translate(travel.clone().multiplyScalar(progress)));
           bounds.union(current.clone().translate(travel.multiplyScalar(progress-1)));
+        } else if (entry.placementTurn && currentStep.placement) {
+          const object = entry.object;
+          const position = object.position.clone();
+          const orientation = object.quaternion.clone();
+          for (const point of entry.approach) {
+            object.position.copy(entry.origin);
+            object.quaternion.copy(entry.orientation);
+            applyPlacement(object,entry.approach,point.at,entry.placementTurn);
+            bounds.union(new Box3().setFromObject(object));
+          }
+          object.position.copy(position);
+          object.quaternion.copy(orientation);
         } else if (phases[step-1].placement) {
           const parent = entry.object.parent;
           const route = service ? entry.serviceRoute : entry.approach;
@@ -821,7 +846,7 @@ function updatePhase(selected = '', mode = 'assembly') {
   const number = Number(phase.value);
   const step = phases[number-1];
   cancelAnimationFrame(placementFrame);
-  if (step.service?.parts && mode === 'assembly') spread.value = '0';
+  if ((step.service?.parts || step.placementPivotMm) && mode === 'assembly') spread.value = '0';
   placeProgress.value = step.service ? '0' : '100';
   const showCrownApproach = mode === 'assembly' && step.key === 'crown-fit';
   const showRoofApproach = mode === 'assembly' && Boolean(step.roofApproach);
