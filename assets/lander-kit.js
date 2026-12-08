@@ -588,24 +588,47 @@ function presentStock(data, query) {
   const lengths = new Map();
   for (const {length} of cuts) lengths.set(length,(lengths.get(length) ?? 0)+1);
   byId('kit-lumber-summary').textContent = `${[...lengths].map(([length,count]) => `${count} cuts at ${units(length)}`).join(' · ')} from ${data.boards.length} nominal 8 ft boards for the frame, rail and trim.`;
+  const budgetBreakdown = byId('kit-budget-breakdown');
   if (seamRailBoards.length) {
-    byId('kit-lumber-summary').textContent += ` Seam rails add ${seamRailBoards.length} nominal 8 ft 4×4s, priced separately from the subtotal.`;
+    const qualifier = budgetBreakdown ? '.' : ', priced separately from the subtotal.';
+    byId('kit-lumber-summary').textContent += ` Seam rails add ${seamRailBoards.length} nominal 8 ft 4×4s${qualifier}`;
   }
   for (const [i,board] of data.boards.entries()) {
     row(byId('kit-boards'),[`Board ${i+1}`,board.map(c => `${c.id} (${c.part}) · ${units(c.length)}`).join(', '),
       units(width-24-board.reduce((sum,c) => sum+c.length+4,0))]);
   }
   const inputs = ['kit-price-heavy','kit-price-light','kit-price-stud'].map(byId);
+  const additions = budgetBreakdown ? [
+    {input:byId('kit-price-rail'), quantity:seamRailBoards.length, label:'4×4 boards'},
+    {input:byId('kit-price-slide'), quantity:data.drawers.length, label:'slide pairs'},
+    {input:byId('kit-price-latch'), quantity:data.drawers.length, label:'latch assemblies'},
+  ] : [];
+  const currency = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+  const result = byId('kit-cost');
   function price() {
     const counts = ['threeQuarter','half'].map(kind => plan().filter(s => s.stock === kind).length);
     counts.push(data.boards.length);
-    const values = inputs.map(input => input.valueAsNumber);
-    const total = counts.reduce((sum,n,i) => sum+n*values[i],0);
-    byId('kit-cost').textContent = inputs.every(input => input.validity.valid) && Number.isFinite(total)
-      ? `${new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(total)} wood subtotal (${modeName()}) · ${counts[0]} heavy sheets, ${counts[1]} light sheets, ${counts[2]} boards`
-      : 'Enter a valid unit price for every material.';
+    const base = counts.reduce((sum,n,i) => sum+n*inputs[i].valueAsNumber,0);
+    if (inputs.some(input => !input.validity.valid) || !Number.isFinite(base) ||
+        additions.some(({input}) => !input.validity.valid)) {
+      result.textContent = 'Enter valid unit prices to calculate the subtotal.';
+      if (budgetBreakdown) budgetBreakdown.textContent = '';
+      return;
+    }
+    if (!budgetBreakdown) {
+      result.textContent = `${currency.format(base)} wood subtotal (${modeName()}) · ${counts[0]} heavy sheets, ${counts[1]} light sheets, ${counts[2]} boards`;
+      return;
+    }
+    const [rail,slides,latches] = additions.map(({input,quantity}) => quantity * (input.valueAsNumber || 0));
+    const missing = additions.filter(({input,quantity}) => quantity > 0 && input.value === '')
+      .map(({label,quantity}) => `${quantity} ${label}`);
+    const wood = base + rail;
+    const hardware = slides + latches;
+    budgetBreakdown.textContent = `Priced wood ${currency.format(wood)} · Priced drawer hardware ${currency.format(hardware)}` +
+      (missing.length ? ` · Awaiting prices for ${missing.join(', ')}` : '');
+    result.textContent = `${currency.format(wood+hardware)} priced subtotal (${modeName()})`;
   }
-  for (const input of inputs) input.addEventListener('input',price);
+  for (const input of [...inputs,...additions.map(item => item.input)]) input.addEventListener('input',price);
   layoutMode.addEventListener('change',() => {
     rotationReview.hidden = layoutMode.value !== 'rotate' || !rotated.length;
     listSheets();

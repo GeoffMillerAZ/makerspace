@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lander-kit.css?v=drawer-latch-cover-018">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
-<script type="module" src="../assets/lander-kit.js?v=lower-frame-cockpit-033"></script>
+<script type="module" src="../assets/lander-kit.js?v=lower-frame-budget-033"></script>
 </head>
 <body id="kit-page" data-kit="lander-lower-frame-033.json">
 <a class="skip" href="#main">Skip to build review</a>
@@ -136,16 +136,25 @@
 <div class="kit-table"><table><caption>Blanks on selected sheet</caption><thead><tr><th scope="col">Blank</th><th scope="col">Model part</th><th scope="col">Rough size</th><th id="kit-finish-heading" scope="col" hidden>Finish reference</th></tr></thead><tbody id="kit-panels"></tbody></table></div>
 </section>
 <section class="kit-section" aria-labelledby="lumber-heading">
-<h2 id="lumber-heading">2×4 stock and materials estimate</h2>
+<h2 id="lumber-heading">Lumber and materials estimate</h2>
 <p id="kit-lumber-summary"></p>
 <div class="kit-table"><table><caption>Provisional 2×4 cuts by 8 ft board</caption><thead><tr><th scope="col">Board</th><th scope="col">Cuts</th><th scope="col">Offcut after trim and kerf</th></tr></thead><tbody id="kit-boards"></tbody></table></div>
 <div class="kit-prices">
 <label for="kit-price-heavy">¾ in plywood per sheet ($)<input id="kit-price-heavy" type="number" min="0" max="9999" step="0.01" value="50"></label>
 <label for="kit-price-light">½ in plywood per sheet ($)<input id="kit-price-light" type="number" min="0" max="9999" step="0.01" value="36"></label>
 <label for="kit-price-stud">8 ft 2×4 per board ($)<input id="kit-price-stud" type="number" min="0" max="9999" step="0.01" value="4"></label>
+
+<label for="kit-price-rail">8 ft 4×4 per board ($)<input id="kit-price-rail" type="number" min="0" max="9999" step="0.01"></label>
 </div>
+<h3>Candidate drawer hardware</h3>
+<div class="kit-prices">
+<label for="kit-price-slide">Slide pair ($)<input id="kit-price-slide" type="number" min="0" max="9999" step="0.01" value="9.65"></label>
+<label for="kit-price-latch">Latch assembly ($)<input id="kit-price-latch" type="number" min="0" max="9999" step="0.01" value="20.12"></label>
+</div>
+<p id="kit-priced-coverage">3 rail boards, 11 slide pairs and 11 latch assemblies.</p>
+<p id="kit-budget-breakdown"></p>
 <p><strong id="kit-cost" aria-live="polite"></strong></p>
-<p>Editable budget inputs in USD. The selected orientation controls the sheet count. Subtotal covers the listed blanks and 2×4 boards. Price the engineered front header separately. Final beams, bracing, connectors, protection, glazing, cushions, finish, electronics, tax, waste replacements and held items are outside this subtotal. <a href="https://www.sawready.com/guides/stock-lengths-home-depot">Plywood pricing reference</a>.</p>
+<p>Edit the USD unit prices to compare quotes. Leave a 4×4 or hardware price blank to omit that category. Plywood and 2×4 prices are planning allowances. The slide and latch defaults use retail examples. Price the approved 4×4 grade locally. Header and beam stock, bracing, other hardware, floor protection, glazing, cushions, finish, electronics, tax and shipping are excluded. <a href="https://www.ircabinetsupply.com/collections/drawer-slides/products/accuride-2132-c20-side-mount-drawer-slide-20-zinc-c2132-c20">Slide price reference</a> · <a href="https://www.thetwistergroup.com/southco-flush-pull-latch-Tw-M1-63%20R24232">Latch price reference</a>.</p>
 <details><summary id="kit-held-summary">Items still to detail</summary><ul id="kit-held"></ul></details>
 </section>
 </main>
