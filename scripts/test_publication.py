@@ -3,8 +3,10 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import struct
 import tempfile
 import unittest
+from check import glb_info
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,6 +37,20 @@ class PublicationChecks(unittest.TestCase):
         with model.open('ab') as f:
             f.write(b'changed')
         self.run_check(False)
+
+    def test_empty_advertised_scene_refused(self):
+        model = self.root / 'site/assets/models/room-scan-001.glb'
+        raw = model.read_bytes()
+        size = struct.unpack_from('<I', raw, 12)[0]
+        doc = json.loads(raw[20:20 + size])
+        doc['scenes'].append({'name': 'Empty proposal fixture', 'nodes': []})
+        chunk = json.dumps(doc).encode()
+        chunk += b' ' * (-len(chunk) % 4)
+        remainder = raw[20 + size:]
+        model.write_bytes(struct.pack('<4sIIII', b'glTF', 2, 20 + len(chunk) + len(remainder),
+                                      len(chunk), 0x4E4F534A) + chunk + remainder)
+        with self.assertRaisesRegex(AssertionError, 'Empty model scene'):
+            glb_info(model)
 
     def test_root_relative_link_refused(self):
         p = self.root / 'site/index.html'

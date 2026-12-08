@@ -25,6 +25,17 @@ def glb_info(path):
         assert not resource.get('uri') or resource['uri'].startswith('data:'), 'External GLB resource'
     # Public models deliberately carry geometry/materials only, not camera/location metadata.
     assert not doc.get('cameras'), 'Camera metadata is not approved for the public tree'
+    nodes = doc.get('nodes', [])
+    assert doc.get('scenes'), 'Model has no scene'
+    for scene in doc['scenes']:
+        pending, seen = list(scene.get('nodes', [])), set()
+        while pending:
+            index = pending.pop()
+            assert type(index) is int and 0 <= index < len(nodes), 'Invalid scene node'
+            if index not in seen:
+                seen.add(index)
+                pending.extend(nodes[index].get('children', []))
+        assert any('mesh' in nodes[index] for index in seen), 'Empty model scene'
     triangles = sum(doc['accessors'][p['indices']]['count'] // 3
                     for m in doc.get('meshes', []) for p in m['primitives']
                     if p.get('mode', 4) == 4 and 'indices' in p)
