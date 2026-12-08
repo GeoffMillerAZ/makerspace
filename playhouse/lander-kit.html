@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunar Lander build review · Makerspace</title>
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/lander-kit.css?v=sheet-orientation">
+<link rel="stylesheet" href="../assets/lander-kit.css?v=phase-stock">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
-<script type="module" src="../assets/lander-kit.js?v=assembly-export"></script>
+<script type="module" src="../assets/lander-kit.js?v=phase-stock"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to build review</a>
@@ -63,6 +63,11 @@
 <label for="kit-part">Inspect a model part</label>
 <select id="kit-part" disabled><option value="">All visible parts</option></select>
 <p id="kit-part-note" class="quiet"></p>
+<details id="kit-phase-stock" class="kit-phase-stock" hidden>
+<summary id="kit-phase-stock-summary">Parts in this phase</summary>
+<p class="quiet">Select a part to inspect it or open its rough blank on the selected layout. Bench and installation steps reuse the same part IDs. Open hardware and fit decisions are shown beside the part.</p>
+<ul id="kit-phase-stock-items"></ul>
+</details>
 <h2>Using the wall-side space</h2>
 <p><a href="lander-setout.html">Mark and measure the model footprint in the room</a></p>
 <p>The habitat cabinet has its own back and returns that can be assembled before it goes against the wall. The revised cabin facets and extended floor use the depth behind the old shell. The cabinet back has a baseboard relief and a nominal 10 mm fitting gap to the modeled wall. Actual trim, spacers and wall ties depend on a field survey.</p>
@@ -98,6 +103,7 @@
 <label for="kit-paint"><input id="kit-paint" type="checkbox" disabled> Paint colors</label>
 </div>
 <p id="kit-finish-help" hidden>Swatches are model finish references. Confirm paint samples and neutral internal faces before finishing.</p>
+<p id="kit-blank-selected" class="quiet" role="status"></p>
 <div id="kit-nest"></div>
 <div class="kit-table"><table><caption>Blanks on selected sheet</caption><thead><tr><th scope="col">Blank</th><th scope="col">Model part</th><th scope="col">Rough size</th><th id="kit-finish-heading" scope="col" hidden>Finish reference</th></tr></thead><tbody id="kit-panels"></tbody></table></div>
 </section>

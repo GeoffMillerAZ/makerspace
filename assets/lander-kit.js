@@ -33,6 +33,7 @@ let updateModel;
 let updateAisle;
 let resetView;
 let focusPart;
+let renderPhaseStock;
 const abort = new AbortController();
 
 function benchIncludes(part,mode,active) {
@@ -183,13 +184,22 @@ function row(tbody, columns) {
     if (typeof content === 'string') cell.textContent = content;
     else cell.append(content);
   }
+  return tr;
 }
-function selectablePart(part) {
+function selectablePart(part,stayInPhase = false) {
   const button = document.createElement('button');
   button.className = 'view-button';
   button.textContent = `${part.id} · ${part.name.split(' | ').at(-1)}`;
   button.disabled = !model;
   button.addEventListener('click', () => {
+    if (stayInPhase) {
+      inspectPart.value = part.id;
+      updateSelection();
+      focusPart(part.id);
+      byId('assembly-heading').scrollIntoView({block:'start'});
+      inspectPart.focus({preventScroll:true});
+      return;
+    }
     if (part.drawer) drawerPicker.value = String(part.drawer);
     else if (part.case > 1) drawerPicker.value = String(drawers.find(item => item.case === part.case).id);
     phase.value = String(part.bench ?? Math.max(Number(phase.value),part.phase));
@@ -241,17 +251,41 @@ function presentStock(data) {
   const offcut = byId('kit-offcut');
   const oldCount = data.shelfBaseline.reduce((sum,row) => sum+row.count,0);
   const plan = () => layoutMode.value === 'locked' ? data.grainSheets : data.sheets;
+  const stockByPart = new Map();
+  let selectedBlank;
+  const cutsByPart = new Map();
+  for (const [i,board] of data.boards.entries()) {
+    for (const cut of board) {
+      if (!cutsByPart.has(cut.part)) cutsByPart.set(cut.part,[]);
+      cutsByPart.get(cut.part).push(`${cut.id} · board ${i+1} · ${cut.length} mm`);
+    }
+  }
+  const reasons = new Map();
+  for (const {part,reason} of data.held) {
+    if (!reasons.has(part)) reasons.set(part,[]);
+    reasons.get(part).push(reason);
+  }
   const modeName = () => layoutMode.value === 'locked' ? 'rotation locked' : 'rotation allowed';
   function listSheets() {
     const selected = Math.max(0,sheet.selectedIndex);
     sheet.replaceChildren(...plan().map((item,i) => new Option(`Sheet ${i+1} · ${stockNames[item.stock]}`,i)));
-    sheet.selectedIndex = Math.min(selected,sheet.length-1);
+    stockByPart.clear();
+    for (const [index,item] of plan().entries()) {
+      for (const blank of item.panels) {
+        if (!stockByPart.has(blank.part)) stockByPart.set(blank.part,[]);
+        stockByPart.get(blank.part).push({blank,index});
+      }
+    }
+    const same = plan().findIndex(item=>item.panels.some(p=>p.id===selectedBlank));
+    sheet.selectedIndex = same >= 0 ? same : Math.min(selected,sheet.length-1);
   }
   byId('kit-packing').textContent =
     `${data.grainSheets.length} sheets with blank long directions aligned, ${data.sheets.length} if 90° rotation is allowed, versus ${oldCount} with the same blanks packed in rows. Verify each part’s intended grain and face before fabrication.`;
   listSheets();
   function renderSheet() {
     const item = plan()[Number(sheet.value)];
+    if (!item.panels.some(p=>p.id===selectedBlank)) selectedBlank = undefined;
+    byId('kit-blank-selected').textContent = selectedBlank ? `Highlighted blank ${selectedBlank}.` : '';
     byId('kit-finish-help').hidden = !paint.checked;
     byId('kit-finish-heading').hidden = !paint.checked;
     byId('kit-sheet-count').value = `Sheet ${Number(sheet.value)+1} of ${plan().length}`;
@@ -277,6 +311,7 @@ function presentStock(data) {
       const title = svgElement('title',{});
       title.textContent = `${p.id} ${p.part} · ${p.w} × ${p.h} mm${paint.checked ? ' · ' + finishes.map(f => f.name).join(', ') : ''}`;
       rect.append(title);
+      if(p.id===selectedBlank) rect.classList.add('kit-highlighted-blank');
       svg.append(rect);
       if (p.outline?.length > 2) {
         const points = p.outline.map(([x,y]) => `${p.x+3+x},${p.y+3+y}`).join(' ');
@@ -289,10 +324,66 @@ function presentStock(data) {
       }
       const columns = [p.id,selectablePart(byPart.get(p.part)),`${p.w} × ${p.h} mm${p.split?' · split allowance':''}${p.rotated?' · rotated 90°':''}`];
       if (paint.checked) columns.push(finishCell(finishes));
-      row(table,columns);
+      const tr = row(table,columns);
+      if (p.id===selectedBlank) tr.classList.add('kit-highlighted-row');
     }
     byId('kit-nest').replaceChildren(svg);
   }
+  function jumpToBlank(blank,index) {
+    selectedBlank = blank.id;
+    sheet.selectedIndex = index;
+    renderSheet();
+    byId('plywood-heading').scrollIntoView({block:'start'});
+    sheet.focus({preventScroll:true});
+  }
+  renderPhaseStock = () => {
+    const index = Number(phase.value);
+    const step = phases[index-1];
+    const cabinet = drawers.find(item=>item.id===Number(drawerPicker.value))?.case;
+    const parts = allParts.filter(part => {
+      if (part.name.includes('isolation pad')) return false;
+      if (step.bench === 'dryfit') return part.drawer===Number(drawerPicker.value) ||
+        part.module==='tall' && part.case===cabinet && part.bench!==undefined;
+      if (step.bench) return part.bench===index && benchIncludes(part,step.bench,index);
+      return part.phase===index;
+    });
+    const body = byId('kit-phase-stock-items');
+    body.replaceChildren();
+    byId('kit-phase-stock-summary').textContent =
+      `${step.bench === 'dryfit' ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
+    for (const part of parts) {
+      const li = document.createElement('li');
+      li.append(selectablePart(part,true));
+      const blanks = stockByPart.get(part.id) ?? [];
+      if(blanks.length){
+        const links = document.createElement('div');
+        links.className = 'kit-phase-blanks';
+        for (const {blank,index} of blanks) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'view-button';
+          button.textContent = `Sheet ${index+1} · ${blank.id}`;
+          button.addEventListener('click',()=>jumpToBlank(blank,index));
+          links.append(button);
+        }
+        li.append(links);
+      }
+      const timber = cutsByPart.get(part.id) ?? [];
+      for (const note of [...timber,...(reasons.get(part.id) ?? [])]) {
+        const line = document.createElement('p');
+        line.className = 'quiet';
+        line.textContent = note;
+        li.append(line);
+      }
+      if (!blanks.length && !timber.length && !reasons.has(part.id)) {
+        const line = document.createElement('p');
+        line.className = 'quiet';
+        line.textContent = 'No separate stock blank listed.';
+        li.append(line);
+      }
+      body.append(li);
+    }
+  };
   const syncSheets = stepper(sheet,'kit-prev-sheet','kit-next-sheet',renderSheet);
   sheet.disabled = false;
   paint.disabled = false;
@@ -325,6 +416,7 @@ function presentStock(data) {
     listSheets();
     renderSheet();
     price();
+    renderPhaseStock();
   });
   price();
   byId('kit-held-summary').textContent = `Items still to detail (${data.held.length})`;
@@ -368,6 +460,8 @@ function updatePhase(selected = '', mode = 'assembly') {
   syncPhases();
 
   updateSelection();
+  byId('kit-phase-stock').hidden = mode !== 'assembly';
+  if (mode==='assembly') renderPhaseStock?.();
   if (!selected) resetView?.();
 }
 function updateSelection() {
@@ -512,6 +606,7 @@ async function start() {
       phase.value = String(stairReadyPhase);
       updatePhase();
       storage.setAttribute('aria-pressed','true');
+      byId('kit-phase-stock').hidden = true;
       room.checked = false;
       drawerTravel.value = '100';
       byId('kit-aisle').open = true;
