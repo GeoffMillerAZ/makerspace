@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="487mm" height="1258mm" viewBox="0 0 487 1258">
+<title>L207 candidate attachment axes, engraving reference in millimetres</title>
+<desc>Front at the top and left edge at zero. Outline is a reference. Crosshairs are samples pending engineering review.</desc>
+<polygon id="cassette-outline" points="0,1258 487,1258 487,0 0,0" fill="none" stroke="#546053" stroke-width="0.35"/>
+<g id="engraving-marks" fill="none" stroke-width="0.45">
+<path id="DM10" d="M11 1043h8m-4 -4v8" stroke="#e1a238"/>
+<path id="DM11" d="M11 648h8m-4 -4v8" stroke="#e1a238"/>
+<path id="DM12" d="M11 228h8m-4 -4v8" stroke="#e1a238"/>
+<path id="DM13" d="M468 1043h8m-4 -4v8" stroke="#e1a238"/>
+<path id="DM14" d="M468 648h8m-4 -4v8" stroke="#e1a238"/>
+<path id="DM15" d="M468 228h8m-4 -4v8" stroke="#e1a238"/>
+<path id="DM29" d="M122.6 159h8m-4 -4v8" stroke="#346b83"/>
+<path id="DM30" d="M122.6 1113h8m-4 -4v8" stroke="#437554"/>
+<path id="DM31" d="M356.4 159h8m-4 -4v8" stroke="#346b83"/>
+<path id="DM32" d="M356.4 1113h8m-4 -4v8" stroke="#437554"/>
+</g>
+</svg>
