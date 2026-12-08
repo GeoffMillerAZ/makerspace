@@ -82,13 +82,18 @@ function addOptions(assembly, entries, parts, pods) {
   }
   const finishes = new Map();
   for (const part of parts) {
-    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.deckOpening && !part.seat && !part.rib && !part.hardware && !part.bracket) continue;
+    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.deckOpening && !part.seat && !part.rib && !part.hardware && !part.bracket && !part.bored) continue;
     const color = part.finishes[0].hex;
     if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
     const material = finishes.get(color);
     module(part.id, group => {
       if (part.box) {
         box(group,material,part.box.size.map(mm => mm/1000),part.box.center.map(mm => mm/1000));
+      } else if (part.bored) {
+        const {outlineMm,thicknessMm,bores,frontMm} = part.bored;
+        const mesh = new Mesh(extrudedProfile(outlineMm,thicknessMm,bores),material);
+        mesh.position.z = -frontMm/1000;
+        group.add(mesh);
       } else if (part.lid || part.deckOpening) {
         const {outlineMm,lowerMm,thicknessMm,bores,pocketMm} = part.lid ?? part.deckOpening;
         const mesh = new Mesh(extrudedProfile(outlineMm,thicknessMm,bores,pocketMm),material);
@@ -134,17 +139,21 @@ function addOptions(assembly, entries, parts, pods) {
         geometry.computeVertexNormals();
         group.add(new Mesh(geometry,material));
       } else if (part.hardware) {
-        const {centerMm:[x,z],sectionsMm} = part.hardware;
+        const {centerMm:[x,z],sectionsMm,axis} = part.hardware;
         for (const [bottom,top,diameter,bore] of sectionsMm) {
-          const segments = diameter === 11 ? 6 : 48;
+          const segments = !bore && (diameter === 11 || diameter === 22) ? 6 : 48;
           const points = Array.from({length:segments},(_,i) => {
             const angle = i*2*Math.PI/segments;
             return [diameter*Math.cos(angle)/2,diameter*Math.sin(angle)/2];
           });
           const holes = bore ? [{center:[0,0],diameterMm:bore}] : [];
           const mesh = new Mesh(extrudedProfile(points,top-bottom,holes),material);
-          mesh.rotation.x = -Math.PI/2;
-          mesh.position.set(x/1000,bottom/1000,-z/1000);
+          if (axis === 'z') {
+            mesh.position.set(x/1000,z/1000,-top/1000);
+          } else {
+            mesh.rotation.x = -Math.PI/2;
+            mesh.position.set(x/1000,bottom/1000,-z/1000);
+          }
           group.add(mesh);
         }
       } else if (part.pod) {
@@ -235,7 +244,7 @@ export function buildLanderGeometry(gltf,data) {
     if (part.node === undefined) continue;
     const object = nodes.get(part.node);
     if (!object) throw new Error('Assembly part missing');
-    if (part.lid || part.deckOpening) {
+    if (part.lid || part.deckOpening || part.bored) {
       object.visible = false;
       continue;
     }

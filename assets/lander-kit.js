@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=side-roof-014';
+import {buildLanderGeometry} from './lander-geometry.js?v=wall-tie-access-015';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -142,6 +142,8 @@ function prepare(gltf,data) {
       const approach = entry.part.rib ? entry.part.rib.approachMm.map(mm=>mm/1000)
         : ['rear-roof-posts','rear-roof-caps','side-roof-brackets'].includes(entry.part.module) ? [0,.065,0]
         : entry.part.module === 'crown-bolts' ? [0,-.046,0]
+        : entry.part.module === 'wall-blocks' ? [0,0,.065]
+        : entry.part.module === 'wall-bolts' ? [0,0,.185]
         : drawer ? [-drawer.serviceTravelMm/1000,0,0]
         : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
       const route = entry.part.module === 'crown-lid'
@@ -553,7 +555,7 @@ function updatePhase(selected = '', mode = 'assembly') {
   byId('kit-phase-note').textContent = mode === 'transfer'
     ? `The fixed returns are about ${transferEvidence.openingMm} mm apart. A ${transferEvidence.diameterMm} mm crouch proxy along the marked route leaves about ${transferEvidence.marginMm} mm minimum radial clearance to modeled parts. Compare footprints at the landing, returns and seat approach. Check the full motion, footwear, landing and guards with a physical mockup.`
     : mode === 'bearing'
-    ? `The six paired uprights meet the runners and beams in the model. The blue spacer envelopes span the wall-to-beam gap. Their connections need engineering. Gold parts show three added deck-seam support envelopes. The deck edges still project ${bearingEvidence.frontEdgeProjectionMm} mm in front of the front beam and ${bearingEvidence.rearEdgeProjectionMm} mm behind the rear beam. Moving the middle pair and beam splice ${bearingEvidence.centerShiftMm} mm reduces the longest clear span from ${bearingEvidence.previousClearSpanMm} to ${bearingEvidence.longestClearBeamSpanMm} mm. Member sizing, edge support and connections need engineering.`
+    ? `The six paired uprights meet the runners and beams in the model. The blue blocks bridge the wall-to-beam gap. The model includes receiver plates and bolts that release from inside the habitat. Wall anchors and beam bores need engineering. Gold parts show three added deck-seam support envelopes. The deck edges still project ${bearingEvidence.frontEdgeProjectionMm} mm in front of the front beam and ${bearingEvidence.rearEdgeProjectionMm} mm behind the rear beam. Moving the middle pair and beam splice ${bearingEvidence.centerShiftMm} mm reduces the longest clear span from ${bearingEvidence.previousClearSpanMm} to ${bearingEvidence.longestClearBeamSpanMm} mm. Member sizing, edge support and connections need engineering.`
     : `${step.name}. ${step.note}`;
   syncPhases();
 
