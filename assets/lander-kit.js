@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=crown-seats-010';
+import {buildLanderGeometry} from './lander-geometry.js?v=crown-retention-011';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -26,6 +26,7 @@ const podPicker = byId('kit-pod-side');
 const drawerTravel = byId('kit-drawer-travel');
 const playPlacement = byId('kit-play-placement');
 const placeProgress = byId('kit-placement');
+const crownDetail = byId('kit-crown-detail');
 let stairReadyPhase;
 let drawers = [];
 let placementFrame = 0;
@@ -131,6 +132,7 @@ function prepare(gltf,data) {
       entry.group = toLocal(entry.object.parent,outward);
       const drawer = data.drawers.find(item => item.id === entry.part.drawer);
       const approach = entry.part.module === 'crown-lid' ? [0,crownLift,0]
+        : entry.part.module === 'crown-bolts' ? [0,-.046,0]
         : drawer ? [-drawer.serviceTravelMm/1000,0,0]
         : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
       entry.approach = toLocal(entry.object.parent,new Vector3(...approach));
@@ -159,13 +161,16 @@ function prepare(gltf,data) {
     }
     const drawer = Number(drawerPicker.value);
     const travel = Number(drawerTravel.value)/100;
+    const isolateCrown = !drawerView && !transferOnly && !bearingOnly &&
+      phases[active-1].key === 'crown-bolts' && crownDetail.checked && !inspectPart.value;
     for (const object of context) object.visible = room.checked && (!bench || drawerView);
     lastVisible = [];
     for (const entry of objects) {
       const {object,part,origin} = entry;
       const available = transferOnly ? isTransfer(part) : bearingOnly ? isBearing(part) : drawerView ? isStair(part) :
         (bench ? benchIncludes(part,bench,active) : part.phase <= active);
-      object.visible = available && (!inspectPart.value || part.id === inspectPart.value);
+      object.visible = available && (!inspectPart.value || part.id === inspectPart.value)
+        && (!isolateCrown || ['crown-lid','crown-seats','crown-bolts'].includes(part.module));
       if (object.visible) lastVisible.push(object);
       object.position.copy(origin);
       const amount = drawerView || transferOnly ? 0 : pieces && !bench && active !== part.phase ? 0 : fraction;
@@ -218,7 +223,8 @@ function prepare(gltf,data) {
     }
     if (bounds.isEmpty()) return;
     const aspect = stage.clientWidth / Math.max(1,stage.clientHeight);
-    const minimum = id?.match(/^K(0[3-9]|10)$/) ? .24 : phases[step-1].bench === 'pods' ? .55 : 1.1;
+    const inspected = allParts.find(part=>part.id === id);
+    const minimum = inspected?.seat || inspected?.hardware ? .24 : phases[step-1].bench === 'pods' ? .55 : 1.1;
     const distance = Math.max(minimum,bounds.getSize(new Vector3()).length()*1.68 / Math.min(1,aspect));
     model.setView({name:'detail',detail:{target:bounds.getCenter(new Vector3()).toArray(),orbit:[...angle,distance]}});
   };
@@ -499,6 +505,7 @@ function updatePhase(selected = '', mode = 'assembly') {
   placeProgress.value = '100';
   byId('kit-placement-value').value = '100%';
   byId('kit-install-preview').hidden = !step.placement;
+  byId('kit-crown-detail-control').hidden = mode !== 'assembly' || step.key !== 'crown-bolts';
   byId('kit-pod-review').hidden = step.bench !== 'pods';
   byId('kit-canopy-review').hidden = mode !== 'assembly' || !/^(canopy|cupola|crown)-/.test(step.key);
   if (step.key.startsWith('insert-drawer-')) drawerPicker.value = step.key.slice('insert-drawer-'.length);
@@ -532,7 +539,10 @@ function updatePhase(selected = '', mode = 'assembly') {
 function updateSelection() {
   const part = allParts.find(p => p.id === inspectPart.value);
   const upright = part?.module === 'uprights';
-  const detail = upright ? ` · two separate boards, each ${uprightSection.join(' × ')} mm actual cross-section` : '';
+  const detail = upright ? ` · two separate boards, each ${uprightSection.join(' × ')} mm actual cross-section`
+    : part?.seat?.slot ? ` · ${part.seat.slot.widthMm} mm wide recess routed ${part.seat.slot.depthMm} mm deep on the mating face`
+    : part?.lid ? ' · four 9 mm nominal through-bores for the capture nuts'
+    : '';
   byId('kit-part-note').textContent = part ? `Isolating ${part.id} · ${phases[part.phase-1].name}${detail}` : phases[Number(phase.value)-1].bench ? 'Bench work is shown on its own before installation.' : 'Installed parts from earlier phases stay visible.';
   updateModel?.();
 }
@@ -612,7 +622,7 @@ async function start() {
       } else if (drawerView || bearingView.getAttribute('aria-pressed') === 'true' || step.bench) {
         focusPart(undefined,drawerView ? [-67,73] : [-58,73]);
       } else if (step.detail) {
-        focusPart(undefined,step.stair ? [-67,73] : [-35,69],true);
+        focusPart(undefined,step.stair ? [-67,73] : step.key === 'crown-bolts' ? [-35,100] : [-35,69],true);
       } else {
         model.setView({name:'overview',distanceScale:1+Number(spread.value)/400});
       }
@@ -711,6 +721,10 @@ async function start() {
       else reset();
     });
     room.addEventListener('change',updateModel);
+    crownDetail.addEventListener('change', () => {
+      updateModel();
+      if (!inspectPart.value) reset();
+    });
     spread.addEventListener('change', () => {
       if (inspectPart.value) focusPart(inspectPart.value);
       else reset();

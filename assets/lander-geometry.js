@@ -1,4 +1,4 @@
-import {Box3,BoxGeometry,CylinderGeometry,ExtrudeGeometry,Group,Mesh,MeshStandardMaterial,Shape,Vector3} from 'three';
+import {Box3,BoxGeometry,CylinderGeometry,ExtrudeGeometry,Group,Mesh,MeshStandardMaterial,Path,Shape,Vector3} from 'three';
 import {trimPanel} from './lander-panel-cut.js';
 
 function partGeometry(object, cuts, section) {
@@ -24,6 +24,31 @@ function partGeometry(object, cuts, section) {
   return replacement;
 }
 
+function extrudedProfile(points,depth,holes=[]) {
+  const shape = new Shape();
+  points.forEach(([x,y],i) => shape[i ? 'lineTo' : 'moveTo'](x/1000,y/1000));
+  shape.closePath();
+  for (const {center,diameterMm} of holes) {
+    const opening = new Path();
+    opening.absarc(center[0]/1000,center[1]/1000,diameterMm/2000,0,2*Math.PI,true);
+    shape.holes.push(opening);
+  }
+  return new ExtrudeGeometry(shape,{depth:depth/1000,bevelEnabled:false,curveSegments:24});
+}
+
+function clipProfile(points,edge,sign) {
+  const clipped = [];
+  for (let i=0;i<points.length;i++) {
+    const [x,y] = points[i], [nextX,nextY] = points[(i+1)%points.length];
+    const keep = (x-edge)*sign >= 0;
+    if (keep) clipped.push([x,y]);
+    if (keep !== ((nextX-edge)*sign >= 0)) {
+      clipped.push([edge, y+(nextY-y)*(edge-x)/(nextX-x)]);
+    }
+  }
+  return clipped;
+}
+
 function addOptions(assembly, entries, parts, pods) {
   const trim = new MeshStandardMaterial({color: 0x263443, roughness: .7});
   const lens = new MeshStandardMaterial({color: 0x5be7fa, emissive: 0x22aacc, emissiveIntensity: .75});
@@ -42,7 +67,7 @@ function addOptions(assembly, entries, parts, pods) {
   }
   const finishes = new Map();
   for (const part of parts) {
-    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.seat) continue;
+    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.seat && !part.hardware) continue;
     const color = part.finishes[0].hex;
     if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
     const material = finishes.get(color);
@@ -50,28 +75,44 @@ function addOptions(assembly, entries, parts, pods) {
       if (part.box) {
         box(group,material,part.box.size.map(mm => mm/1000),part.box.center.map(mm => mm/1000));
       } else if (part.lid) {
-        const {outlineMm,lowerMm,thicknessMm} = part.lid;
-        const shape = new Shape();
-        outlineMm.forEach(([x,z],i) => shape[i ? 'lineTo' : 'moveTo'](x/1000,z/1000));
-        shape.closePath();
-        const mesh = new Mesh(new ExtrudeGeometry(shape,{depth:thicknessMm/1000,bevelEnabled:false}),material);
+        const {outlineMm,lowerMm,thicknessMm,bores} = part.lid;
+        const mesh = new Mesh(extrudedProfile(outlineMm,thicknessMm,bores),material);
         mesh.rotation.x = -Math.PI/2;
         mesh.position.y = lowerMm/1000;
         group.add(mesh);
       } else if (part.seat) {
-        const {pointsMm,axis,startMm,thicknessMm} = part.seat;
+        const {pointsMm,axis,startMm,thicknessMm,slot} = part.seat;
         const transverse = axis === 'x';
-        const shape = new Shape();
-        pointsMm.forEach(([x,y],i) => shape[i ? 'lineTo' : 'moveTo']((transverse?-x:x)/1000,y/1000));
-        shape.closePath();
-        const mesh = new Mesh(new ExtrudeGeometry(shape,{depth:thicknessMm/1000,bevelEnabled:false}),material);
-        if (transverse) {
-          mesh.rotation.y = -Math.PI/2;
-          mesh.position.x = (startMm+thicknessMm)/1000;
-        } else {
-          mesh.position.z = -(startMm+thicknessMm)/1000;
+        const addProfile = (points,start,depth) => {
+          const mesh = new Mesh(extrudedProfile(points.map(([x,y]) => [transverse?-x:x,y]),depth),material);
+          if (transverse) {
+            mesh.rotation.y = -Math.PI/2;
+            mesh.position.x = (start+depth)/1000;
+          } else {
+            mesh.position.z = -(start+depth)/1000;
+          }
+          group.add(mesh);
+        };
+        const {centerMm,widthMm,depthMm,high} = slot;
+        addProfile(pointsMm,startMm+(high?0:depthMm),thicknessMm-depthMm);
+        const routedFace = startMm+(high?thicknessMm-depthMm:0);
+        for (const side of [-1,1]) {
+          addProfile(clipProfile(pointsMm,centerMm+side*widthMm/2,side),routedFace,depthMm);
         }
-        group.add(mesh);
+      } else if (part.hardware) {
+        const {centerMm:[x,z],sectionsMm} = part.hardware;
+        for (const [bottom,top,diameter,bore] of sectionsMm) {
+          const segments = diameter === 11 ? 6 : 48;
+          const points = Array.from({length:segments},(_,i) => {
+            const angle = i*2*Math.PI/segments;
+            return [diameter*Math.cos(angle)/2,diameter*Math.sin(angle)/2];
+          });
+          const holes = bore ? [{center:[0,0],diameterMm:bore}] : [];
+          const mesh = new Mesh(extrudedProfile(points,top-bottom,holes),material);
+          mesh.rotation.x = -Math.PI/2;
+          mesh.position.set(x/1000,bottom/1000,-z/1000);
+          group.add(mesh);
+        }
       } else if (part.pod) {
         const {shape:profile,centerMm} = part.pod;
         const center = centerMm.map(mm=>mm/1000);
