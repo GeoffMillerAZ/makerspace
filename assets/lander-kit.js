@@ -410,6 +410,7 @@ function presentStock(data) {
     .filter(part=>part.rotated).map(blank=>({blank,index})));
   const stockByPart = new Map();
   let selectedBlank;
+  const matchesBlank = part => part.id === selectedBlank?.id && part.part === selectedBlank.part;
   const cutsByPart = new Map();
   const seamRailBoards = data.seamRailBoards ?? [];
   for (const [stock,boards] of [['2×4',data.boards],['4×4',seamRailBoards]]) {
@@ -436,7 +437,7 @@ function presentStock(data) {
         stockByPart.get(blank.part).push({blank,index});
       }
     }
-    const same = plan().findIndex(item=>item.panels.some(p=>p.id===selectedBlank));
+    const same = plan().findIndex(item=>item.panels.some(matchesBlank));
     sheet.selectedIndex = same >= 0 ? same : Math.min(selected,sheet.length-1);
   }
   byId('kit-packing').textContent =
@@ -444,8 +445,8 @@ function presentStock(data) {
   listSheets();
   function renderSheet() {
     const item = plan()[Number(sheet.value)];
-    if (!item.panels.some(p=>p.id===selectedBlank)) selectedBlank = undefined;
-    byId('kit-blank-selected').textContent = selectedBlank ? `Highlighted blank ${selectedBlank}.` : '';
+    if (!item.panels.some(matchesBlank)) selectedBlank = undefined;
+    byId('kit-blank-selected').textContent = selectedBlank ? `Highlighted blank ${selectedBlank.id}.` : '';
     byId('kit-finish-help').hidden = !paint.checked;
     byId('kit-finish-heading').hidden = !paint.checked;
     byId('kit-sheet-count').value = `Sheet ${Number(sheet.value)+1} of ${plan().length}`;
@@ -471,7 +472,7 @@ function presentStock(data) {
       const title = svgElement('title',{});
       title.textContent = `${p.id} ${p.part} · ${p.w} × ${p.h} mm${paint.checked ? ' · ' + finishes.map(f => f.name).join(', ') : ''}`;
       rect.append(title);
-      if(p.id===selectedBlank) rect.classList.add('kit-highlighted-blank');
+      if(matchesBlank(p)) rect.classList.add('kit-highlighted-blank');
       svg.append(rect);
       if (p.outline?.length > 2) {
         const points = p.outline.map(([x,y]) => `${p.x+3+x},${p.y+3+y}`).join(' ');
@@ -489,12 +490,12 @@ function presentStock(data) {
       const columns = [p.id,selectablePart(byPart.get(p.part)),`${p.w} × ${p.h} mm${p.split?' · split allowance':''}${p.rotated?' · rotated 90°':''}`];
       if (paint.checked) columns.push(finishCell(finishes));
       const tr = row(table,columns);
-      if (p.id===selectedBlank) tr.classList.add('kit-highlighted-row');
+      if (matchesBlank(p)) tr.classList.add('kit-highlighted-row');
     }
     byId('kit-nest').replaceChildren(svg);
   }
   function jumpToBlank(blank,index) {
-    selectedBlank = blank.id;
+    selectedBlank = blank;
     sheet.selectedIndex = index;
     renderSheet();
     byId('plywood-heading').scrollIntoView({block:'start'});
