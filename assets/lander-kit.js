@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=drawer-slide-fit-016';
+import {buildLanderGeometry} from './lander-geometry.js?v=drawer-latch-fit-017';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -49,7 +49,7 @@ function benchIncludes(part,mode,active) {
   const cabinet = drawers.find(item => item.id === drawer)?.case;
   if (mode === 'crown-lid' || mode === 'crown-seats' || mode === 'crown-ribs') return part.module === mode;
   if (mode === 'pods') return part.module === podPicker.value;
-  if (mode === 'drawers') return part.drawer === drawer;
+  if (mode === 'drawers') return part.drawer === drawer || part.keeperFor === drawer && phases[active-1].key === 'drawer-latches';
   if (mode === 'tall') return part.module === 'tall' && part.case === cabinet;
   if (mode === 'dryfit') return part.drawer === drawer || part.module === 'tall' && part.case === cabinet;
   return part.module === mode;
@@ -630,6 +630,7 @@ async function start() {
     const left = Math.round(closed - extension);
     const drawer = drawers.find(item => item.id === Number(drawerPicker.value));
     const serviceLeft = Math.round(closed - drawer.serviceTravelMm);
+    const raisedLeft = left-data.drawerLatch.raisedMm;
     serviceResult.value = serviceLeft < 0
       ? `Insertion and removal · ${drawer.label} needs ${units(-serviceLeft)} more for ${drawer.serviceTravelMm} mm of straight travel.`
       : `Insertion and removal · ${units(serviceLeft)} remains after ${drawer.serviceTravelMm} mm of straight travel.`;
@@ -637,7 +638,7 @@ async function start() {
     projection.style.width = `${Math.min(100,100*extension/closed)}%`;
     aisleResult.value = left < 0
       ? `${source} · drawer reaches ${units(-left)} past the obstruction at this extension.`
-      : `${source} · ${units(left)} remains from ${units(closed)} closed at ${extension} mm extension.`;
+      : `${source} · ${units(left)} remains at ${extension} mm extension with the pull folded. ${units(raisedLeft)} remains with the pull raised.`;
   };
   fieldAisle.disabled = false;
   fieldAisle.addEventListener('input',updateAisle);

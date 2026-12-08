@@ -74,6 +74,12 @@ function addOptions(assembly, entries, parts, pods) {
     mesh.position.fromArray(position);
     parent.add(mesh);
   }
+  function drawerPanel(parent, material, points, start, thickness, holes=[]) {
+    const mesh = new Mesh(extrudedProfile(points,thickness,holes),material);
+    mesh.rotation.y = Math.PI/2;
+    mesh.position.x = start/1000;
+    parent.add(mesh);
+  }
   function module(id, build) {
     const group = new Group();
     assembly.add(group);
@@ -87,7 +93,32 @@ function addOptions(assembly, entries, parts, pods) {
     if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
     const material = finishes.get(color);
     module(part.id, group => {
-      if (part.box) {
+      if (part.drawerFace || part.drawerNotch || part.drawerLatch) {
+        const {center,size} = part.box;
+        const [x0,y0,z0] = center.map((v,i)=>v-size[i]/2);
+        const y1=y0+size[1], z1=z0+size[2];
+        const rectangle = [[z0,y0],[z1,y0],[z1,y1],[z0,y1]];
+        if (part.drawerFace) {
+          const {centerMm,boreMm,rimMm,recessMm} = part.drawerFace;
+          drawerPanel(group,material,rectangle,x0,recessMm,[{center:centerMm,diameterMm:rimMm}]);
+          drawerPanel(group,material,rectangle,x0+recessMm,size[0]-recessMm,
+                      [{center:centerMm,diameterMm:boreMm}]);
+        } else if (part.drawerNotch) {
+          const {leftMm,rightMm,bottomMm} = part.drawerNotch;
+          const outline = [...rectangle.slice(0,3),[rightMm,y1],[rightMm,bottomMm],
+                           [leftMm,bottomMm],[leftMm,y1],rectangle[3]];
+          drawerPanel(group,material,outline,x0,size[0]);
+        } else {
+          const {centerMm:[z,y]} = part.drawerLatch;
+          const rim = new Mesh(new CylinderGeometry(.0305,.0305,.003,48),material);
+          const body = new Mesh(new CylinderGeometry(.0245,.0245,.022,48),material);
+          for (const [mesh,x] of [[rim,x0+1.5],[body,x0+14]]) {
+            mesh.rotation.z = Math.PI/2;
+            mesh.position.set(x/1000,y/1000,-z/1000);
+            group.add(mesh);
+          }
+        }
+      } else if (part.box) {
         box(group,material,part.box.size.map(mm => mm/1000),part.box.center.map(mm => mm/1000));
       } else if (part.bored) {
         const {outlineMm,thicknessMm,bores,frontMm} = part.bored;
