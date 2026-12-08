@@ -44,6 +44,7 @@ let renderPhaseStock;
 const abort = new AbortController();
 
 function benchIncludes(part,mode,active) {
+  if (mode === 'roof-pair') return phases[active-1].roofParts.includes(part.id);
   if (!part.bench || part.bench > active) return false;
   const drawer = Number(drawerPicker.value);
   const cabinet = drawers.find(item => item.id === drawer)?.case;
@@ -165,7 +166,7 @@ function prepare(gltf,data) {
   updateModel = () => {
     const active = Number(phase.value);
     const bench = phases[active-1].bench;
-    const stairBench = ['low','tall','keeper-fit'].includes(bench);
+    const separateBenchParts = ['low','tall','keeper-fit'].includes(bench);
     const coverFit = phases[active-1].key === 'drawer-latch-cover';
     const fraction = Number(spread.value)/100;
     const pieces = explodeMode.value === 'parts';
@@ -200,7 +201,7 @@ function prepare(gltf,data) {
       if (object.visible) lastVisible.push(object);
       object.position.copy(origin);
       const currentPart = active === (bench ? part.bench : part.phase);
-      const amount = drawerView || transferOnly || pieces && (!bench || stairBench) && !currentPart ? 0 : fraction;
+      const amount = drawerView || transferOnly || pieces && (!bench || separateBenchParts) && !currentPart ? 0 : fraction;
       object.position.addScaledVector(pieces ? entry.pieces : entry.group,amount);
       if (!drawerView && coverFit && entry.coverService) {
         object.position.addScaledVector(entry.coverService,1-Number(placeProgress.value)/100);
@@ -457,6 +458,7 @@ function presentStock(data) {
     const cabinet = drawers.find(item=>item.id===Number(drawerPicker.value))?.case;
     const parts = allParts.filter(part => {
       if (part.name.includes('isolation pad')) return false;
+      if (step.bench === 'roof-pair') return step.roofParts.includes(part.id);
       if (step.bench === 'dryfit') return part.drawer===Number(drawerPicker.value) ||
         part.module==='tall' && part.case===cabinet && part.bench!==undefined;
       if (step.bench) return part.bench===index && benchIncludes(part,step.bench,index);
@@ -465,7 +467,7 @@ function presentStock(data) {
     const body = byId('kit-phase-stock-items');
     body.replaceChildren();
     byId('kit-phase-stock-summary').textContent =
-      `${step.bench === 'dryfit' ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
+      `${['dryfit','roof-pair'].includes(step.bench) ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
     for (const part of parts) {
       const li = document.createElement('li');
       li.append(selectablePart(part,true));
@@ -569,6 +571,9 @@ function updatePhase(selected = '', mode = 'assembly') {
     !['crown-rib-fit','crown-bolts'].includes(step.key);
   byId('kit-pod-review').hidden = step.bench !== 'pods';
   byId('kit-canopy-review').hidden = mode !== 'assembly' || !/^(canopy|cupola|crown)-/.test(step.key);
+  const cradle = byId('kit-cradle-review');
+  cradle.hidden = mode !== 'assembly' || !step.roofSeam;
+  if (step.roofSeam) cradle.firstElementChild.href = `lander-roof-fixtures.html#${step.roofSeam}`;
   byId('kit-case-review').hidden = mode !== 'assembly' || !['low','tall','keeper-fit'].includes(step.bench);
   if (mode === 'assembly' && step.key.startsWith('insert-drawer-')) {
     drawerPicker.value = step.key.slice('insert-drawer-'.length);
@@ -694,6 +699,8 @@ async function start() {
         focusPart(undefined,[-55,35]);
       } else if (!drawerView && step.key === 'drawer-latch-cover') {
         focusPart(undefined,[65,44],true);
+      } else if (!drawerView && step.bench === 'roof-pair') {
+        focusPart(undefined,[-39,50],true);
       } else if (drawerView || bearingView.getAttribute('aria-pressed') === 'true' || step.bench) {
         focusPart(undefined,drawerView ? [-67,73] : [-58,73]);
       } else if (step.key === 'crown-rib-fit') {
