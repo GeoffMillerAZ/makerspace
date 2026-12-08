@@ -234,6 +234,10 @@
   ],
   "stairReadyPhase": 19,
   "drawerStroke": 400,
+  "drawerAisle": {
+    "closedMm": 1336,
+    "obstruction": "Banister cap"
+  },
   "drawers": [
     {
       "id": 2,

@@ -25,3 +25,9 @@
 .kit-finish{display:flex;gap:6px;align-items:center;margin-bottom:5px}
 .kit-swatch{display:inline-block;width:16px;height:16px;flex:none;border:1px solid #666;border-radius:3px}
 .kit-layout .kit-controls select{min-width:0}
+.kit-aisle{margin:0 14px 12px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px}
+.kit-aisle summary{cursor:pointer;font-weight:650;min-height:32px}
+.kit-aisle label{display:block;font-weight:600;margin-bottom:6px}
+.kit-aisle input{max-width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.kit-aisle-bar{height:10px;background:#accab8;border-radius:5px;overflow:hidden;margin-top:12px}
+.kit-aisle-bar span{display:block;width:0;height:100%;background:#936439}

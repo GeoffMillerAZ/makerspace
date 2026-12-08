@@ -25,6 +25,7 @@ const stockNames = {threeQuarter:'¾ in plywood',half:'½ in plywood'};
 const units = length => `${length} mm (${(length / 25.4).toFixed(2)} in)`;
 let model;
 let updateModel;
+let updateAisle;
 let resetView;
 let focusPart;
 const abort = new AbortController();
@@ -401,6 +402,7 @@ function updatePhase(selected = '') {
   if (!step.bench) {
     drawerTravel.value = '0';
     byId('kit-drawer-value').value = '0 mm';
+    updateAisle?.();
   }
   inspectPart.replaceChildren(new Option('All visible parts',''));
   for (const part of allParts.filter(p => (step.bench ? benchIncludes(p,step.bench,number) : p.phase <= number) && !p.name.includes('isolation pad'))) {
@@ -442,6 +444,29 @@ async function start() {
   if (drawers.some(drawer => drawer.id === Number(query.get('drawer')))) {
     drawerPicker.value = String(Number(query.get('drawer')));
   }
+  const fieldAisle = byId('kit-measured-aisle');
+  const aisleResult = byId('kit-aisle-clearance');
+  const projection = byId('kit-aisle-projection');
+  updateAisle = () => {
+    const measured = fieldAisle.valueAsNumber;
+    if (!fieldAisle.validity.valid) {
+      aisleResult.value = 'Enter a positive measurement in millimetres.';
+      projection.style.width = '0%';
+      return;
+    }
+    const hasMeasurement = Number.isFinite(measured);
+    const closed = hasMeasurement ? measured : data.drawerAisle.closedMm;
+    const extension = Math.round(data.drawerStroke * Number(drawerTravel.value) / 100);
+    const left = Math.round(closed - extension);
+    const source = hasMeasurement ? 'Field measurement' : `Room model · ${data.drawerAisle.obstruction.toLowerCase()}`;
+    projection.style.width = `${Math.min(100,100*extension/closed)}%`;
+    aisleResult.value = left < 0
+      ? `${source} · drawer reaches ${units(-left)} past the obstruction at this extension.`
+      : `${source} · ${units(left)} remains from ${units(closed)} closed at ${extension} mm extension.`;
+  };
+  fieldAisle.disabled = false;
+  fieldAisle.addEventListener('input',updateAisle);
+  updateAisle();
   const renderSheet = presentStock(data);
   try {
     model = await openSection(stage,`../assets/models/${data.source}`,abort.signal,{
@@ -471,6 +496,7 @@ async function start() {
     explodeMode.addEventListener('change', () => { updateModel(); reset(); });
     function syncDrawer() {
       byId('kit-drawer-value').value = `${Math.round(data.drawerStroke*Number(drawerTravel.value)/100)} mm`;
+      updateAisle();
       updateModel();
     }
     drawerPicker.addEventListener('change', () => {
@@ -513,6 +539,7 @@ async function start() {
       storage.setAttribute('aria-pressed','true');
       room.checked = false;
       drawerTravel.value = '100';
+      byId('kit-aisle').open = true;
       byId('kit-phase-note').textContent = 'Stair drawer preview. Select a pullout to see its full travel. The case above it and fixed guards stay in place. Verify actual walkway clearance, slide loading and protection against a drawer being left open.';
       syncDrawer();
       reset();

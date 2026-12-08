@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunar Lander build review · Makerspace</title>
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/lander-kit.css?v=module-rework">
+<link rel="stylesheet" href="../assets/lander-kit.css?v=drawer-aisle">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
-<script type="module" src="../assets/lander-kit.js?v=bench-links"></script>
+<script type="module" src="../assets/lander-kit.js?v=drawer-aisle"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to build review</a>
@@ -42,6 +42,15 @@
 <label for="kit-drawer">Side drawer <select id="kit-drawer" disabled></select></label>
 <label for="kit-drawer-travel">Drawer extension <input id="kit-drawer-travel" type="range" min="0" max="100" value="0" disabled><output id="kit-drawer-value" for="kit-drawer-travel">0 mm</output></label>
 </div>
+<details class="kit-aisle" id="kit-aisle">
+<summary>Drawer aisle check</summary>
+<p>Measure across the aisle at the drawer, from the furthest point of its closed pull to the nearest banister or fixed obstruction. Use the shortest distance across the drawer width. Leave this blank to use the room model.</p>
+<label for="kit-measured-aisle">Closed aisle measured on site (mm)</label>
+<input id="kit-measured-aisle" type="number" inputmode="decimal" min="1" step="any" disabled>
+<div class="kit-aisle-bar" aria-hidden="true"><span id="kit-aisle-projection"></span></div>
+<p><output id="kit-aisle-clearance" for="kit-measured-aisle kit-drawer-travel" aria-live="polite"></output></p>
+<p class="quiet">This is a cross-section beside one drawer. Check the actual walking route, guard, tolerances and slide hardware separately.</p>
+</details>
 <p id="section-help" class="hint">Drag to orbit. Scroll or pinch to zoom. Focus the model and use arrow keys to pan.</p>
 <p id="kit-status" class="viewer-note" role="status">Loading interactive model…</p>
 <noscript><p class="viewer-note">Enable JavaScript to inspect the assembly model and stock estimate.</p></noscript>
