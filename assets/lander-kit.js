@@ -398,7 +398,7 @@ function finishCell(finishes) {
   if (!finishes.length) box.textContent = 'Confirm finish';
   return box;
 }
-function presentStock(data) {
+function presentStock(data, query) {
   const byPart = new Map(data.parts.map(p => [p.id,p]));
   const [width,height] = data.sheetSize;
   const layoutMode = byId('kit-layout-mode');
@@ -443,6 +443,11 @@ function presentStock(data) {
   byId('kit-packing').textContent =
     `${data.grainSheets.length} sheets with all blanks aligned or ${data.sheets.length} sheets with ${rotated.length} blanks turned 90°. The same blanks take ${oldCount} sheets in rows. Verify the grain and face before fabrication.`;
   listSheets();
+  const requestedSheet = Number(query.get('sheet'));
+  if (Number.isInteger(requestedSheet) && requestedSheet >= 1 && requestedSheet <= plan().length) {
+    sheet.selectedIndex = requestedSheet - 1;
+  }
+  if (query.get('offcut') === '1') offcut.checked = true;
   function renderSheet() {
     const item = plan()[Number(sheet.value)];
     if (!item.panels.some(matchesBlank)) selectedBlank = undefined;
@@ -779,7 +784,7 @@ async function start() {
   fieldAisle.disabled = false;
   fieldAisle.addEventListener('input',updateAisle);
   updateAisle();
-  const renderSheet = presentStock(data);
+  const renderSheet = presentStock(data, query);
   try {
     model = await openSection(stage,`../assets/models/${data.source}`,abort.signal,{
       prepare: gltf => prepare(gltf,data),
