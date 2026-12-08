@@ -110,19 +110,30 @@ function addOptions(assembly, entries, parts) {
   }
 }
 
-function fitWallSide(object,policy) {
+function fitMesh(object,part) {
+  const policy = part.wallFit;
   const edge = {crown:-.135,deck:-.077,floor:-.057,cabin:-.058}[policy];
   object.traverse(mesh => {
     if (!mesh.isMesh) return;
     mesh.geometry = mesh.geometry.clone();
     const position = mesh.geometry.attributes.position;
     for (let i=0; i<position.count; i++) {
-      const z = position.getZ(i);
-      if (z <= -.36) continue;
-      const fitted = policy === 'transfer' ? .037+(z-.037)*(.122/.161)
-        : policy === 'brace' ? z+.120*Math.min(1,(z+.36)/.164)
-        : Math.min(.09,z+(.09-edge)*Math.min(1,(z+.36)/(edge+.36)));
-      position.setZ(i,fitted);
+      let z = position.getZ(i);
+      if (policy && z>-.36) {
+        z = policy === 'transfer' ? .037+(z-.037)*(.122/.161)
+          : policy === 'brace' ? z+.120*Math.min(1,(z+.36)/.164)
+          : Math.min(.09,z+(.09-edge)*Math.min(1,(z+.36)/(edge+.36)));
+      }
+      if (part.zRearFace) {
+        const {frontMm,oldMm,targetMm}=part.zRearFace;
+        z=frontMm/1000+(z-frontMm/1000)*(targetMm-frontMm)/(oldMm-frontMm);
+      }
+      if (part.xSplice) {
+        const {anchorMm,originalMm,targetMm}=part.xSplice;
+        const x=anchorMm/1000+(position.getX(i)-anchorMm/1000)*(targetMm-anchorMm)/(originalMm-anchorMm);
+        position.setX(i,x);
+      }
+      position.setZ(i,z);
     }
     position.needsUpdate = true;
     mesh.geometry.computeVertexNormals();
@@ -197,9 +208,10 @@ function prepare(gltf,data) {
       object.visible = false;
       continue;
     }
-    if (part.wallFit) fitWallSide(object,part.wallFit);
+    if (part.wallFit || part.xSplice || part.zRearFace) fitMesh(object,part);
     const entry = cuts.length ? partGeometry(object,cuts,data.uprightSectionMm) : object;
     entry.position.z += part.rearShift ?? 0;
+    if (part.shiftMm) entry.position.add(new Vector3(...part.shiftMm.map(mm=>mm/1000)));
     entries.set(part.id,entry);
   }
   addOptions(assembly,entries,data.parts);
@@ -482,7 +494,7 @@ function updatePhase(selected = '', mode = 'assembly') {
   byId('kit-phase-note').textContent = mode === 'transfer'
     ? `The fixed returns are about ${transferEvidence.openingMm} mm apart. A ${transferEvidence.diameterMm} mm crouch proxy along the marked route leaves about ${transferEvidence.marginMm} mm minimum radial clearance to modeled parts. The route ends at the cabin approach. Check the full motion, footwear, landing and guards with a physical mockup.`
     : mode === 'bearing'
-    ? `The six paired uprights meet the runners and beams in the model. Gold parts show three added deck-seam support envelopes. The deck edges still project ${bearingEvidence.frontEdgeProjectionMm} mm in front of the front beam and ${bearingEvidence.rearEdgeProjectionMm} mm behind the rear beam. The longest beam span between upright faces is ${bearingEvidence.longestClearBeamSpanMm} mm. Member sizing, edge support and connections need engineering.`
+    ? `The six paired uprights meet the runners and beams in the model. Gold parts show three added deck-seam support envelopes. The deck edges still project ${bearingEvidence.frontEdgeProjectionMm} mm in front of the front beam and ${bearingEvidence.rearEdgeProjectionMm} mm behind the rear beam. Moving the middle pair and beam splice ${bearingEvidence.centerShiftMm} mm reduces the longest clear span from ${bearingEvidence.previousClearSpanMm} to ${bearingEvidence.longestClearBeamSpanMm} mm. Member sizing, edge support and connections need engineering.`
     : `${step.name}. ${step.note}`;
   syncPhases();
 
