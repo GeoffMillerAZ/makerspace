@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="612.188mm" height="463.928mm" viewBox="0 0 612.188 463.928">
+<title>Starboard Front · Sand · 100 mm scale below</title><desc>Full-size paint mask. Cut each mask separately at the panel seams. Align it to the dashed panel edges on its named host. The solid outlines are mask cuts. Dashed lines and the scale are reference marks.</desc>
+<defs><clipPath id="guide-crop"><rect x="8" y="14" width="596.188" height="422.928"/></clipPath></defs>
+<g id="panel-datums" clip-path="url(#guide-crop)" fill="none" stroke="#777d73" stroke-dasharray="3 2"><polygon id="datum-L182" points="-415.412,-543.012 -415.412,-629.672 127.588,-629.672 127.588,423.328 -59.932,423.328 -97.422,156.968 -109.442,-128.572 -245.262,-447.492"/><polygon id="datum-L184" points="133.588,424.328 133.588,40.328 470.588,40.328 470.588,424.328"/><polygon id="datum-L100" points="476.588,420.328 476.588,-618.672 592.588,-618.672 592.588,420.328"/></g>
+<g id="mask-profiles" fill="none" stroke="#162923" stroke-width="0.55"><polygon id="LPM10" data-host="L182" points="20.000,422.928 108.478,339.198 127.188,335.920 127.188,422.928"/><polygon id="LPM11" data-host="L184" points="133.988,334.729 221.438,319.408 338.508,217.048 470.188,181.330 470.188,423.928 133.988,423.928"/><polygon id="LPM12" data-host="L100" points="476.988,179.486 484.758,177.378 592.188,20.000 592.188,419.928 476.988,419.928"/></g>
+<g id="reference" fill="#162923" font-size="6">
+<text x="20" y="11">Starboard Front · Sand · 100 mm scale below</text>
+<path d="M 20 451.928 h 100" stroke="#162923" fill="none"/>
+<text x="126" y="453.928">100 mm</text>
+<text x="20" y="461.928">Alignment coordinates in the model: left 2848.41 mm · bottom 22.40 mm</text>
+</g></svg>

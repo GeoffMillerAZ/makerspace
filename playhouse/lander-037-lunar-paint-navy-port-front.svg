@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="567.306mm" height="459.360mm" viewBox="0 0 567.306 459.360">
+<title>Port Front · Navy · 100 mm scale below</title><desc>Full-size paint mask. Cut each mask separately at the panel seams. Align it to the dashed panel edges on its named host. The solid outlines are mask cuts. Dashed lines and the scale are reference marks.</desc>
+<defs><clipPath id="guide-crop"><rect x="8" y="14" width="551.306" height="418.360"/></clipPath></defs>
+<g id="panel-datums" clip-path="url(#guide-crop)" fill="none" stroke="#777d73" stroke-dasharray="3 2"><polygon id="datum-L188" points="19.600,420.160 19.600,-632.840 131.600,-632.840 131.600,420.160"/><polygon id="datum-L189" points="136.600,420.160 136.600,36.160 472.600,36.160 472.600,420.160"/><polygon id="datum-L099" points="473.600,416.160 473.600,-629.840 550.600,-629.840 550.600,416.160"/></g>
+<g id="mask-profiles" fill="none" stroke="#162923" stroke-width="0.55"><polygon id="LPM07" data-host="L188" points="20.000,365.620 21.360,239.610 131.200,317.389 131.200,419.360 20.000,419.360"/><polygon id="LPM08" data-host="L189" points="137.000,321.497 153.810,333.400 352.550,391.220 429.740,373.180 472.200,376.543 472.200,419.360 137.000,419.360"/><polygon id="LPM09" data-host="L099" points="474.000,376.686 534.270,381.460 545.872,415.760 474.000,415.760"/></g>
+<g id="reference" fill="#162923" font-size="6">
+<text x="20" y="11">Port Front · Navy · 100 mm scale below</text>
+<path d="M 20 447.36 h 100" stroke="#162923" fill="none"/>
+<text x="126" y="449.36">100 mm</text>
+<text x="20" y="457.36">Alignment coordinates in the model: left 854.40 mm · bottom 22.80 mm</text>
+</g></svg>

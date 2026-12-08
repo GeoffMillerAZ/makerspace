@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1028.400mm" height="443.810mm" viewBox="0 0 1028.400 443.810">
+<title>Starboard Side · Sand · 100 mm scale below</title><desc>Full-size paint mask. Cut each mask separately at the panel seams. Align it to the dashed panel edges on its named host. The solid outlines are mask cuts. Dashed lines and the scale are reference marks.</desc>
+<defs><clipPath id="guide-crop"><rect x="8" y="14" width="1012.400" height="402.810"/></clipPath></defs>
+<g id="panel-datums" clip-path="url(#guide-crop)" fill="none" stroke="#777d73" stroke-dasharray="3 2"><polygon id="datum-L119" points="-124.530,404.210 -124.530,-639.790 1012.200,-639.790 1012.200,404.210"/></g>
+<g id="mask-profiles" fill="none" stroke="#162923" stroke-width="0.55"><polygon id="LPM19" data-host="L119" points="20.000,403.810 20.000,99.500 394.850,191.380 569.460,217.870 1008.400,20.000 1008.400,403.810"/></g>
+<g id="reference" fill="#162923" font-size="6">
+<text x="20" y="11">Starboard Side · Sand · 100 mm scale below</text>
+<path d="M 20 431.81 h 100" stroke="#162923" fill="none"/>
+<text x="126" y="433.81">100 mm</text>
+<text x="20" y="441.81">Alignment coordinates in the model: left 88.80 mm · bottom 23.40 mm</text>
+</g></svg>

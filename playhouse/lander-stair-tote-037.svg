@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896mm" height="497mm" viewBox="0 0 896 497">
+<title>Stair cubby cardboard fit gauge</title>
+<desc>Full-size fold-up gauge for the removable tote. Solid lines are cuts. Dashed lines are folds. Tape the corners after folding.</desc>
+<path d="M 158 18 H 738 V 158 H 878 V 323 H 738 V 463 H 158 V 323 H 18 V 158 H 158 Z" fill="none" stroke="#162923" stroke-width="1"/>
+<rect x="71" y="190.5" width="28" height="100" rx="14"
+      fill="none" stroke="#162923" stroke-width="1"/>
+<path d="M 158 158 H 738 V 323 H 158 Z" fill="none" stroke="#43675e" stroke-width="1" stroke-dasharray="7 4"/>
+<g fill="#162923" font-family="sans-serif" font-size="8">
+<text x="170" y="178">Bottom · 580 × 165 mm</text>
+<text x="170" y="193">Fold the four sides, tape the corners, and check the outside dimensions.</text>
+<text x="27" y="186">Aisle end</text>
+<text x="750" y="186">Shelf end</text>
+<text x="170" y="146">140 mm side</text>
+<text x="127" y="486">100 mm · verify scale</text>
+</g>
+<path d="M 18 483 h 100 M 18 479 v 8 M 118 479 v 8" fill="none" stroke="#162923" stroke-width="1"/>
+</svg>

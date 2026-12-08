@@ -386,6 +386,65 @@
         "deckSeatGuides": "lander-deck-seat-setout-036.html",
         "materials": "lander-build-materials-036.csv"
       }
+    },
+    {
+      "bytes": 4993592,
+      "sha256": "05c247c36af25a24224b8fa7d54ea22b7a6b6f0c2a6464f503c481d36f867400",
+      "triangles": 75976,
+      "model": "lunar-lander-assembly-037.glb",
+      "recipeSha256": "4581b26bee9b8f696e54defe2771f919d83cc98e8bc6df36173817253f41a2ed",
+      "parts": 700,
+      "review": {
+        "page": "lander-open-037.html",
+        "kit": "lander-open-037.json",
+        "kitSha256": "cefc811299083ec986720a66b31518ce6bcf0d817656741d713dcf1c769fba28",
+        "landingProfiles": [
+          "lander-landing-037-sheet-20.svg"
+        ],
+        "stairCubbyAssets": [
+          "lander-stair-037-sheet-22.svg",
+          "lander-stair-037-sheet-23.svg",
+          "lander-037-lunar-paint-sand-port-front.svg",
+          "lander-037-lunar-paint-terracotta-port-front.svg",
+          "lander-037-lunar-paint-navy-port-front.svg",
+          "lander-037-lunar-paint-sand-starboard-front.svg",
+          "lander-037-lunar-paint-terracotta-starboard-front.svg",
+          "lander-037-lunar-paint-navy-starboard-front.svg",
+          "lander-037-lunar-paint-sand-starboard-side.svg",
+          "lander-037-lunar-paint-terracotta-starboard-side.svg",
+          "lander-037-lunar-paint-navy-starboard-side.svg",
+          "lander-stair-tote-037.svg"
+        ],
+        "buildSections": [
+          "lower-base",
+          "landing-cubby-backing-stair",
+          "landing-case-joint-review",
+          "original-3",
+          "rear-brace-feet",
+          "rear-beam-near",
+          "lower-frame-setout",
+          "rear-permanent-restraint-check",
+          "withdraw-rear-stair-diagonal",
+          "front-header",
+          "stair-edge-deck-seats",
+          "deck-dock-rim",
+          "deck-cassette-1",
+          "withdraw-front-raker-stair",
+          "rear-frame-bench",
+          "front-frame-shoes",
+          "fit-uc01",
+          "fit-uc02",
+          "outboard-lower-saddles",
+          "stair-guards",
+          "outboard-open-infill",
+          "habitat-wall-returns",
+          "belly-cleats-1",
+          "service-wall-tie-access",
+          "review-assembled"
+        ],
+        "deckSeatGuides": "lander-deck-seat-setout-037.html",
+        "materials": "lander-build-materials-037.csv"
+      }
     }
   ]
 }
