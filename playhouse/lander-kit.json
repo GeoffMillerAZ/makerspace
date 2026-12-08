@@ -668,7 +668,7 @@
     {
       "key": "canopy-fit",
       "name": "Review the long aft edge lower roof panel in place",
-      "note": "L169. Inspect the lower roof panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
+      "note": "L169. Inspect the lower roof panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Check the fit on the bench and verify the full handling path before lifting.",
       "bench": null,
       "placement": true,
       "stair": false,
@@ -690,7 +690,7 @@
     {
       "key": "canopy-fit-access",
       "name": "Review the port access edge lower roof panel in place",
-      "note": "L170. Inspect the lower roof panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
+      "note": "L170. Inspect the lower roof panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Check the fit on the bench and verify the full handling path before lifting.",
       "bench": null,
       "placement": true,
       "stair": false,
@@ -701,7 +701,7 @@
     {
       "key": "canopy-fit-wing",
       "name": "Review the port front wing lower roof panel in place",
-      "note": "L171. Inspect the lower roof panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
+      "note": "L171. Inspect the lower roof panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Check the fit on the bench and verify the full handling path before lifting.",
       "bench": null,
       "placement": true,
       "stair": false,
@@ -712,51 +712,56 @@
     {
       "key": "cupola-fit",
       "name": "Review the long aft edge cupola panel in place",
-      "note": "L164. Inspect the cupola panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
+      "note": "L164. Inspect the cupola panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Check the fit on the bench and verify the full handling path before lifting.",
       "bench": null,
-      "placement": false,
+      "placement": true,
       "stair": false,
       "detail": true,
+      "roofDropMm": 40,
       "roofSeam": "l169"
     },
     {
       "key": "cupola-fit-taper",
       "name": "Review the aft taper cupola panel in place",
-      "note": "L163. Inspect the cupola panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
+      "note": "L163. Inspect the cupola panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Check the fit on the bench and verify the full handling path before lifting.",
       "bench": null,
-      "placement": false,
+      "placement": true,
       "stair": false,
       "detail": true,
+      "roofDropMm": 40,
       "roofSeam": "l168"
     },
     {
       "key": "cupola-fit-access",
       "name": "Review the port access edge cupola panel in place",
-      "note": "L165. Inspect the cupola panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
+      "note": "L165. Inspect the cupola panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Check the fit on the bench and verify the full handling path before lifting.",
       "bench": null,
-      "placement": false,
+      "placement": true,
       "stair": false,
       "detail": true,
+      "roofDropMm": 40,
       "roofSeam": "l170"
     },
     {
       "key": "cupola-fit-wing",
       "name": "Review the port front wing cupola panel in place",
-      "note": "L166. Inspect the cupola panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
+      "note": "L166. Inspect the cupola panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Check the fit on the bench and verify the full handling path before lifting.",
       "bench": null,
-      "placement": false,
+      "placement": true,
       "stair": false,
       "detail": true,
+      "roofDropMm": 40,
       "roofSeam": "l171"
     },
     {
       "key": "cupola-fit-transition",
       "name": "Review the starboard transition cupola panel in place",
-      "note": "L095. Inspect the cupola panel against its installed neighbors with the lid off. Check the seam above the starboard shoulder. Resolve the interface and verify the handling path before fitting this piece.",
+      "note": "L095. Inspect the cupola panel against its installed neighbors with the lid off. Check the seam above the starboard shoulder. Check the fit on the bench and verify the full handling path before lifting.",
       "bench": null,
-      "placement": false,
+      "placement": true,
       "stair": false,
       "detail": true,
+      "roofDropMm": 40,
       "roofSeam": ""
     },
     {
@@ -2434,6 +2439,14 @@
             -0.9254055
           ],
           "offsetMm": 1360.284
+        },
+        {
+          "normal": [
+            0.99919113,
+            0,
+            0.04021303
+          ],
+          "offsetMm": 3078.308
         }
       ],
       "wallFit": "cabin"
@@ -2511,6 +2524,16 @@
           "hex": "#5b777f"
         }
       ],
+      "panelCuts": [
+        {
+          "normal": [
+            0.05346283,
+            0,
+            -0.99856984
+          ],
+          "offsetMm": 1012.992
+        }
+      ],
       "wallFit": "cabin"
     },
     {
@@ -2574,6 +2597,32 @@
         {
           "name": "Chalk",
           "hex": "#eae6d5"
+        }
+      ],
+      "panelCuts": [
+        {
+          "normal": [
+            0.6259656,
+            0,
+            -0.77985067
+          ],
+          "offsetMm": 2048.039
+        },
+        {
+          "normal": [
+            0.23772062,
+            0,
+            0.97133357
+          ],
+          "offsetMm": -81.545
+        },
+        {
+          "normal": [
+            -0.99919113,
+            0,
+            -0.04021303
+          ],
+          "offsetMm": -3076.308
         }
       ],
       "wallFit": "cabin",
@@ -3319,6 +3368,16 @@
           "hex": "#2e445b"
         }
       ],
+      "panelCuts": [
+        {
+          "normal": [
+            0.26163219,
+            0,
+            -0.96516765
+          ],
+          "offsetMm": 1161.358
+        }
+      ],
       "wallFit": "cabin"
     },
     {
@@ -3369,6 +3428,16 @@
         {
           "name": "Navy",
           "hex": "#2e445b"
+        }
+      ],
+      "panelCuts": [
+        {
+          "normal": [
+            -0.23772062,
+            0,
+            -0.97133357
+          ],
+          "offsetMm": 83.545
         }
       ],
       "wallFit": "cabin"
@@ -3604,6 +3673,22 @@
             -0.635062
           ],
           "offsetMm": -1061.761
+        },
+        {
+          "normal": [
+            0.79789589,
+            0,
+            -0.60279528
+          ],
+          "offsetMm": 2259.2
+        },
+        {
+          "normal": [
+            -0.6259656,
+            0,
+            0.77985067
+          ],
+          "offsetMm": -2046.039
         }
       ],
       "wallFit": "crown",
@@ -3634,6 +3719,14 @@
             0.6988354
           ],
           "offsetMm": 962.343
+        },
+        {
+          "normal": [
+            -0.79789589,
+            0,
+            0.60279528
+          ],
+          "offsetMm": -2257.2
         }
       ],
       "wallFit": "crown",
@@ -3705,6 +3798,14 @@
             0
           ],
           "offsetMm": 2041.231
+        },
+        {
+          "normal": [
+            -0.26163219,
+            0,
+            0.96516765
+          ],
+          "offsetMm": -1159.358
         }
       ],
       "wallFit": "cabin",
@@ -3779,6 +3880,14 @@
             0.86038409
           ],
           "offsetMm": 590.93
+        },
+        {
+          "normal": [
+            -0.2227486,
+            -0.9594639,
+            -0.172662
+          ],
+          "offsetMm": -3066.231
         }
       ],
       "wallFit": "cabin",
