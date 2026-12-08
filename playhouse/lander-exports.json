@@ -278,6 +278,32 @@
         "kitSha256": "dc0e8026372eb0477bed8e6451f9c5675f58e5e929c315a8c487ed4ba254d557",
         "deckSeatGuides": "lander-deck-seat-setout-032.html"
       }
+    },
+    {
+      "bytes": 4374924,
+      "sha256": "e576d27574a7125bfc3adc6abdf3b6a965462d6cd3158b5312e819dd7a7b2eda",
+      "triangles": 72056,
+      "model": "lunar-lander-assembly-033.glb",
+      "recipeSha256": "add00c54edcdf6d148e3c2f46db984ec79a8fd84f29431831a77a8c71f8e9e68",
+      "parts": 689,
+      "review": {
+        "page": "lander-open-033.html",
+        "kit": "lander-open-033.json",
+        "kitSha256": "ae0b87bfa7c24d5d3b5ea08ef658b41172484b2a60c1a3fab3171a1a366d3b20",
+        "buildSections": [
+          "lower-base",
+          "rear-brace-feet",
+          "rear-beam-near",
+          "front-header",
+          "deck-dock-rim",
+          "deck-cassette-1",
+          "withdraw-front-raker-stair",
+          "rear-frame-bench",
+          "service-wall-tie-access",
+          "review-assembled"
+        ],
+        "deckSeatGuides": "lander-deck-seat-setout-033.html"
+      }
     }
   ]
 }
