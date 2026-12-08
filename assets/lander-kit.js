@@ -66,8 +66,12 @@ function isBearing(part) {
     || part.module?.startsWith('runner-') || part.id.startsWith('SS') || part.id.startsWith('W0');
 }
 
+function installedAt(part,phase) {
+  return part.phase <= phase && (part.removePhase === undefined || phase < part.removePhase);
+}
+
 function isStair(part) {
-  return ['low','tall','drawers','guard','stair','inboard-rail'].includes(part.module);
+  return ['low','tall','drawers','guard','stair','inboard-rail','shared-stair-wall'].includes(part.module);
 }
 
 
@@ -200,7 +204,7 @@ function prepare(gltf,data) {
     for (const entry of objects) {
       const {object,part,origin} = entry;
       const available = transferOnly ? isTransfer(part) : bearingOnly ? isBearing(part) : drawerView ? isStair(part) :
-        (bench ? benchIncludes(part,bench,active) : part.phase <= active);
+        (bench ? benchIncludes(part,bench,active) : installedAt(part,active));
       object.visible = available && (!inspectPart.value || part.id === inspectPart.value)
         && (!isolateRibs || ribInterfaces.has(part.id))
         && (!isolateCrown || ['crown-lid','crown-seats','crown-bolts'].includes(part.module));
@@ -462,6 +466,7 @@ function presentStock(data) {
     const index = Number(phase.value);
     const step = phases[index-1];
     const cabinet = drawers.find(item=>item.id===Number(drawerPicker.value))?.case;
+    const removed = allParts.filter(part => part.removePhase === index && !phases[part.phase-1].inspection);
     const parts = allParts.filter(part => {
       if (part.name.includes('isolation pad')) return false;
       if (step.bench === 'panel-pair') return step.fitParts.includes(part.id);
@@ -473,7 +478,14 @@ function presentStock(data) {
     const body = byId('kit-phase-stock-items');
     body.replaceChildren();
     byId('kit-phase-stock-summary').textContent =
-      `${['dryfit','panel-pair'].includes(step.bench) ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
+      step.inspection ? `Clearance checks (${parts.length})`
+        : removed.length ? `Temporary parts removed in this phase (${removed.length})`
+        : `${['dryfit','panel-pair'].includes(step.bench) ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
+    for (const part of removed) {
+      const li = document.createElement('li');
+      li.textContent = `${part.id} · ${part.name}`;
+      body.append(li);
+    }
     for (const part of parts) {
       const li = document.createElement('li');
       li.append(selectablePart(part,true));
@@ -554,6 +566,7 @@ function presentStock(data) {
 
 let allParts = [];
 let syncPhases;
+let setPanelStops;
 let uprightSection = [];
 function updatePhase(selected = '', mode = 'assembly') {
   const cabinet = drawers.find(drawer => drawer.id === Number(drawerPicker.value))?.case;
@@ -576,13 +589,14 @@ function updatePhase(selected = '', mode = 'assembly') {
   crownWaypoints.hidden = !showCrownApproach;
   roofWaypoints.hidden = !showRoofApproach;
   shoulderWaypoints.hidden = !showShoulderApproach;
+  setPanelStops?.(showShoulderApproach ? step.panelApproach : []);
   byId('kit-install-preview').hidden = mode !== 'assembly' || !step.placement;
-  playPlacement.textContent = showRoofApproach || showShoulderApproach ? 'Play panel route' : 'Play placement';
-  byId('kit-placement-note').textContent = showShoulderApproach
+  playPlacement.textContent = showRoofApproach || showShoulderApproach ? 'Play placement route' : 'Play placement';
+  byId('kit-placement-note').textContent = step.placementNote ?? (showShoulderApproach
     ? 'Use the stops in reverse to preview removal after releasing the fasteners.'
     : showRoofApproach
     ? 'Model clearance from bench height. Measure overhead obstructions and verify lifting equipment and support on site.'
-    : 'Illustrative placement. Check handling and clearance on site.';
+    : 'Illustrative placement. Check handling and clearance on site.');
   byId('kit-crown-detail-control').hidden = mode !== 'assembly' ||
     !['crown-rib-fit','crown-bolts'].includes(step.key);
   byId('kit-pod-review').hidden = step.bench !== 'pods';
@@ -605,7 +619,7 @@ function updatePhase(selected = '', mode = 'assembly') {
   }
   inspectPart.replaceChildren(new Option('All visible parts',''));
   for (const part of allParts.filter(p => (mode === 'transfer' ? isTransfer(p) : mode === 'bearing' ? isBearing(p)
-    : mode === 'storage' ? isStair(p) : step.bench ? benchIncludes(p,step.bench,number) : p.phase <= number) && !p.name.includes('isolation pad'))) {
+    : mode === 'storage' ? isStair(p) : step.bench ? benchIncludes(p,step.bench,number) : installedAt(p,number)) && !p.name.includes('isolation pad'))) {
     inspectPart.add(new Option(`${part.id} · ${part.name.split(' | ').at(-1)}`,part.id));
   }
   inspectPart.value = selected;
@@ -632,7 +646,8 @@ function updateSelection() {
   const detail = upright ? ` · two separate boards, each ${uprightSection.join(' × ')} mm actual cross-section`
     : part?.seat?.slot ? ` · ${part.seat.slot.widthMm} mm wide recess routed ${part.seat.slot.depthMm} mm deep on the mating face`
     : part?.rib ? ` · bridges ${part.rib.anchor} and ${part.rib.foot}`
-    : part?.deckOpening ? ' · 94 × 43 mm nominal through-opening for the aft post'
+    : part?.deckOpening?.pocketMm ? ' · 94 × 43 mm nominal through-opening for the aft post'
+    : part?.module === 'cockpit-deck-seats' ? ' · connection envelope pending fastener design'
     : part?.bracket ? ` · post ${part.bracket.post} to ${part.bracket.rib} and its mate`
     : part?.bearing ? ` · passes through ${part.bearing.cassette} and bears on ${part.bearing.beam}`
     : part?.lid ? ' · four 9 mm nominal through-bores for the capture nuts'
@@ -641,7 +656,8 @@ function updateSelection() {
   updateModel?.();
 }
 async function start() {
-  const response = await fetch(`./lander-kit.json${new URL(import.meta.url).search}`,{signal:abort.signal});
+  const recipe = document.body.dataset.kit ?? 'lander-kit.json';
+  const response = await fetch(`./${recipe}${new URL(import.meta.url).search}`,{signal:abort.signal});
   if (!response.ok) throw new Error('Stock estimate unavailable');
   const data = await response.json();
   allParts = data.parts;
@@ -785,7 +801,7 @@ async function start() {
       byId('kit-placement-value').value = label;
       updateModel();
     }
-    function addPlacementStops(container,stops) {
+    function addPlacementStops(container,stops = []) {
       for (const stop of stops) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -800,8 +816,11 @@ async function start() {
       }
     }
     addPlacementStops(crownWaypoints,data.crownApproach);
-    addPlacementStops(roofWaypoints,data.phases.find(step=>step.roofApproach).roofApproach);
-    addPlacementStops(shoulderWaypoints,data.phases.find(step=>step.panelApproach).panelApproach);
+    addPlacementStops(roofWaypoints,data.phases.find(step=>step.roofApproach)?.roofApproach);
+    setPanelStops = stops => {
+      shoulderWaypoints.replaceChildren();
+      addPlacementStops(shoulderWaypoints,stops);
+    };
     placeProgress.addEventListener('input', () => {
       cancelAnimationFrame(placementFrame);
       syncPlacement();

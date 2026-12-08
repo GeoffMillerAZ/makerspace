@@ -225,6 +225,19 @@
       "model": "lunar-lander-assembly-028.glb",
       "recipeSha256": "7413e5f899351f3d4b0169d372526264897098613febd76fd5cd67a28f6f74a2",
       "parts": 725
+    },
+    {
+      "bytes": 4233300,
+      "sha256": "819f16586cf5950f637609650ffd7ab87680dda826c42229ead0dceace7db937",
+      "triangles": 71608,
+      "model": "lunar-lander-assembly-029.glb",
+      "recipeSha256": "5e1973049aac521b64c428d3471df5a846c4fd1f41a4e848ea80c64e009e5983",
+      "parts": 626,
+      "review": {
+        "page": "lander-open-029.html",
+        "kit": "lander-open-029.json",
+        "kitSha256": "d5458136d186ecabcd4e505a9aa1a351174a3803db69ad31e5d3d1884676b273"
+      }
     }
   ]
 }
