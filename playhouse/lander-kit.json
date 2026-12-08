@@ -724,6 +724,32 @@
         ]
       }
     ],
+    "wallSpacers": [
+      {
+        "size": [
+          75,
+          90,
+          75.0
+        ],
+        "center": [
+          910,
+          1120.0,
+          62.5
+        ]
+      },
+      {
+        "size": [
+          75,
+          90,
+          75.0
+        ],
+        "center": [
+          3340,
+          1120.0,
+          62.5
+        ]
+      }
+    ],
     "frontEdgeProjectionMm": 76.0,
     "rearEdgeProjectionMm": 65.0,
     "longestClearBeamSpanMm": 1639,
@@ -4960,8 +4986,20 @@
     },
     {
       "id": "W01",
-      "name": "Proposed wall restraint envelope 1",
+      "name": "Wall restraint spacer study 1",
       "phase": 6,
+      "box": {
+        "size": [
+          75,
+          90,
+          75.0
+        ],
+        "center": [
+          910,
+          1120.0,
+          62.5
+        ]
+      },
       "finishes": [
         {
           "name": "Slate blue",
@@ -4971,8 +5009,20 @@
     },
     {
       "id": "W02",
-      "name": "Proposed wall restraint envelope 2",
+      "name": "Wall restraint spacer study 2",
       "phase": 6,
+      "box": {
+        "size": [
+          75,
+          90,
+          75.0
+        ],
+        "center": [
+          3340,
+          1120.0,
+          62.5
+        ]
+      },
       "finishes": [
         {
           "name": "Slate blue",
@@ -9289,11 +9339,11 @@
     },
     {
       "part": "W01",
-      "reason": "Survey stud locations and size ties, blocking and fasteners"
+      "reason": "Confirm wall studs, the gap and access. Design restraint blocking and fasteners."
     },
     {
       "part": "W02",
-      "reason": "Survey stud locations and size ties, blocking and fasteners"
+      "reason": "Confirm wall studs, the gap and access. Design restraint blocking and fasteners."
     },
     {
       "part": "M017",

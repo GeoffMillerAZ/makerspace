@@ -39,9 +39,6 @@ function addOptions(assembly, entries, parts) {
     build(group);
     entries.set(id,group);
   }
-  for (const [index,x] of [.91,3.34].entries()) {
-    module(`W0${index+1}`, group => box(group,restraint,[.075,.09,.105],[x,1.12,.0475]));
-  }
   const finishes = new Map();
   for (const part of parts) {
     if (!part.box && !part.polygon) continue;
