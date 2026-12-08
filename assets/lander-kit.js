@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=aft-roof-frame-013';
+import {buildLanderGeometry} from './lander-geometry.js?v=side-roof-014';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -56,7 +56,7 @@ function benchIncludes(part,mode,active) {
 }
 
 function isBearing(part) {
-  return ['rear-roof-posts','rear-roof-caps'].includes(part.module) || (part.node >= 614 && part.node <= 637 && !part.name.includes('isolation pad'))
+  return ['rear-roof-posts','rear-roof-caps','side-roof-brackets'].includes(part.module) || (part.node >= 614 && part.node <= 637 && !part.name.includes('isolation pad'))
     || part.id.startsWith('R') || part.id.startsWith('SS') || part.id.startsWith('W0');
 }
 
@@ -140,7 +140,7 @@ function prepare(gltf,data) {
       entry.group = toLocal(entry.object.parent,outward);
       const drawer = data.drawers.find(item => item.id === entry.part.drawer);
       const approach = entry.part.rib ? entry.part.rib.approachMm.map(mm=>mm/1000)
-        : ['rear-roof-posts','rear-roof-caps'].includes(entry.part.module) ? [0,.065,0]
+        : ['rear-roof-posts','rear-roof-caps','side-roof-brackets'].includes(entry.part.module) ? [0,.065,0]
         : entry.part.module === 'crown-bolts' ? [0,-.046,0]
         : drawer ? [-drawer.serviceTravelMm/1000,0,0]
         : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
@@ -570,6 +570,7 @@ function updateSelection() {
     : part?.seat?.slot ? ` · ${part.seat.slot.widthMm} mm wide recess routed ${part.seat.slot.depthMm} mm deep on the mating face`
     : part?.rib ? ` · bridges ${part.rib.anchor} and ${part.rib.foot}`
     : part?.deckOpening ? ' · 94 × 43 mm nominal through-opening for the aft post'
+    : part?.bracket ? ` · post ${part.bracket.post} to ${part.bracket.rib} and its mate`
     : part?.bearing ? ` · passes through ${part.bearing.cassette} and bears on ${part.bearing.beam}`
     : part?.lid ? ' · four 9 mm nominal through-bores for the capture nuts'
     : '';

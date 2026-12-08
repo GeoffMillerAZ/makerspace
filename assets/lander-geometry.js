@@ -82,7 +82,7 @@ function addOptions(assembly, entries, parts, pods) {
   }
   const finishes = new Map();
   for (const part of parts) {
-    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.deckOpening && !part.seat && !part.rib && !part.hardware) continue;
+    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.deckOpening && !part.seat && !part.rib && !part.hardware && !part.bracket) continue;
     const color = part.finishes[0].hex;
     if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
     const material = finishes.get(color);
@@ -118,6 +118,21 @@ function addOptions(assembly, entries, parts, pods) {
         for (const side of [-1,1]) {
           addProfile(clipProfile(pointsMm,centerMm+side*widthMm/2,side),routedFace,depthMm);
         }
+      } else if (part.bracket) {
+        const {startMm:[x,z],endMm:[endX,endZ],profileMm,offsetMm,thicknessMm}=part.bracket;
+        const run = Math.hypot(endX-x,endZ-z);
+        const ux=(endX-x)/run, uz=(endZ-z)/run;
+        const geometry = extrudedProfile(profileMm,thicknessMm);
+        const position = geometry.attributes.position;
+        for (let i=0;i<position.count;i++) {
+          const u = position.getX(i)*1000;
+          const v = thicknessMm-position.getZ(i)*1000+offsetMm;
+          // Bevel the post end so both laminations finish on the same vertical plane.
+          const along = u<.001 ? -v*ux/uz : u;
+          position.setXYZ(i,(x+along*ux-v*uz)/1000,position.getY(i),-(z+along*uz+v*ux)/1000);
+        }
+        geometry.computeVertexNormals();
+        group.add(new Mesh(geometry,material));
       } else if (part.hardware) {
         const {centerMm:[x,z],sectionsMm} = part.hardware;
         for (const [bottom,top,diameter,bore] of sectionsMm) {
