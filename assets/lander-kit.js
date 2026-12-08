@@ -50,7 +50,9 @@ function benchIncludes(part,mode,active) {
   if (mode === 'crown-lid' || mode === 'crown-seats' || mode === 'crown-ribs') return part.module === mode;
   if (mode === 'pods') return part.module === podPicker.value;
   if (mode === 'drawers') return part.drawer === drawer ||
-    part.keeperFor === drawer && ['drawer-latches','drawer-latch-cover'].includes(phases[active-1].key);
+    part.keeperFor === drawer && phases[active-1].key === 'drawer-latch-cover';
+  if (mode === 'keeper-fit') return part.keeperFor ? part.keeperFor === drawer :
+    part.drawer === drawer || part.module === 'tall' && part.case === cabinet;
   if (mode === 'tall') return part.module === 'tall' && part.case === cabinet;
   if (mode === 'dryfit') return part.drawer === drawer || part.module === 'tall' && part.case === cabinet;
   return part.module === mode;
@@ -163,6 +165,7 @@ function prepare(gltf,data) {
   updateModel = () => {
     const active = Number(phase.value);
     const bench = phases[active-1].bench;
+    const stairBench = ['low','tall','keeper-fit'].includes(bench);
     const coverFit = phases[active-1].key === 'drawer-latch-cover';
     const fraction = Number(spread.value)/100;
     const pieces = explodeMode.value === 'parts';
@@ -196,7 +199,8 @@ function prepare(gltf,data) {
         && (!isolateCrown || ['crown-lid','crown-seats','crown-bolts'].includes(part.module));
       if (object.visible) lastVisible.push(object);
       object.position.copy(origin);
-      const amount = drawerView || transferOnly ? 0 : pieces && !bench && active !== part.phase ? 0 : fraction;
+      const currentPart = active === (bench ? part.bench : part.phase);
+      const amount = drawerView || transferOnly || pieces && (!bench || stairBench) && !currentPart ? 0 : fraction;
       object.position.addScaledVector(pieces ? entry.pieces : entry.group,amount);
       if (!drawerView && coverFit && entry.coverService) {
         object.position.addScaledVector(entry.coverService,1-Number(placeProgress.value)/100);
@@ -204,7 +208,7 @@ function prepare(gltf,data) {
         object.position.add(placementOffset(entry.approach,Number(placeProgress.value)));
       }
       const inPlacement = phases[active-1].placement && active === part.phase && Number(placeProgress.value) < 100;
-      if (!inPlacement && part.drawer === drawer && (drawerView || bench === 'dryfit' || (!bench && active >= part.phase))) {
+      if (!inPlacement && part.drawer === drawer && (drawerView || ['dryfit','keeper-fit'].includes(bench) || (!bench && active >= part.phase))) {
         object.position.addScaledVector(entry.travel,travel);
       }
       if (part.module === 'uprights') {
@@ -291,6 +295,7 @@ function selectablePart(part,stayInPhase = false) {
     }
     if (part.pod) podPicker.value = part.module;
     if (part.drawer) drawerPicker.value = String(part.drawer);
+    else if (part.keeperFor) drawerPicker.value = String(part.keeperFor);
     else if (part.case > 1) drawerPicker.value = String(drawers.find(item => item.case === part.case).id);
     phase.value = String(part.bench ?? Math.max(Number(phase.value),part.phase));
     updatePhase(part.id);
@@ -306,18 +311,23 @@ function svgElement(tag,attrs) {
   return element;
 }
 function stepper(select, previous, next, onChange) {
+  function adjacent(delta) {
+    let index = select.selectedIndex + delta;
+    while (select.options[index]?.disabled) index += delta;
+    return index;
+  }
   for (const [id,delta] of [[previous,-1],[next,1]]) {
     const button = byId(id);
     button.disabled = false;
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-disabled') === 'true') return;
-      select.selectedIndex += delta;
+      select.selectedIndex = adjacent(delta);
       onChange();
     });
   }
   return () => {
-    byId(previous).setAttribute('aria-disabled',select.selectedIndex === 0);
-    byId(next).setAttribute('aria-disabled',select.selectedIndex === select.length-1);
+    byId(previous).setAttribute('aria-disabled',adjacent(-1) < 0);
+    byId(next).setAttribute('aria-disabled',adjacent(1) >= select.length);
   };
 }
 function finishCell(finishes) {
@@ -538,6 +548,12 @@ let allParts = [];
 let syncPhases;
 let uprightSection = [];
 function updatePhase(selected = '', mode = 'assembly') {
+  const cabinet = drawers.find(drawer => drawer.id === Number(drawerPicker.value))?.case;
+  for (const [index,step] of phases.entries()) {
+    if (!step.caseScoped) continue;
+    phase.options[index].disabled = !allParts.some(part => part.bench === index+1 && part.case === cabinet);
+  }
+  while (phase.options[phase.selectedIndex]?.disabled) phase.selectedIndex -= 1;
   const number = Number(phase.value);
   const step = phases[number-1];
   cancelAnimationFrame(placementFrame);
@@ -553,10 +569,11 @@ function updatePhase(selected = '', mode = 'assembly') {
     !['crown-rib-fit','crown-bolts'].includes(step.key);
   byId('kit-pod-review').hidden = step.bench !== 'pods';
   byId('kit-canopy-review').hidden = mode !== 'assembly' || !/^(canopy|cupola|crown)-/.test(step.key);
+  byId('kit-case-review').hidden = mode !== 'assembly' || !['low','tall','keeper-fit'].includes(step.bench);
   if (mode === 'assembly' && step.key.startsWith('insert-drawer-')) {
     drawerPicker.value = step.key.slice('insert-drawer-'.length);
   }
-  if (!step.bench) {
+  if (!step.bench || step.bench === 'keeper-fit') {
     drawerTravel.value = '0';
     byId('kit-drawer-value').value = '0 mm';
     updateAisle?.();
@@ -627,6 +644,9 @@ async function start() {
     ? requested : phases.length));
   if (drawers.some(drawer => drawer.id === Number(query.get('drawer')))) {
     drawerPicker.value = String(Number(query.get('drawer')));
+  } else if (phases[namedPhase-1]?.caseScoped) {
+    const firstCase = allParts.find(part => part.bench === namedPhase).case;
+    drawerPicker.value = String(drawers.find(drawer => drawer.case === firstCase).id);
   }
   const fieldAisle = byId('kit-measured-aisle');
   const aisleResult = byId('kit-aisle-clearance');
