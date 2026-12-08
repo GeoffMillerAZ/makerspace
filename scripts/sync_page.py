@@ -42,6 +42,8 @@ def sync_page():
         phase, label = m[1], m[2]
         done = phase in phases
         status = 'Published for review' if done else 'Planned · Not modeled yet'
+        if phase == 'capture' and not done:
+            status = 'Private reference · Not published'
         if not done and data.get('work', {}).get('phase') == phase:
             status = 'Model under review' if data['work']['status'] == 'review' else 'In progress · Model not yet published'
         return f'<li' + (' class="done"' if done else '') + f' data-phase="{phase}"><strong>{label}</strong><span>{status}</span></li>'

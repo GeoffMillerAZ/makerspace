@@ -1,7 +1,9 @@
 # Makerspace visual contract
 
-Task: browse workshop projects, open Playhouse, inspect the actual room model,
-choose published revisions, change camera views, and download the selected GLB.
+Task: browse workshop projects, inspect the clean room model, compare proposed
+playhouse concepts and appearances, identify speculative geometry, inspect assembly
+stages, change camera views, and download the selected reviewed GLB. The original
+textured capture is a private source and is excluded from public display.
 
 Target: static GitHub Pages with a client-owned 3D island. Semantic HTML, app-owned
 CSS role variables and a pinned, locally delivered model-viewer are sufficient.
@@ -31,7 +33,7 @@ Its authored in-progress state does not certify this site. The initial explicit
 revision lookup refused; rediscovery with returned guards succeeded. The guidance
 endpoint also reported its local checkout guidance unavailable; embedded intent, adoption, runtime, metadata and commercial-reference lookups succeeded.
 
-Acceptance: real textured scan renders; presets, orbit/zoom/pan and downloads work;
+Acceptance: approved clean room and concept GLBs render; presets, orbit/zoom/pan and downloads work;
 pending reconstruction stays explicit; keyboard and narrow layouts are usable;
 loading, failure/retry, missing revision, invalid local GLB and no-JS paths are truthful;
 all assets work under the `/makerspace/` hosting prefix. Verify actual browser states,
@@ -39,6 +41,12 @@ not only static checks. Keep all model data same-origin and embedded in its GLB.
 
 
 ## Contribution loop
+
+Concept comparison extends this contract with separate concept and appearance selectors,
+explicit feasibility and engineering limits, model downloads, and plan/elevation
+evidence. Concepts are alternatives, not room revisions. The generated static page
+includes the reviewed manifest and every download link as a fallback when the manifest
+cannot be fetched. Browser, narrow and keyboard acceptance remains a publication gate.
 
 MS-UI-1 / Makerspace project and GLB revision review.
 Observed: public distribution needs a static client-owned 3D island and truthful model

@@ -5,7 +5,7 @@
 - Complete and live: https://geoffmilleraz.github.io/makerspace/ .
 - Playhouse: https://geoffmilleraz.github.io/makerspace/playhouse/ .
 - Public repository: https://github.com/GeoffMillerAZ/makerspace .
-- Pages build `63cab536a5e544e30dbf26103d20c7291db9978f` is built, with HTTPS
+- Pages build `68f98b4faff79289528443c6e0366b3e8c69e9f6` is built, with HTTPS
   enforced and `live` branch root as the source. Publication contains only site assets.
 - Verified after reconstruction publication: eight served files match local SHA256,
   including the then-public three GLBs. A real Chrome furniture download matches the reviewed
@@ -14,7 +14,7 @@
   exercised all three revisions, Top/Overview and keyboard operation. Earlier proof
   includes original scan rendering, Front, fullscreen, homepage, missing-revision
   fallback and 390 x 844 layout. Local receipts stay in ignored evidence/.
-- Local gates: `npm run check` passed and seven isolated publication/refusal tests passed.
+- Local gates: `npm run check` passed and thirteen isolated publication/refusal tests passed.
 - Implemented but not exhaustively browser-tested: all model failure/retry scenarios,
   local-file rejection cases, no-JS use and every actual mobile device/browser.
 - Revision intake and allowlisted local publication are documented in README.md.
@@ -38,7 +38,9 @@
   The browser supports viewing; furniture can be repositioned in a 3D editor.
 - Recreated neutral materials are used. Photographic texture reprojection has not
   been implemented. Native proposed couch/window arrangement is a separate study.
-- Playhouse design and closet passage remain planned. No new wall opening is modeled.
+- Concept modeling is active on the remote MacBook: compact TV-wall cockpit, wider
+  opposite-wall command deck and ground-level explorer. No concept GLB has yet
+  been accepted or published. Closet passage remains conceptual, with no new opening.
 - Dimensions, closet east boundary, door swings, short guard return and hidden stair
   geometry remain provisional. Ceilings, lower floor and the full bath are outside
   this cutaway. Verify physical dimensions and structure before fabrication.
@@ -49,4 +51,22 @@
 - Removed scan-001 from the public model list, fallback downloads and current site tree.
 - Original local source remains immutable. Clean shell/furniture remain public.
 - Historical public Git commits may retain the earlier scan blob. History removal has
-  not been performed. Current publication removal is being verified.
+  not been performed. The live manifest contains only clean shell/furniture, and the
+  old original-scan download returns HTTP 404. History-purge approval is pending.
+
+## Current concept work
+
+- C1 Remote Blender worker owns new concepts and review evidence only. First
+  checkpoint received and checksummed; access, route, storage and bearing-surface
+  issues were returned for correction. Frozen shell
+  and furniture remain unchanged. Physical ceiling height and room dimensions remain
+  unverified, inferred height is about 2.74 m. Taller child is 1.6764 m (5 ft 6 in).
+- C2 Concept comparison UI is implemented locally with native concept/appearance
+  selectors, frame/theme views, optional speculative closet checkbox, and assembly
+  image steps. Actual model/browser acceptance is pending.
+- C3 Door D01 left of the original TV is owner-confirmed as another closet. Its
+  interior is unscanned. A separate muted estimate layer is being modeled and must
+  be distinguished from surveyed geometry.
+- C4 Ready-made cushion candidates and CNC manufacturing precedents are researched
+  locally. Support sizing, anchorage, upstairs floor capacity, barrier/entrapment
+  safety and actual access remain engineering gates. Ceiling anchoring is not assumed.
