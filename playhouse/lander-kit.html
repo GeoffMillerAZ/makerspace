@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lander-kit.css">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
-<script type="module" src="../assets/lander-kit.js"></script>
+<script type="module" src="../assets/lander-kit.js?v=phases-16"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to build review</a>
@@ -20,11 +20,18 @@
 <div id="kit-stage" class="model-stage showing-section"><img id="kit-poster" src="../assets/concepts/lunar-command-lander-r03-studio.png" alt="Lunar Lander r03 design render"></div>
 <div class="kit-controls">
 <label for="kit-room"><input id="kit-room" type="checkbox" disabled> Show room and furniture</label>
-<label for="kit-phase">Construction phase <select id="kit-phase" disabled>
-<option value="6">6 · Finished design</option><option value="1">1 · Floor protection and uprights</option><option value="2">2 · Deck support</option><option value="3">3 · Stairs, gate and barriers</option><option value="4">4 · Cabin and habitat shell</option><option value="5">5 · Interior and storage</option></select></label>
-<label for="kit-spread">Explode modules <input id="kit-spread" type="range" min="0" max="100" value="0" disabled> <output id="kit-percent" for="kit-spread">0%</output></label>
+<div class="kit-stepper" aria-label="Build phase navigation">
+<button class="view-button" id="kit-start" disabled>Start build</button>
+<button class="view-button" id="kit-prev-phase" disabled>Previous phase</button>
+<button class="view-button" id="kit-next-phase" disabled>Next phase</button>
+<output id="kit-phase-count" aria-live="polite"></output>
+</div>
+<label for="kit-phase">Construction phase <select id="kit-phase" disabled></select></label>
+<label for="kit-explode-mode">Explode <select id="kit-explode-mode" disabled><option value="phases">Phase groups</option><option value="parts">Parts in current phase</option></select></label>
+<label for="kit-spread">Spread <input id="kit-spread" type="range" min="0" max="100" value="0" disabled> <output id="kit-percent" for="kit-spread">0%</output></label>
 <button class="view-button" id="kit-reset" disabled>Reset camera</button>
 <button class="view-button" id="kit-rear" disabled>Rear view</button>
+<button class="view-button" id="kit-storage" aria-pressed="false" disabled>Stair storage cutaway</button>
 </div>
 <p id="section-help" class="hint">Drag to orbit. Scroll or pinch to zoom. Focus the model and use arrow keys to pan.</p>
 <p id="kit-status" class="viewer-note" role="status">Loading interactive model…</p>
@@ -48,9 +55,16 @@
 <section class="kit-section" aria-labelledby="plywood-heading">
 <h2 id="plywood-heading">Plywood sheets</h2>
 <p>Rectangular rough blanks surround the modeled parts. The layouts use 4 × 8 ft stock, 12 mm edge clearance and 8 mm between blanks. Shaded profiles show the outer envelope of planar pieces where available. They omit holes and concave details. Dashed blanks reserve stock for pieces needing a planned split. Final profiles, grain, seams and machining are still open.</p>
+<div class="kit-stepper" aria-label="Sheet navigation">
+<button class="view-button" id="kit-prev-sheet" disabled>Previous sheet</button>
 <label for="kit-sheet">Sheet <select id="kit-sheet" disabled></select></label>
+<button class="view-button" id="kit-next-sheet" disabled>Next sheet</button>
+<output id="kit-sheet-count" aria-live="polite"></output>
+<label for="kit-paint"><input id="kit-paint" type="checkbox" disabled> Paint colors</label>
+</div>
+<p id="kit-finish-help" hidden>Swatches are model finish references. Confirm paint samples and neutral internal faces before finishing.</p>
 <div id="kit-nest"></div>
-<div class="kit-table"><table><caption>Blanks on selected sheet</caption><thead><tr><th scope="col">Blank</th><th scope="col">Model part</th><th scope="col">Rough size</th></tr></thead><tbody id="kit-panels"></tbody></table></div>
+<div class="kit-table"><table><caption>Blanks on selected sheet</caption><thead><tr><th scope="col">Blank</th><th scope="col">Model part</th><th scope="col">Rough size</th><th id="kit-finish-heading" scope="col" hidden>Finish reference</th></tr></thead><tbody id="kit-panels"></tbody></table></div>
 </section>
 <section class="kit-section" aria-labelledby="lumber-heading">
 <h2 id="lumber-heading">2×4 stock and materials estimate</h2>

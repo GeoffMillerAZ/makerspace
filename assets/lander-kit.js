@@ -9,26 +9,42 @@ const room = byId('kit-room');
 const inspectPart = byId('kit-part');
 const sheet = byId('kit-sheet');
 const status = byId('kit-status');
-const names = ['Floor and uprights', 'Deck support', 'Access and barriers', 'Shell', 'Interior', 'Finishing'];
-const notes = [
-  'Locate floor bearings and check the upstairs joists. The study shows six paired 2×4 uprights. Use checked ties to verified wall framing with solid spacers at the wall gap. Keep gravity support on the floor.',
-  'Set beams and deck modules on the uprights. Size spans and connections for occupants, an adult assisting and movement. Check sway, sliding, overturning and floor reactions. Beam sizes and connector schedules remain open.',
-  'Assemble and check the stairs, landing, inward gate and guards. Three color-coded inserts show potential toy bin space. Side access through the current enclosure is unresolved. Guard panels, handholds and stair supports must remain continuous or be redesigned before cutting.',
-  'Fit planar shell facets and align the rear closure panels on one wall-side plane. Keep them removable where the wall ties need access. The added projecting lip and light housings are decorative. Check walkway and bump clearance and keep their mounts independent of the guard.',
-  'Fit the fixed workbench and its proposed plywood back between the end panels. The back could stiffen the cabinet if its joints transfer the load. Keep main frame bracing independent until that path is verified. Fit removable controls, cushions and storage afterward.',
-  'Fit the separately painted trim and removable low-voltage light modules. Confirm debris-free routes, smooth edges and service access. Paint, hardware and electrical specification remain open.'
+const explodeMode = byId('kit-explode-mode');
+const storage = byId('kit-storage');
+const paint = byId('kit-paint');
+const phases = [
+  ['Floor protection and runners', 'Locate protected bearings and verify the upstairs joists before sizing the runners.', [-.15,-.35,0]],
+  ['Paired 2×4 uprights', 'Each upright consists of two separate nominal 2×4s. Keep the assembly square and confirm bearing and connections.', [-.15,-.15,0]],
+  ['Deck beams and wall ties', 'Set the beams on the uprights. Check spans, lateral restraint, connections and wall framing before sizing hardware.', [0,.1,.12]],
+  ['Deck floor modules', 'Fit the removable deck modules and verify bearing at seams, supported edges and the transfer opening.', [0,.32,.12]],
+  ['Stair boxes and landing support', 'Locate the six stair boxes and landing support. Confirm stair footing and floor reactions. These are closed box envelopes.', [-1.1,0,.35]],
+  ['Treads and landing surface', 'Fit the tread surfaces and upper landing. Field-check risers, clearance and the transition onto the deck.', [-1.1,.25,.35]],
+  ['Fixed stair and cockpit guards', 'Fit the protective side panels, cockpit barriers and handholds. Keep the continuous guard until the stair storage access is engineered.', [-1.4,.36,.35]],
+  ['Gate and transfer returns', 'Install the inward gate and its transfer returns. Check the motion and full-size passage before choosing hardware.', [-1.4,.48,.65]],
+  ['Planetary habitat panels', 'Fit the lower wall modules around the habitat opening and keep the passage clear.', [.38,.45,0]],
+  ['Cockpit hull and nose', 'Set the cockpit facets and projecting trim. Keep the decorative nose and its mounts independent of the guard.', [.4,.7,0]],
+  ['Flat rear closure', 'Align the ten rear panels on the common wall-side plane and preserve removable access to the wall ties.', [.4,.6,-.48]],
+  ['Canopy, windows and portholes', 'Fit the roof facets and framed glazing. Check panel retention and any barrier role before fabrication.', [.45,1.02,0]],
+  ['Cabinets, shelves and stair bins', 'Fit fixed storage first. Use Stair storage cutaway to inspect the three proposed inserts. Their side access remains unresolved.', [1.1,.25,.4]],
+  ['Workbench and interior fixtures', 'Fit the fixed workbench and its plywood back. Credit the back as bracing only after its joints and load path are verified.', [1.1,.45,.4]],
+  ['Seats and controls', 'Fit the cushions and removable controls. Check reach, seat retention and service access.', [1.2,.68,.55]],
+  ['Layered trim and lighting', 'Fit separately painted layers and removable low-voltage lights. Confirm wiring access and clearance.', [.5,1.1,.9]]
 ];
-const offsets = [[-.15,-.35,0],[0,.1,.12],[-1.1,0,.35],[.4,.75,0],[1.1,.25,.4],[.5,1.1,.9]];
+const lastPhase = phases.length;
+const binPhase = 13;
+const uprightPhase = 2;
 const stockNames = {threeQuarter:'¾ in plywood',half:'½ in plywood'};
 const units = length => `${length} mm (${(length / 25.4).toFixed(2)} in)`;
 let model;
 let updateModel;
+let resetView;
+let focusPart;
 const abort = new AbortController();
 
-function partGeometry(object, cuts) {
+function partGeometry(object, cuts, section) {
   object.updateWorldMatrix(true, true);
   const center = object.worldToLocal(new Box3().setFromObject(object).getCenter(new Vector3()));
-  const material = new MeshStandardMaterial({color: 0xc69453, roughness: .78});
+  const colors = [0xc69453,0xb68146];
   const replacement = new Group();
   object.parent.add(replacement);
   replacement.position.copy(object.position);
@@ -36,9 +52,13 @@ function partGeometry(object, cuts) {
   replacement.scale.copy(object.scale);
   object.visible = false;
   for (const cut of cuts) {
-    const stud = new Mesh(new BoxGeometry(.038, cut.length / 1000, .089), material);
+    const [width,depth] = section.map(mm => mm/1000);
+    const material = new MeshStandardMaterial({color:colors[cut.side === -1 ? 0 : 1],roughness:.78});
+    const stud = new Mesh(new BoxGeometry(width,cut.length/1000,depth),material);
+    stud.userData.boardSide = cut.side;
     stud.position.copy(center);
-    stud.position.x += cut.side * .019;
+    stud.position.x += cut.side * width / 2;
+    stud.userData.originalX = stud.position.x;
     replacement.add(stud);
   }
   return replacement;
@@ -112,26 +132,62 @@ function prepare(gltf,data) {
       object.visible = false;
       continue;
     }
-    entries.set(part.id, cuts.length ? partGeometry(object,cuts) : object);
+    entries.set(part.id, cuts.length ? partGeometry(object,cuts,data.uprightSectionMm) : object);
   }
   addOptions(assembly,entries,data.parts);
+  const perPhase = new Map();
   const objects = data.parts.filter(part => !part.name.includes('isolation pad')).map(part => {
     const object = entries.get(part.id);
     if (!object) throw new Error('Proposed part missing');
-    const world = new Vector3(...offsets[part.phase-1]);
-    const motion = object.parent.worldToLocal(world).sub(object.parent.worldToLocal(new Vector3()));
+    const ordinal = perPhase.get(part.phase) ?? 0;
+    perPhase.set(part.phase,ordinal+1);
+    const toLocal = vector => object.parent.worldToLocal(vector)
+      .sub(object.parent.worldToLocal(new Vector3()));
+    const motion = toLocal(new Vector3(...phases[part.phase-1][2]));
+    const angle = ordinal * 2.399963;
+    const radius = Math.min(.8,.12 + Math.sqrt(ordinal)*.145);
+    const separate = toLocal(new Vector3(Math.cos(angle)*radius,
+      ((ordinal%5)-2)*.11,Math.sin(angle)*radius));
     if (part.id.startsWith('B')) motion.x -= .82;
-    return {object,part,motion,origin:object.position.clone()};
+    return {object,part,motion,separate,origin:object.position.clone()};
   });
   updateModel = () => {
-    for (const object of context) object.visible = room.checked;
-    for (const {object,part,motion,origin} of objects) {
-      object.visible = part.phase <= Number(phase.value) && (!inspectPart.value || part.id === inspectPart.value);
-      object.position.copy(origin).addScaledVector(motion,Number(spread.value)/100);
+    const active = Number(phase.value);
+    const fraction = Number(spread.value)/100;
+    const partsMode = explodeMode.value === 'parts';
+    const cutaway = storage.getAttribute('aria-pressed') === 'true';
+    for (const object of context) object.visible = room.checked && !cutaway;
+    for (const {object,part,motion,separate,origin} of objects) {
+      const name = part.name.toLowerCase();
+      const stair = (part.phase === 5 || part.phase === 6) && !/step box [456]$/.test(name);
+      object.visible = cutaway ? stair || part.id.startsWith('B') :
+        part.phase <= active && (!inspectPart.value || part.id === inspectPart.value);
+      object.position.copy(origin);
+      const amount = cutaway || (partsMode && active !== part.phase) ? 0 : fraction;
+      object.position.addScaledVector(partsMode ? separate : motion,amount);
+      if (part.phase === uprightPhase) {
+        for (const stud of object.children) {
+          const {originalX,boardSide} = stud.userData;
+          if (boardSide) stud.position.x = originalX + boardSide * (partsMode ? amount * .11 : 0);
+        }
+      }
     }
+    const message = cutaway ? 'Showing three proposed stair bins with the guard removed in this view.'
+      : inspectPart.value ? `Showing part ${inspectPart.value}.`
+      : active === lastPhase ? 'Showing the full assembly with proposed upright, trim, lighting and bin modules.'
+      : `Showing construction through phase ${active} of ${lastPhase}.`;
+    if (status.textContent !== message) status.textContent = message;
     model?.refresh();
   };
-  updateModel();
+  focusPart = id => {
+    const object = entries.get(id);
+    if (!object || !model) return;
+    const bounds = new Box3().setFromObject(object);
+    const distance = Math.max(1.45,bounds.getSize(new Vector3()).length()*2.35);
+    model.setView({name:'detail',detail:{
+      target:bounds.getCenter(new Vector3()).toArray(),orbit:[-35,76,distance]
+    }});
+  };
   return assembly;
 }
 
@@ -151,6 +207,7 @@ function selectablePart(part) {
   button.addEventListener('click', () => {
     phase.value = String(Math.max(Number(phase.value),part.phase));
     updatePhase(part.id);
+    focusPart(part.id);
     byId('assembly-heading').scrollIntoView({block:'start'});
     inspectPart.focus({preventScroll:true});
   });
@@ -161,36 +218,77 @@ function svgElement(tag,attrs) {
   for (const [key,value] of Object.entries(attrs)) element.setAttribute(key,value);
   return element;
 }
+function stepper(select, previous, next, onChange) {
+  for (const [id,delta] of [[previous,-1],[next,1]]) {
+    const button = byId(id);
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      select.selectedIndex += delta;
+      onChange();
+    });
+  }
+  return () => {
+    byId(previous).setAttribute('aria-disabled',select.selectedIndex === 0);
+    byId(next).setAttribute('aria-disabled',select.selectedIndex === select.length-1);
+  };
+}
+function finishCell(finishes) {
+  const box = document.createElement('div');
+  for (const finish of finishes) {
+    const line = document.createElement('div');
+    line.className = 'kit-finish';
+    const swatch = document.createElement('span');
+    swatch.className = 'kit-swatch';
+    swatch.style.backgroundColor = finish.hex;
+    line.append(swatch,`${finish.name} ${finish.hex.toUpperCase()}`);
+    box.append(line);
+  }
+  if (!finishes.length) box.textContent = 'Confirm finish';
+  return box;
+}
 function presentStock(data) {
   const byPart = new Map(data.parts.map(p => [p.id,p]));
   const [width,height] = data.sheetSize;
   for (const [i,item] of data.sheets.entries()) sheet.add(new Option(`Sheet ${i+1} · ${stockNames[item.stock]}`,i));
   function renderSheet() {
     const item = data.sheets[Number(sheet.value)];
+    byId('kit-finish-help').hidden = !paint.checked;
+    byId('kit-finish-heading').hidden = !paint.checked;
+    byId('kit-sheet-count').value = `Sheet ${Number(sheet.value)+1} of ${data.sheets.length}`;
+    syncSheets();
     const svg = svgElement('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`Sheet ${Number(sheet.value)+1} rough blank layout`});
     svg.append(svgElement('rect',{width,height,fill:'#f3e6cc',stroke:'#a88b5c','stroke-width':8}));
     const table = byId('kit-panels');
     table.replaceChildren();
     for (const p of item.panels) {
       const rect = svgElement('rect',{x:p.x,y:p.y,width:p.w,height:p.h,class:p.split?'kit-blank split':'kit-blank'});
+      const finishes = byPart.get(p.part).finishes;
+      const shade = paint.checked ? finishes[0]?.hex : null;
+      if (shade) rect.style.fill = shade;
       const title = svgElement('title',{});
-      title.textContent = `${p.id} ${p.part} · ${p.w} × ${p.h} mm`;
+      title.textContent = `${p.id} ${p.part} · ${p.w} × ${p.h} mm${paint.checked ? ' · ' + finishes.map(f => f.name).join(', ') : ''}`;
       rect.append(title);
       svg.append(rect);
       if (p.outline?.length > 2) {
         const points = p.outline.map(([x,y]) => `${p.x+3+x},${p.y+3+y}`).join(' ');
-        svg.append(svgElement('polygon',{points,fill:'#75a58e',stroke:'#315f4b','stroke-width':2}));
+        svg.append(svgElement('polygon',{points,fill:shade ?? '#75a58e',stroke:'#315f4b','stroke-width':2}));
       }
       if (p.w >= 95 && p.h >= 34) {
-        const label = svgElement('text',{x:p.x+8,y:p.y+25,'font-size':24,fill:'#173f35'});
+        const label = svgElement('text',{x:p.x+8,y:p.y+25,'font-size':24,fill:'#173f35',stroke:'#fff','stroke-width':5,'paint-order':'stroke'});
         label.textContent = p.id;
         svg.append(label);
       }
-      row(table,[p.id,selectablePart(byPart.get(p.part)),`${p.w} × ${p.h} mm${p.split?' · split allowance':''}`]);
+      const columns = [p.id,selectablePart(byPart.get(p.part)),`${p.w} × ${p.h} mm${p.split?' · split allowance':''}`];
+      if (paint.checked) columns.push(finishCell(finishes));
+      row(table,columns);
     }
     byId('kit-nest').replaceChildren(svg);
   }
+  const syncSheets = stepper(sheet,'kit-prev-sheet','kit-next-sheet',renderSheet);
   sheet.disabled = false;
+  paint.disabled = false;
+  paint.addEventListener('change',renderSheet);
   sheet.addEventListener('change',renderSheet);
   renderSheet();
   const cuts = data.boards.flat();
@@ -223,26 +321,39 @@ function presentStock(data) {
 }
 
 let allParts = [];
+let syncPhases;
+let uprightSection = [];
 function updatePhase(selected = '') {
   const number = Number(phase.value);
+  const restore = !selected && (inspectPart.value || storage.getAttribute('aria-pressed') === 'true');
   inspectPart.replaceChildren(new Option('All visible parts',''));
   for (const part of allParts.filter(p => p.phase <= number && !p.name.includes('isolation pad'))) {
     inspectPart.add(new Option(`${part.id} · ${part.name.split(' | ').at(-1)}`,part.id));
   }
   inspectPart.value = selected;
-  byId('kit-phase-note').textContent = `${names[number-1]}. ${notes[number-1]}`;
+  storage.setAttribute('aria-pressed','false');
+  byId('kit-phase-count').value = `Phase ${number} of ${lastPhase}`;
+  byId('kit-phase-note').textContent = `${phases[number-1][0]}. ${phases[number-1][1]}`;
+  syncPhases();
+
   updateSelection();
+  if (restore) resetView?.();
 }
 function updateSelection() {
   const part = allParts.find(p => p.id === inspectPart.value);
-  byId('kit-part-note').textContent = part ? `Isolating ${part.id} · ${names[part.phase-1]}` : 'Earlier phases stay visible as you advance.';
+  const upright = part?.phase === uprightPhase;
+  const detail = upright ? ` · two separate boards, each ${uprightSection.join(' × ')} mm actual cross-section` : '';
+  byId('kit-part-note').textContent = part ? `Isolating ${part.id} · ${phases[part.phase-1][0]}${detail}` : 'Earlier phases stay visible as you advance.';
   updateModel?.();
 }
 async function start() {
-  const response = await fetch('./lander-kit.json',{signal:abort.signal});
+  const response = await fetch('./lander-kit.json?v=phases-16',{signal:abort.signal});
   if (!response.ok) throw new Error('Stock estimate unavailable');
   const data = await response.json();
   allParts = data.parts;
+  uprightSection = data.uprightSectionMm;
+  phases.forEach(([name],index) => phase.add(new Option(`${index+1} · ${name}`,index+1)));
+  phase.value = String(lastPhase);
   const renderSheet = presentStock(data);
   try {
     model = await openSection(stage,`../assets/models/${data.source}`,abort.signal,{
@@ -252,18 +363,52 @@ async function start() {
     });
     const distanceScale = () => 1 + Number(spread.value) / 250;
     const reset = () => model.setView({name:'overview',distanceScale:distanceScale()});
+    resetView = reset;
     model.setCut({direction:'Top',percent:0,showPlane:false});
     reset();
-    for (const control of [phase,spread,room,inspectPart,byId('kit-reset'),byId('kit-rear')]) control.disabled = false;
-    byId('kit-reset').addEventListener('click', reset);
+    for (const control of [phase,spread,room,inspectPart,explodeMode,storage,byId('kit-start'),byId('kit-reset'),byId('kit-rear')]) control.disabled = false;
+    syncPhases = stepper(phase,'kit-prev-phase','kit-next-phase',updatePhase);
+    byId('kit-start').addEventListener('click', () => {
+      phase.value = '1';
+      updatePhase();
+      reset();
+    });
+    const viewStorage = () => model.setView({name:'detail',detail:{target:[1.45,.04,-3.4],orbit:[-72,74,4.15]}});
+    byId('kit-reset').addEventListener('click', () => {
+      if (storage.getAttribute('aria-pressed') === 'true') viewStorage();
+      else reset();
+    });
+    explodeMode.addEventListener('change',updateModel);
+    storage.addEventListener('click', () => {
+      if (storage.getAttribute('aria-pressed') === 'true') {
+        updatePhase();
+        reset();
+        return;
+      }
+      phase.value = String(binPhase);
+      room.checked = false;
+      updatePhase();
+      storage.setAttribute('aria-pressed','true');
+      byId('kit-phase-note').textContent = 'Stair storage cutaway. Three proposed bins sit inside the higher stair boxes. The cutaway hides the outer guard and solid box placeholders to reveal the reserved volume. Side access and guard continuity still need a design.';
+      viewStorage();
+      updateModel();
+    });
     byId('kit-rear').addEventListener('click', () => {
       room.checked = false;
-      updateModel();
+      updatePhase();
       model.setView({name:'rear',distanceScale:distanceScale()});
     });
     phase.addEventListener('change', () => updatePhase());
-    inspectPart.addEventListener('change',updateSelection);
-    room.addEventListener('change',updateModel);
+    inspectPart.addEventListener('change', () => {
+      if (storage.getAttribute('aria-pressed') === 'true') updatePhase(inspectPart.value);
+      else updateSelection();
+      if (inspectPart.value) focusPart(inspectPart.value);
+      else reset();
+    });
+    room.addEventListener('change', () => {
+      if (storage.getAttribute('aria-pressed') === 'true') updatePhase();
+      else updateModel();
+    });
     let lastScale = distanceScale();
     spread.addEventListener('input', () => {
       const nextScale = distanceScale();
@@ -275,7 +420,6 @@ async function start() {
     updatePhase();
     renderSheet();
     byId('kit-poster').hidden = true;
-    status.textContent = 'Showing the full assembly with proposed upright, trim, lighting and bin modules.';
   } catch(error) {
     model?.dispose();
     model = undefined;
