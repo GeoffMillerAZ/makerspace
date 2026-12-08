@@ -114,7 +114,7 @@ function fitMesh(object,part) {
       }
       position.setZ(i,z);
     }
-    if (part.panelCut) mesh.geometry = trimPanel(mesh.geometry,part.panelCut);
+    for (const cut of part.panelCuts ?? []) mesh.geometry = trimPanel(mesh.geometry,cut);
     position.needsUpdate = true;
     mesh.geometry.computeVertexNormals();
     mesh.geometry.computeBoundingBox();
@@ -142,7 +142,7 @@ export function buildLanderGeometry(gltf,data) {
       object.visible = false;
       continue;
     }
-    if (part.wallFit || part.xSplice || part.zRearFace || part.panelCut) fitMesh(object,part);
+    if (part.wallFit || part.xSplice || part.zRearFace || part.panelCuts) fitMesh(object,part);
     const entry = cuts.length ? partGeometry(object,cuts,data.uprightSectionMm) : object;
     entry.position.z += part.rearShift ?? 0;
     if (part.shiftMm) entry.position.add(new Vector3(...part.shiftMm.map(mm=>mm/1000)));
