@@ -528,6 +528,51 @@
       "placement": false,
       "stair": false,
       "detail": false
+    },
+    {
+      "key": "pods-bench",
+      "name": "Bench \u00b7 Match the light pod layers",
+      "note": "Match the backing plates, spacers and front rings by side before painting. Explode the parts to check the order of the flat CNC profiles.",
+      "bench": "pods",
+      "placement": false,
+      "stair": false,
+      "detail": false
+    },
+    {
+      "key": "pods-backs",
+      "name": "Place the light pod backing plates",
+      "note": "Offer up the rear plates separately and check alignment on the nose. Hardware and attachment to the nose remain provisional.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
+    },
+    {
+      "key": "pods-rings",
+      "name": "Place the painted pod spacer layers",
+      "note": "Stack the four marked rings from back to front. Keep the center clear for the lens cartridge and service access.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
+    },
+    {
+      "key": "pods-bezels",
+      "name": "Fit the removable pod bezels",
+      "note": "Fit both front rings and preserve access to release them from the room side.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
+    },
+    {
+      "key": "pods-inserts",
+      "name": "Seat the two removable light inserts",
+      "note": "Offer up the lens envelopes through the front rings. Select the actual light assembly, retention and wire route before making the final housings.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
     }
   ],
   "stairReadyPhase": 39,
@@ -836,6 +881,8 @@
     418,
     419,
     420,
+    479,
+    480,
     490,
     491,
     492,
@@ -1645,30 +1692,6 @@
         {
           "name": "Ivory",
           "hex": "#e5d9c3"
-        }
-      ]
-    },
-    {
-      "id": "L064",
-      "node": 479,
-      "name": "ART | landing shoulder amber lamp 1",
-      "phase": 58,
-      "finishes": [
-        {
-          "name": "Warm light",
-          "hex": "#ffb863"
-        }
-      ]
-    },
-    {
-      "id": "L065",
-      "node": 480,
-      "name": "ART | landing shoulder amber lamp 2",
-      "phase": 58,
-      "finishes": [
-        {
-          "name": "Warm light",
-          "hex": "#ffb863"
         }
       ]
     },
@@ -8823,23 +8846,305 @@
     },
     {
       "id": "N02",
-      "phase": 58,
-      "name": "Port light pod",
+      "phase": 60,
+      "name": "Port light pod \u00b7 Backing plate",
+      "module": "light-pod-1",
+      "pod": {
+        "shape": "back",
+        "layer": 0,
+        "centerMm": [
+          1224,
+          1425,
+          -1513.5
+        ]
+      },
       "finishes": [
         {
           "name": "Navy graphite",
           "hex": "#263443"
         }
-      ]
+      ],
+      "bench": 59
     },
     {
       "id": "N03",
-      "phase": 58,
-      "name": "Starboard light pod",
+      "phase": 61,
+      "name": "Port light pod \u00b7 Inner spacer 1",
+      "module": "light-pod-1",
+      "pod": {
+        "shape": "ring",
+        "layer": 1,
+        "centerMm": [
+          1224,
+          1425,
+          -1525.5
+        ]
+      },
       "finishes": [
         {
           "name": "Navy graphite",
           "hex": "#263443"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N04",
+      "phase": 61,
+      "name": "Port light pod \u00b7 Inner spacer 2",
+      "module": "light-pod-1",
+      "pod": {
+        "shape": "ring",
+        "layer": 2,
+        "centerMm": [
+          1224,
+          1425,
+          -1537.5
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Slate blue",
+          "hex": "#586b7a"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N05",
+      "phase": 61,
+      "name": "Port light pod \u00b7 Inner spacer 3",
+      "module": "light-pod-1",
+      "pod": {
+        "shape": "ring",
+        "layer": 3,
+        "centerMm": [
+          1224,
+          1425,
+          -1549.5
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Navy graphite",
+          "hex": "#263443"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N06",
+      "phase": 61,
+      "name": "Port light pod \u00b7 Ivory collar",
+      "module": "light-pod-1",
+      "pod": {
+        "shape": "ring",
+        "layer": 4,
+        "centerMm": [
+          1224,
+          1425,
+          -1561.5
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Ivory",
+          "hex": "#e3dcc9"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N07",
+      "phase": 62,
+      "name": "Port light pod \u00b7 Removable bezel",
+      "module": "light-pod-1",
+      "pod": {
+        "shape": "ring",
+        "layer": 5,
+        "centerMm": [
+          1224,
+          1425,
+          -1573.5
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Navy graphite",
+          "hex": "#263443"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N08",
+      "phase": 63,
+      "name": "Port light pod \u00b7 removable insert envelope",
+      "module": "light-pod-1",
+      "pod": {
+        "shape": "insert",
+        "centerMm": [
+          1224,
+          1425,
+          -1580
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Cyan lens",
+          "hex": "#5be7fa"
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "phase": 60,
+      "name": "Starboard light pod \u00b7 Backing plate",
+      "module": "light-pod-2",
+      "pod": {
+        "shape": "back",
+        "layer": 0,
+        "centerMm": [
+          3019,
+          1425,
+          -1513.5
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Navy graphite",
+          "hex": "#263443"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N10",
+      "phase": 61,
+      "name": "Starboard light pod \u00b7 Inner spacer 1",
+      "module": "light-pod-2",
+      "pod": {
+        "shape": "ring",
+        "layer": 1,
+        "centerMm": [
+          3019,
+          1425,
+          -1525.5
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Navy graphite",
+          "hex": "#263443"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N11",
+      "phase": 61,
+      "name": "Starboard light pod \u00b7 Inner spacer 2",
+      "module": "light-pod-2",
+      "pod": {
+        "shape": "ring",
+        "layer": 2,
+        "centerMm": [
+          3019,
+          1425,
+          -1537.5
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Slate blue",
+          "hex": "#586b7a"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N12",
+      "phase": 61,
+      "name": "Starboard light pod \u00b7 Inner spacer 3",
+      "module": "light-pod-2",
+      "pod": {
+        "shape": "ring",
+        "layer": 3,
+        "centerMm": [
+          3019,
+          1425,
+          -1549.5
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Navy graphite",
+          "hex": "#263443"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N13",
+      "phase": 61,
+      "name": "Starboard light pod \u00b7 Ivory collar",
+      "module": "light-pod-2",
+      "pod": {
+        "shape": "ring",
+        "layer": 4,
+        "centerMm": [
+          3019,
+          1425,
+          -1561.5
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Ivory",
+          "hex": "#e3dcc9"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N14",
+      "phase": 62,
+      "name": "Starboard light pod \u00b7 Removable bezel",
+      "module": "light-pod-2",
+      "pod": {
+        "shape": "ring",
+        "layer": 5,
+        "centerMm": [
+          3019,
+          1425,
+          -1573.5
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Navy graphite",
+          "hex": "#263443"
+        }
+      ],
+      "bench": 59
+    },
+    {
+      "id": "N15",
+      "phase": 63,
+      "name": "Starboard light pod \u00b7 removable insert envelope",
+      "module": "light-pod-2",
+      "pod": {
+        "shape": "insert",
+        "centerMm": [
+          3019,
+          1425,
+          -1580
+        ]
+      },
+      "finishes": [
+        {
+          "name": "Cyan lens",
+          "hex": "#5be7fa"
         }
       ]
     }
@@ -9007,14 +9312,6 @@
     },
     {
       "part": "L063",
-      "reason": "Finish, graphic or lighting allowance"
-    },
-    {
-      "part": "L064",
-      "reason": "Finish, graphic or lighting allowance"
-    },
-    {
-      "part": "L065",
       "reason": "Finish, graphic or lighting allowance"
     },
     {
@@ -9346,6 +9643,14 @@
       "reason": "Confirm wall studs, the gap and access. Design restraint blocking and fasteners."
     },
     {
+      "part": "N08",
+      "reason": "Select a light cartridge and design its retention, wiring access and mounting."
+    },
+    {
+      "part": "N15",
+      "reason": "Select a light cartridge and design its retention, wiring access and mounting."
+    },
+    {
       "part": "M017",
       "reason": "Select rated slides, stops and latches. Verify open aisle, tip resistance, pinch points and simultaneous use."
     },
@@ -9386,6 +9691,46 @@
       "reason": "Verify joints before crediting the cabinet back as bracing"
     }
   ],
+  "podGeometry": {
+    "outlineMm": [
+      [
+        -95,
+        -34
+      ],
+      [
+        -72,
+        -57.5
+      ],
+      [
+        72,
+        -57.5
+      ],
+      [
+        95,
+        -34
+      ],
+      [
+        95,
+        34
+      ],
+      [
+        72,
+        57.5
+      ],
+      [
+        -72,
+        57.5
+      ],
+      [
+        -95,
+        34
+      ]
+    ],
+    "pocketDiameterMm": 84,
+    "insertDiameterMm": 72,
+    "layerMm": 12,
+    "insertDepthMm": 14
+  },
   "sheetSize": [
     2438,
     1219
@@ -21657,21 +22002,89 @@
         },
         {
           "id": "P313",
-          "part": "N02",
+          "part": "N05",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 1850,
           "y": 1069
         },
         {
           "id": "P314",
-          "part": "N03",
+          "part": "N06",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 2054,
           "y": 1069
         }
@@ -21891,6 +22304,40 @@
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 2218,
           "y": 1029
         }
@@ -22088,23 +22535,347 @@
         },
         {
           "id": "P316",
-          "part": "N03",
+          "part": "N09",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 1926,
           "y": 650
         },
         {
           "id": "P317",
-          "part": "N03",
+          "part": "N10",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 2130,
           "y": 650
+        },
+        {
+          "id": "P318",
+          "part": "N11",
+          "stock": "half",
+          "w": 196,
+          "h": 121,
+          "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
+          "x": 1926,
+          "y": 779
+        },
+        {
+          "id": "P319",
+          "part": "N12",
+          "stock": "half",
+          "w": 196,
+          "h": 121,
+          "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
+          "x": 1926,
+          "y": 908
+        },
+        {
+          "id": "P320",
+          "part": "N13",
+          "stock": "half",
+          "w": 196,
+          "h": 121,
+          "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
+          "x": 2130,
+          "y": 779
+        },
+        {
+          "id": "P321",
+          "part": "N14",
+          "stock": "half",
+          "w": 196,
+          "h": 121,
+          "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
+          "x": 2130,
+          "y": 908
+        },
+        {
+          "id": "P075",
+          "part": "L129",
+          "stock": "half",
+          "w": 416,
+          "h": 35,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              1.1
+            ],
+            [
+              0.8,
+              0.6
+            ],
+            [
+              2.1,
+              0.2
+            ],
+            [
+              3.8,
+              0.1
+            ],
+            [
+              5.5,
+              0.0
+            ],
+            [
+              397.4,
+              7.4
+            ],
+            [
+              401.0,
+              7.7
+            ],
+            [
+              402.5,
+              8.1
+            ],
+            [
+              403.7,
+              8.7
+            ],
+            [
+              409.5,
+              27.7
+            ],
+            [
+              408.7,
+              28.3
+            ],
+            [
+              407.4,
+              28.6
+            ],
+            [
+              404.0,
+              28.8
+            ],
+            [
+              12.1,
+              21.5
+            ],
+            [
+              8.5,
+              21.1
+            ],
+            [
+              7.0,
+              20.7
+            ],
+            [
+              5.8,
+              20.1
+            ]
+          ],
+          "x": 1926,
+          "y": 1037
         },
         {
           "id": "P048",
@@ -22184,90 +22955,6 @@
             ]
           ],
           "x": 1539,
-          "y": 1179
-        },
-        {
-          "id": "P084",
-          "part": "L138",
-          "stock": "half",
-          "w": 333,
-          "h": 27,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              5.7
-            ],
-            [
-              0.9,
-              5.2
-            ],
-            [
-              2.1,
-              5.0
-            ],
-            [
-              3.6,
-              4.8
-            ],
-            [
-              5.2,
-              4.7
-            ],
-            [
-              321.3,
-              0.0
-            ],
-            [
-              322.9,
-              0.1
-            ],
-            [
-              324.4,
-              0.2
-            ],
-            [
-              325.6,
-              0.5
-            ],
-            [
-              326.5,
-              1.0
-            ],
-            [
-              326.5,
-              14.9
-            ],
-            [
-              325.7,
-              15.4
-            ],
-            [
-              324.4,
-              15.7
-            ],
-            [
-              321.3,
-              16.0
-            ],
-            [
-              5.3,
-              20.7
-            ],
-            [
-              2.1,
-              20.4
-            ],
-            [
-              0.9,
-              20.2
-            ],
-            [
-              0.0,
-              19.7
-            ]
-          ],
-          "x": 1912,
           "y": 1179
         },
         {
@@ -22444,10 +23131,10 @@
         }
       ],
       "offcut": {
-        "x": 1926,
-        "y": 779,
-        "w": 500,
-        "h": 303
+        "x": 2385,
+        "y": 12,
+        "w": 41,
+        "h": 1195
       }
     },
     {
@@ -22885,11 +23572,45 @@
         },
         {
           "id": "P315",
-          "part": "N03",
+          "part": "N07",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 2155,
           "y": 998
         },
@@ -22978,86 +23699,6 @@
           "y": 338
         },
         {
-          "id": "P075",
-          "part": "L129",
-          "stock": "half",
-          "w": 416,
-          "h": 35,
-          "split": false,
-          "outline": [
-            [
-              0.0,
-              1.1
-            ],
-            [
-              0.8,
-              0.6
-            ],
-            [
-              2.1,
-              0.2
-            ],
-            [
-              3.8,
-              0.1
-            ],
-            [
-              5.5,
-              0.0
-            ],
-            [
-              397.4,
-              7.4
-            ],
-            [
-              401.0,
-              7.7
-            ],
-            [
-              402.5,
-              8.1
-            ],
-            [
-              403.7,
-              8.7
-            ],
-            [
-              409.5,
-              27.7
-            ],
-            [
-              408.7,
-              28.3
-            ],
-            [
-              407.4,
-              28.6
-            ],
-            [
-              404.0,
-              28.8
-            ],
-            [
-              12.1,
-              21.5
-            ],
-            [
-              8.5,
-              21.1
-            ],
-            [
-              7.0,
-              20.7
-            ],
-            [
-              5.8,
-              20.1
-            ]
-          ],
-          "x": 12,
-          "y": 1161
-        },
-        {
           "id": "P082",
           "part": "L136",
           "stock": "half",
@@ -23134,7 +23775,7 @@
               15.2
             ]
           ],
-          "x": 436,
+          "x": 12,
           "y": 1161
         },
         {
@@ -23218,7 +23859,91 @@
               20.2
             ]
           ],
-          "x": 776,
+          "x": 352,
+          "y": 1161
+        },
+        {
+          "id": "P078",
+          "part": "L132",
+          "stock": "half",
+          "w": 346,
+          "h": 32,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              10.3
+            ],
+            [
+              0.9,
+              9.8
+            ],
+            [
+              2.1,
+              9.5
+            ],
+            [
+              5.2,
+              9.2
+            ],
+            [
+              333.8,
+              0.0
+            ],
+            [
+              335.4,
+              0.1
+            ],
+            [
+              336.9,
+              0.2
+            ],
+            [
+              338.2,
+              0.4
+            ],
+            [
+              339.1,
+              0.8
+            ],
+            [
+              339.3,
+              14.9
+            ],
+            [
+              338.4,
+              15.4
+            ],
+            [
+              337.2,
+              15.7
+            ],
+            [
+              334.1,
+              16.0
+            ],
+            [
+              5.5,
+              25.2
+            ],
+            [
+              3.9,
+              25.1
+            ],
+            [
+              2.4,
+              25.0
+            ],
+            [
+              1.1,
+              24.8
+            ],
+            [
+              0.2,
+              24.4
+            ]
+          ],
+          "x": 774,
           "y": 1161
         }
       ],
@@ -24096,21 +24821,89 @@
         },
         {
           "id": "P311",
-          "part": "N02",
+          "part": "N03",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 2218,
           "y": 903
         },
         {
           "id": "P312",
-          "part": "N02",
+          "part": "N04",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 2218,
           "y": 1032
         },
@@ -24201,88 +24994,88 @@
           "y": 499
         },
         {
-          "id": "P078",
-          "part": "L132",
+          "id": "P084",
+          "part": "L138",
           "stock": "half",
-          "w": 346,
-          "h": 32,
+          "w": 333,
+          "h": 27,
           "split": false,
           "outline": [
             [
               0.0,
-              10.3
+              5.7
             ],
             [
               0.9,
-              9.8
+              5.2
             ],
             [
               2.1,
-              9.5
+              5.0
+            ],
+            [
+              3.6,
+              4.8
             ],
             [
               5.2,
-              9.2
+              4.7
             ],
             [
-              333.8,
+              321.3,
               0.0
             ],
             [
-              335.4,
+              322.9,
               0.1
             ],
             [
-              336.9,
+              324.4,
               0.2
             ],
             [
-              338.2,
-              0.4
+              325.6,
+              0.5
             ],
             [
-              339.1,
-              0.8
+              326.5,
+              1.0
             ],
             [
-              339.3,
+              326.5,
               14.9
             ],
             [
-              338.4,
+              325.7,
               15.4
             ],
             [
-              337.2,
+              324.4,
               15.7
             ],
             [
-              334.1,
+              321.3,
               16.0
             ],
             [
-              5.5,
-              25.2
+              5.3,
+              20.7
             ],
             [
-              3.9,
-              25.1
+              2.1,
+              20.4
             ],
             [
-              2.4,
-              25.0
+              0.9,
+              20.2
             ],
             [
-              1.1,
-              24.8
-            ],
-            [
-              0.2,
-              24.4
+              0.0,
+              19.7
             ]
           ],
-          "x": 682,
-          "y": 1161
+          "x": 349,
+          "y": 1180
         },
         {
           "id": "P021",
@@ -38554,78 +39347,526 @@
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 277,
           "y": 387
         },
         {
           "id": "P311",
-          "part": "N02",
+          "part": "N03",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 481,
           "y": 387
         },
         {
           "id": "P312",
-          "part": "N02",
+          "part": "N04",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 685,
           "y": 387
         },
         {
           "id": "P313",
-          "part": "N02",
+          "part": "N05",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 889,
           "y": 387
         },
         {
           "id": "P314",
-          "part": "N03",
+          "part": "N06",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 1093,
           "y": 387
         },
         {
           "id": "P315",
-          "part": "N03",
+          "part": "N07",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 1297,
           "y": 387
         },
         {
           "id": "P316",
-          "part": "N03",
+          "part": "N09",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 1501,
           "y": 387
         },
         {
           "id": "P317",
-          "part": "N03",
+          "part": "N10",
           "stock": "half",
           "w": 196,
           "h": 121,
           "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
           "x": 1705,
           "y": 387
+        },
+        {
+          "id": "P318",
+          "part": "N11",
+          "stock": "half",
+          "w": 196,
+          "h": 121,
+          "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
+          "x": 1909,
+          "y": 387
+        },
+        {
+          "id": "P319",
+          "part": "N12",
+          "stock": "half",
+          "w": 196,
+          "h": 121,
+          "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
+          "x": 2113,
+          "y": 387
+        },
+        {
+          "id": "P320",
+          "part": "N13",
+          "stock": "half",
+          "w": 196,
+          "h": 121,
+          "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
+          "x": 12,
+          "y": 550
+        },
+        {
+          "id": "P321",
+          "part": "N14",
+          "stock": "half",
+          "w": 196,
+          "h": 121,
+          "split": false,
+          "outline": [
+            [
+              0,
+              23.5
+            ],
+            [
+              23,
+              0.0
+            ],
+            [
+              167,
+              0.0
+            ],
+            [
+              190,
+              23.5
+            ],
+            [
+              190,
+              91.5
+            ],
+            [
+              167,
+              115.0
+            ],
+            [
+              23,
+              115.0
+            ],
+            [
+              0,
+              91.5
+            ]
+          ],
+          "x": 216,
+          "y": 550
         },
         {
           "id": "P308",
@@ -38634,7 +39875,7 @@
           "w": 726,
           "h": 81,
           "split": false,
-          "x": 12,
+          "x": 420,
           "y": 550
         },
         {
@@ -38644,7 +39885,7 @@
           "w": 726,
           "h": 81,
           "split": false,
-          "x": 746,
+          "x": 1154,
           "y": 550
         },
         {
@@ -38724,8 +39965,8 @@
               20.4
             ]
           ],
-          "x": 1480,
-          "y": 550
+          "x": 12,
+          "y": 679
         },
         {
           "id": "P076",
@@ -38808,8 +40049,8 @@
               19.1
             ]
           ],
-          "x": 1909,
-          "y": 387
+          "x": 1888,
+          "y": 550
         },
         {
           "id": "P077",
@@ -38884,8 +40125,8 @@
               29.5
             ]
           ],
-          "x": 12,
-          "y": 639
+          "x": 814,
+          "y": 679
         },
         {
           "id": "P082",
@@ -38964,8 +40205,8 @@
               15.2
             ]
           ],
-          "x": 395,
-          "y": 639
+          "x": 1197,
+          "y": 679
         },
         {
           "id": "P075",
@@ -39044,8 +40285,8 @@
               20.1
             ]
           ],
-          "x": 735,
-          "y": 639
+          "x": 1537,
+          "y": 679
         },
         {
           "id": "P085",
@@ -39128,8 +40369,8 @@
               20.2
             ]
           ],
-          "x": 1159,
-          "y": 639
+          "x": 1961,
+          "y": 679
         },
         {
           "id": "P078",
@@ -39212,15 +40453,15 @@
               24.4
             ]
           ],
-          "x": 1581,
-          "y": 639
+          "x": 12,
+          "y": 749
         }
       ],
       "offcut": {
         "x": 12,
-        "y": 684,
+        "y": 789,
         "w": 2414,
-        "h": 523
+        "h": 418
       }
     }
   ],

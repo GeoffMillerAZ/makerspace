@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js';
+import {buildLanderGeometry} from './lander-geometry.js?v=pods-004';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -22,6 +22,7 @@ const entryResult = byId('kit-entry-result');
 let bearingEvidence;
 const paint = byId('kit-paint');
 const drawerPicker = byId('kit-drawer');
+const podPicker = byId('kit-pod-side');
 const drawerTravel = byId('kit-drawer-travel');
 const playPlacement = byId('kit-play-placement');
 const placeProgress = byId('kit-placement');
@@ -44,6 +45,7 @@ function benchIncludes(part,mode,active) {
   if (!part.bench || part.bench > active) return false;
   const drawer = Number(drawerPicker.value);
   const cabinet = drawers.find(item => item.id === drawer)?.case;
+  if (mode === 'pods') return part.module === podPicker.value;
   if (mode === 'drawers') return part.drawer === drawer;
   if (mode === 'tall') return part.module === 'tall' && part.case === cabinet;
   if (mode === 'dryfit') return part.drawer === drawer || part.module === 'tall' && part.case === cabinet;
@@ -122,6 +124,7 @@ function prepare(gltf,data) {
       const axis = ['x','y','z'].reduce((a,b) => entry.size[a] <= entry.size[b] ? a : b);
       const movement = entry.center.clone().sub(center).multiplyScalar(.46);
       movement[axis] += entry.center[axis] >= center[axis] ? .14 : -.14;
+      if (entry.part.pod) movement.set(0,0,(entry.center.z-center.z)*5);
       entry.pieces = toLocal(entry.object.parent,movement);
       entry.group = toLocal(entry.object.parent,outward);
       const drawer = data.drawers.find(item => item.id === entry.part.drawer);
@@ -212,7 +215,8 @@ function prepare(gltf,data) {
     }
     if (bounds.isEmpty()) return;
     const aspect = stage.clientWidth / Math.max(1,stage.clientHeight);
-    const distance = Math.max(1.1,bounds.getSize(new Vector3()).length()*1.68 / Math.min(1,aspect));
+    const minimum = phases[step-1].bench === 'pods' ? .55 : 1.1;
+    const distance = Math.max(minimum,bounds.getSize(new Vector3()).length()*1.68 / Math.min(1,aspect));
     model.setView({name:'detail',detail:{target:bounds.getCenter(new Vector3()).toArray(),orbit:[...angle,distance]}});
   };
   return assembly;
@@ -241,6 +245,7 @@ function selectablePart(part,stayInPhase = false) {
       inspectPart.focus({preventScroll:true});
       return;
     }
+    if (part.pod) podPicker.value = part.module;
     if (part.drawer) drawerPicker.value = String(part.drawer);
     else if (part.case > 1) drawerPicker.value = String(drawers.find(item => item.case === part.case).id);
     phase.value = String(part.bench ?? Math.max(Number(phase.value),part.phase));
@@ -491,6 +496,7 @@ function updatePhase(selected = '', mode = 'assembly') {
   placeProgress.value = '100';
   byId('kit-placement-value').value = '100%';
   byId('kit-install-preview').hidden = !step.placement;
+  byId('kit-pod-review').hidden = step.bench !== 'pods';
   if (step.key.startsWith('insert-drawer-')) drawerPicker.value = step.key.slice('insert-drawer-'.length);
   if (!step.bench) {
     drawerTravel.value = '0';
@@ -623,6 +629,7 @@ async function start() {
       updateAisle();
       updateModel();
     }
+    podPicker.addEventListener('change', () => updatePhase());
     drawerPicker.addEventListener('change', () => {
       if (phases[Number(phase.value)-1].bench) updatePhase();
       syncDrawer();

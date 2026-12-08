@@ -23,7 +23,7 @@ function partGeometry(object, cuts, section) {
   return replacement;
 }
 
-function addOptions(assembly, entries, parts) {
+function addOptions(assembly, entries, parts, pods) {
   const trim = new MeshStandardMaterial({color: 0x263443, roughness: .7});
   const lens = new MeshStandardMaterial({color: 0x5be7fa, emissive: 0x22aacc, emissiveIntensity: .75});
   const restraint = new MeshStandardMaterial({color: 0x586b7a, roughness: .85});
@@ -41,13 +41,36 @@ function addOptions(assembly, entries, parts) {
   }
   const finishes = new Map();
   for (const part of parts) {
-    if (!part.box && !part.polygon) continue;
+    if (!part.box && !part.polygon && !part.pod) continue;
     const color = part.finishes[0].hex;
     if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
     const material = finishes.get(color);
     module(part.id, group => {
       if (part.box) {
         box(group,material,part.box.size.map(mm => mm/1000),part.box.center.map(mm => mm/1000));
+      } else if (part.pod) {
+        const {shape:profile,centerMm} = part.pod;
+        const center = centerMm.map(mm=>mm/1000);
+        if (profile === 'insert') {
+          const radius = pods.insertDiameterMm/2000;
+          const light = new Mesh(new CylinderGeometry(radius,radius,pods.insertDepthMm/1000,40),lens);
+          light.rotation.x = Math.PI/2;
+          light.position.fromArray(center);
+          group.add(light);
+          return;
+        }
+        const shape = new Shape();
+        pods.outlineMm.forEach(([x,y],i) => shape[i ? 'lineTo' : 'moveTo'](x/1000,y/1000));
+        shape.closePath();
+        if (profile === 'ring') {
+          const opening = new Shape();
+          opening.absarc(0,0,pods.pocketDiameterMm/2000,0,2*Math.PI,true);
+          shape.holes.push(opening);
+        }
+        const depth = pods.layerMm/1000;
+        const mesh = new Mesh(new ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:24}),material);
+        mesh.position.set(center[0],center[1],center[2]-depth/2);
+        group.add(mesh);
       } else {
         const {points,x,thickness} = part.polygon;
         const shape = new Shape();
@@ -62,15 +85,7 @@ function addOptions(assembly, entries, parts) {
   }
   module('C01', group => box(group,restraint,[1.010,.590,.018],[2.328,.316,-.151]));
   module('N01', group => box(group,trim,[.72,.05,.075],[2.133,1.457,-1.545]));
-  for (const [index,x] of [1.224,3.019].entries()) {
-    module(`N0${index+2}`, group => {
-      box(group,trim,[.19,.115,.075],[x,1.425,-1.545]);
-      const light = new Mesh(new CylinderGeometry(.036,.036,.014,20),lens);
-      light.rotation.x = Math.PI / 2;
-      light.position.set(x,1.425,-1.588);
-      group.add(light);
-    });
-  }
+
 }
 
 function fitMesh(object,part) {
@@ -131,6 +146,6 @@ export function buildLanderGeometry(gltf,data) {
     if (part.shiftMm) entry.position.add(new Vector3(...part.shiftMm.map(mm=>mm/1000)));
     entries.set(part.id,entry);
   }
-  addOptions(assembly,entries,data.parts);
+  addOptions(assembly,entries,data.parts,data.podGeometry);
   return {assembly,entries};
 }

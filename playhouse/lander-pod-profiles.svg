@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416mm" height="139mm" viewBox="0 0 416 139">
+<title>Lunar Lander light pod backing and ring profiles, nominal millimetres</title>
+<g fill="none" stroke="#20352b" stroke-width="0.25">
+<polygon id="backing-outline" points="12,103.5 35,127 179,127 202,103.5 202,35.5 179,12 35,12 12,35.5"/>
+<polygon id="ring-outline" points="214,103.5 237,127 381,127 404,103.5 404,35.5 381,12 237,12 214,35.5"/>
+<circle id="ring-opening" cx="309" cy="69.5" r="42"/>
+</g>
+</svg>

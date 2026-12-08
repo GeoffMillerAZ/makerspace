@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunar Lander build review · Makerspace</title>
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/lander-kit.css?v=plywood-orientation">
+<link rel="stylesheet" href="../assets/lander-kit.css?v=light-pod-layers">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
-<script type="module" src="../assets/lander-kit.js?v=plywood-orientation"></script>
+<script type="module" src="../assets/lander-kit.js?v=light-pod-layers"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to build review</a>
@@ -51,6 +51,7 @@
 <p><a href="lander-mockup.html">Tape out the cockpit at floor level</a></p>
 </section>
 <div class="kit-controls kit-drawers">
+<label id="kit-pod-review" for="kit-pod-side" hidden>Pod on the bench <select id="kit-pod-side"><option value="light-pod-1">Port</option><option value="light-pod-2">Starboard</option></select></label>
 <label for="kit-drawer">Side drawer <select id="kit-drawer" disabled></select></label>
 <label for="kit-drawer-travel">Drawer extension <input id="kit-drawer-travel" type="range" min="0" max="100" value="0" disabled><output id="kit-drawer-value" for="kit-drawer-travel">0 mm</output></label>
 </div>
@@ -91,9 +92,12 @@
 <p><a href="lander-connections.html">Review the wall spacer and guard interfaces</a></p>
 <h2>Assembly and a future move</h2>
 <p><a href="lander-transport.html">Check carry sizes against a measured opening</a></p>
-<p><a id="kit-download-assembly" href="../assets/models/lunar-lander-assembly-003.glb" download>Download the revised assembly (GLB, 3 MB)</a> · <a href="lander-assembly.html">Inspect the standalone model</a></p>
+<p><a id="kit-download-assembly" href="../assets/models/lunar-lander-assembly-004.glb" download>Download the revised assembly (GLB, 3 MB)</a> · <a href="lander-assembly.html">Inspect the standalone model</a></p>
 <p>The file contains the assembled study with closed drawers and named parts for CAD review. The room and the interactive build controls stay in the viewer. Member sizes and machining remain provisional.</p>
 <p>Keep the stair cases, floor cassettes and cockpit trim removable. Use accessible, designed mechanical connections between major modules. Permanently joined smaller cases can still travel as units. Label matched parts and document the reversal order. Check the stair and door route against each finished module before committing to its size.</p>
+<h2>Light pod construction</h2>
+<p><a href="?step=pods-bench#assembly-heading">See the six CNC layers on the bench</a>. The rings and bezel can be painted separately. The removable front insert stays accessible for later lighting work. Each pod uses one backing profile and five rings with an 84 mm opening around a 72 mm insert envelope.</p>
+<p><a href="lander-pod-profiles.svg" download>Download the two full-scale CNC profiles</a>. These are flat reference contours. Set final holes, toolpaths and retention after selecting the light and hardware.</p>
 <h2>Guided assembly</h2>
 <p><a href="lander-bench.html">Stair 3 bench trial and draft CNC profiles</a> · <a href="lander-bench.html#drawer-fixture">Drawer alignment fixture</a></p>
 <p>Use numbered CNC templates to locate frame members and keep modules square. Pocket screws are candidates for cabinet assembly. Size the deck and stair joints separately and pick rated brackets and their specified fasteners where the design calls for them.</p>
