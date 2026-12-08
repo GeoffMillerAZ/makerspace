@@ -1,5 +1,5 @@
 import {
-  Box3, BufferGeometry, Color, DoubleSide, Group, LineBasicMaterial, LineLoop,
+  Box3, BufferGeometry, Color, DoubleSide, EdgesGeometry, Group, LineBasicMaterial, LineLoop, LineSegments,
   LoadingManager, MathUtils, Mesh, MeshBasicMaterial, NeutralToneMapping,
   PerspectiveCamera, Plane, PlaneGeometry, PMREMGenerator, Scene, Vector3, WebGLRenderer
 } from 'three';
@@ -82,7 +82,7 @@ export async function openSection(stage, source, signal, handlers) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = NeutralToneMapping;
     environment = environmentMap(renderer);
-    return mountInspection(stage, gltf, originalMaterials, renderer, environment, bounds, size, handlers);
+    return mountInspection(stage, gltf, originalMaterials, renderer, environment, bounds, size, handlers, subject);
   } catch (error) {
     disposeModel(gltf, originalMaterials);
     environment?.dispose();
@@ -92,7 +92,7 @@ export async function openSection(stage, source, signal, handlers) {
   }
 }
 
-function mountInspection(stage, gltf, originalMaterials, renderer, environment, bounds, size, handlers) {
+function mountInspection(stage, gltf, originalMaterials, renderer, environment, bounds, size, handlers, subject) {
   const diameter = size.length();
   const center = bounds.getCenter(new Vector3());
   const scene = new Scene();
@@ -115,6 +115,28 @@ function mountInspection(stage, gltf, originalMaterials, renderer, environment, 
   gltf.scene.traverse(object => {
     if (object.material) object.material = Array.isArray(object.material) ? object.material.map(clip) : clip(object.material);
   });
+
+  if (handlers.partEdges) {
+    const edges = new Map();
+    const material = new LineBasicMaterial({
+      color: 0x737d74, toneMapped: false, depthWrite: false, clippingPlanes: [clippingPlane]
+    });
+    originalMaterials.add(material);
+    subject.traverse(mesh => {
+      const finish = mesh.material;
+      if (!mesh.isMesh || !finish?.color || finish.transparent) return;
+      const {r,g,b} = finish.color;
+      const luminance = .2126*r + .7152*g + .0722*b;
+      if (luminance < .55) return;
+      if (!edges.has(mesh.geometry)) edges.set(mesh.geometry,new EdgesGeometry(mesh.geometry,24));
+      const line = new LineSegments(edges.get(mesh.geometry),material);
+      line.renderOrder = 1;
+      finish.polygonOffset = true;
+      finish.polygonOffsetFactor = 1;
+      finish.polygonOffsetUnits = 1;
+      mesh.add(line);
+    });
+  }
 
   const plane = new Group();
   const planeFill = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({

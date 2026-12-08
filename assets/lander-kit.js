@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
-import {openSection} from './section-viewer.js?v=build-controls-023';
-import {buildLanderGeometry} from './lander-geometry.js?v=drawer-handedness-023';
+import {openSection} from './section-viewer.js?v=part-edges-024';
+import {buildLanderGeometry} from './lander-geometry.js?v=nose-cassette-024';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -45,11 +45,11 @@ let renderPhaseStock;
 const abort = new AbortController();
 
 function benchIncludes(part,mode,active) {
-  if (mode === 'roof-pair') return phases[active-1].roofParts.includes(part.id);
+  if (mode === 'panel-pair') return phases[active-1].fitParts.includes(part.id);
   if (!part.bench || part.bench > active) return false;
   const drawer = Number(drawerPicker.value);
   const cabinet = drawers.find(item => item.id === drawer)?.case;
-  if (mode === 'crown-lid' || mode === 'crown-seats' || mode === 'crown-ribs') return part.module === mode;
+  if (mode === 'nose-lip' || mode === 'crown-lid' || mode === 'crown-seats' || mode === 'crown-ribs') return part.module === mode;
   if (mode === 'pods') return part.module === podPicker.value;
   if (mode === 'drawers') return part.drawer === drawer ||
     part.keeperFor === drawer && phases[active-1].key === 'drawer-latch-cover';
@@ -141,6 +141,7 @@ function prepare(gltf,data) {
       const movement = entry.center.clone().sub(center).multiplyScalar(.46);
       movement[axis] += entry.center[axis] >= center[axis] ? .14 : -.14;
       if (entry.part.pod) movement.set(0,0,(entry.center.z-center.z)*5);
+      if (entry.part.module === 'nose-lip') movement.set(0,(entry.center.y-center.y)*5,0);
       entry.pieces = toLocal(entry.object.parent,movement);
       entry.group = toLocal(entry.object.parent,outward);
       const drawer = data.drawers.find(item => item.id === entry.part.drawer);
@@ -461,7 +462,7 @@ function presentStock(data) {
     const cabinet = drawers.find(item=>item.id===Number(drawerPicker.value))?.case;
     const parts = allParts.filter(part => {
       if (part.name.includes('isolation pad')) return false;
-      if (step.bench === 'roof-pair') return step.roofParts.includes(part.id);
+      if (step.bench === 'panel-pair') return step.fitParts.includes(part.id);
       if (step.bench === 'dryfit') return part.drawer===Number(drawerPicker.value) ||
         part.module==='tall' && part.case===cabinet && part.bench!==undefined;
       if (step.bench) return part.bench===index && benchIncludes(part,step.bench,index);
@@ -470,7 +471,7 @@ function presentStock(data) {
     const body = byId('kit-phase-stock-items');
     body.replaceChildren();
     byId('kit-phase-stock-summary').textContent =
-      `${['dryfit','roof-pair'].includes(step.bench) ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
+      `${['dryfit','panel-pair'].includes(step.bench) ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
     for (const part of parts) {
       const li = document.createElement('li');
       li.append(selectablePart(part,true));
@@ -702,6 +703,7 @@ async function start() {
     model = await openSection(stage,`../assets/models/${data.source}`,abort.signal,{
       prepare: gltf => prepare(gltf,data),
       label:'Lunar Lander assembly model',
+      partEdges:true,
       lost: () => { status.textContent = '3D rendering stopped. Reload to restore the assembly view.'; }
     });
     const reset = () => {
@@ -712,7 +714,7 @@ async function start() {
         focusPart(undefined,[-55,35]);
       } else if (!drawerView && step.key === 'drawer-latch-cover') {
         focusPart(undefined,[65,44],true);
-      } else if (!drawerView && step.bench === 'roof-pair') {
+      } else if (!drawerView && step.bench === 'panel-pair') {
         focusPart(undefined,[-39,50],true);
       } else if (drawerView || bearingView.getAttribute('aria-pressed') === 'true' || step.bench) {
         focusPart(undefined,drawerView ? [-67,73] : [-58,73]);

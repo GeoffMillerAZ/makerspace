@@ -65,7 +65,6 @@ function clipProfile(points,edge,sign) {
 }
 
 function addOptions(assembly, entries, parts, pods) {
-  const trim = new MeshStandardMaterial({color: 0x263443, roughness: .7});
   const lens = new MeshStandardMaterial({color: 0x5be7fa, emissive: 0x22aacc, emissiveIntensity: .75});
   const restraint = new MeshStandardMaterial({color: 0x586b7a, roughness: .85});
 
@@ -223,7 +222,6 @@ function addOptions(assembly, entries, parts, pods) {
     });
   }
   module('C01', group => box(group,restraint,[1.010,.590,.018],[2.328,.316,-.151]));
-  module('N01', group => box(group,trim,[.72,.05,.075],[2.133,1.457,-1.545]));
 
 }
 
