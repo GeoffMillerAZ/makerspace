@@ -113,8 +113,9 @@ function prepare(gltf,data) {
       movement[axis] += entry.center[axis] >= center[axis] ? .14 : -.14;
       entry.pieces = toLocal(entry.object.parent,movement);
       entry.group = toLocal(entry.object.parent,outward);
-      entry.approach = toLocal(entry.object.parent,new Vector3(
-        entry.part.phase === 2 ? 0 : -.85,.20,entry.part.phase === 2 ? .85 : .25));
+      const approach = entry.part.drawer ? [-.68,0,0]
+        : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
+      entry.approach = toLocal(entry.object.parent,new Vector3(...approach));
       entry.travel = toLocal(entry.object.parent,new Vector3(-data.drawerStroke/1000,0,0));
     }
   }
@@ -144,7 +145,8 @@ function prepare(gltf,data) {
       if (!bench && !drawerView && phases[active-1].placement && part.phase === active) {
         object.position.addScaledVector(entry.approach,1-Number(placeProgress.value)/100);
       }
-      if (part.drawer === drawer && (drawerView || bench === 'dryfit' || (!bench && active >= part.phase))) {
+      const inPlacement = phases[active-1].placement && active === part.phase && Number(placeProgress.value) < 100;
+      if (!inPlacement && part.drawer === drawer && (drawerView || bench === 'dryfit' || (!bench && active >= part.phase))) {
         object.position.addScaledVector(entry.travel,travel);
       }
       if (part.module === 'uprights') {
@@ -165,8 +167,11 @@ function prepare(gltf,data) {
     if (status.textContent !== message) status.textContent = message;
     model?.refresh();
   };
-  focusPart = (id,angle = [-45,72]) => {
-    const focus = id ? [entries.get(id)] : lastVisible;
+  focusPart = (id,angle = [-45,72],introduced = false) => {
+    const step = Number(phase.value);
+    const focus = id ? [entries.get(id)] : introduced
+      ? objects.filter(({object,part}) => object.visible && part.phase === step).map(({object}) => object)
+      : lastVisible;
     if (!model || !focus.length || !focus[0]) return;
     const bounds = focus.reduce((box,object) => box.union(new Box3().setFromObject(object)),new Box3());
     if (bounds.isEmpty()) return;
@@ -487,9 +492,10 @@ async function start() {
   uprightSection = data.uprightSectionMm;
   phases.forEach(({name},index) => phase.add(new Option(`${index+1} · ${name}`,index+1)));
   const query = new URLSearchParams(location.search);
+  const namedPhase = phases.findIndex(step => step.key === query.get('step')) + 1;
   const requested = Number(query.get('phase'));
-  phase.value = String(Number.isInteger(requested) && requested >= 1 && requested <= phases.length
-    ? requested : phases.length);
+  phase.value = String(namedPhase || (Number.isInteger(requested) && requested >= 1 && requested <= phases.length
+    ? requested : phases.length));
   if (drawers.some(drawer => drawer.id === Number(query.get('drawer')))) {
     drawerPicker.value = String(Number(query.get('drawer')));
   }
@@ -526,10 +532,13 @@ async function start() {
     const reset = () => {
       const active = Number(phase.value);
       const drawerView = storage.getAttribute('aria-pressed') === 'true';
+      const step = phases[active-1];
       if (transferView.getAttribute('aria-pressed') === 'true') {
         focusPart(undefined,[-55,35]);
-      } else if (drawerView || bearingView.getAttribute('aria-pressed') === 'true' || phases[active-1].bench || phases[active-1].stair) {
+      } else if (drawerView || bearingView.getAttribute('aria-pressed') === 'true' || step.bench) {
         focusPart(undefined,drawerView ? [-67,73] : [-58,73]);
+      } else if (step.detail) {
+        focusPart(undefined,step.stair ? [-67,73] : [-35,69],true);
       } else {
         model.setView({name:'overview',distanceScale:1+Number(spread.value)/400});
       }

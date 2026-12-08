@@ -8,231 +8,529 @@
   ],
   "phases": [
     {
+      "key": "original-1",
       "name": "Bench \u00b7 Rear habitat cabinet",
       "note": "Square up the habitat\u2019s own rear cabinet with its back and shallow returns on the bench. Locate the wall side before placing the frame.",
       "bench": "rear",
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
+      "key": "original-2",
       "name": "Place rear cabinet",
       "note": "Move the completed rear cabinet into its wall-side position. Field-fit the bottom relief and plan access to the restraints.",
       "bench": null,
       "placement": true,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
+      "key": "original-3",
       "name": "Locate protective floor runners",
       "note": "Locate the protected bearings. Verify upstairs joist direction and floor capacity before sizing the runners.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
+      "key": "original-4",
       "name": "Bench \u00b7 Pair the uprights",
       "note": "Lay out six paired 2\u00d74 assemblies in a fixture. Matching marks orient the broad faces and show which parts belong together.",
       "bench": "uprights",
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
+      "key": "original-5",
       "name": "Place uprights on runners",
       "note": "Position the completed upright pairs on the runner locations. Keep them supported during assembly.",
       "bench": null,
       "placement": true,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
+      "key": "original-6",
       "name": "Beams and accessible wall ties",
       "note": "Place the deck support and confirm the load path into the runners. Coordinate the ties with verified wall framing and access from inside the habitat or deck.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
+      "key": "original-7",
       "name": "Fit deck modules",
       "note": "Fit the five floor modules above the support. Check the deck seam bearing and stair transition.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
-      "name": "Bench \u00b7 Lower stair bases and walls",
-      "note": "Build the shallow boxes from base, inside wall and end panels. Keep the upper seats accessible.",
+      "key": "lower-base",
+      "name": "Bench \u00b7 First step base and inside wall",
+      "note": "Lay out the base and register the inside wall. Keep the ends open for checking alignment.",
       "bench": "low",
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
-      "name": "Bench \u00b7 Close the lower boxes",
-      "note": "Square the cases and fit their outside faces and bearing tops before moving them.",
+      "key": "lower-ends",
+      "name": "Bench \u00b7 First step end dividers",
+      "note": "Add the two end dividers and square the open box before closing it.",
       "bench": "low",
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
-      "name": "Bench \u00b7 Tall drawer case walls",
-      "note": "Assemble the base, end dividers, inside support panel, and mid-height divider where used.",
+      "key": "lower-cap",
+      "name": "Bench \u00b7 First step face and bearing cap",
+      "note": "Close the outside face and fit the bearing cap. The finished tread goes on in the room.",
+      "bench": "low",
+      "placement": false,
+      "stair": false,
+      "detail": false
+    },
+    {
+      "key": "case-base",
+      "name": "Bench \u00b7 Drawer case base and inside wall",
+      "note": "Select a stair drawer to see its case. Lay the inside wall against the base with the drawer opening on the aisle side.",
       "bench": "tall",
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
-      "name": "Bench \u00b7 Tall case tops and slides",
-      "note": "Fit the bearing top and locate the slide allowance outside the drawer path. Confirm hardware before drilling.",
+      "key": "case-ends",
+      "name": "Bench \u00b7 Drawer case dividers",
+      "note": "Fit the end dividers and the fixed middle shelf where this case has stacked drawers. Check that the opening is square.",
       "bench": "tall",
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
+      "key": "case-cap",
+      "name": "Bench \u00b7 Drawer case bearing cap",
+      "note": "Fit the cap that carries the tread or landing. Check squareness again before locating the slides.",
+      "bench": "tall",
+      "placement": false,
+      "stair": false,
+      "detail": false
+    },
+    {
+      "key": "case-slides",
+      "name": "Bench \u00b7 Locate the slide pairs",
+      "note": "The grey volumes mark slide locations for this case. Check the chosen slide and keep hardware decisions open before drilling.",
+      "bench": "tall",
+      "placement": false,
+      "stair": false,
+      "detail": false
+    },
+    {
+      "key": "drawer-sides",
       "name": "Bench \u00b7 Drawer bottom and sides",
-      "note": "Assemble the selected drawer bottom and sides as one box. Dry-fit and verify diagonals.",
+      "note": "Lay the selected drawer sides on the bottom, with both ends accessible.",
       "bench": "drawers",
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
-      "name": "Bench \u00b7 Drawer ends, face and pull",
-      "note": "Fit the selected drawer ends, then align the flush face and recessed-pull location.",
+      "key": "drawer-ends",
+      "name": "Bench \u00b7 Drawer ends and squareness",
+      "note": "Fit the inner front and back. Check diagonals and slide clearances while the box is still accessible.",
       "bench": "drawers",
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
+      "key": "drawer-face",
+      "name": "Bench \u00b7 Align the painted drawer front",
+      "note": "Align the selected drawer\u2019s flush face and check the recessed pull location against the case opening.",
+      "bench": "drawers",
+      "placement": false,
+      "stair": false,
+      "detail": false
+    },
+    {
+      "key": "original-11",
       "name": "Bench \u00b7 Dry-fit drawers in carcases",
       "note": "Check the drawer bodies and support locations together before carrying the modules upstairs. Rated slide selection and the anti-open strategy are still open.",
       "bench": "dryfit",
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
-      "name": "Place lower stair boxes",
-      "note": "Place the first closed box and the two lower drawer cases. Check the riser progression and their floor bearing.",
+      "key": "place-case-1",
+      "name": "Place the Stair 1 case",
+      "note": "Set the empty case on its protective bearing. Check its position and keep the aisle opening accessible. The drawers go in after the fixed guards.",
       "bench": null,
       "placement": true,
-      "stair": true
+      "stair": true,
+      "detail": true
     },
     {
-      "name": "Place tall drawer modules",
-      "note": "Install the three tall boxes. Verify the outboard opening and the room aisle before joining them in place.",
+      "key": "place-case-2",
+      "name": "Place the Stair 2 case",
+      "note": "Set the empty case on its protective bearing. Check its position and keep the aisle opening accessible. The drawers go in after the fixed guards.",
       "bench": null,
       "placement": true,
-      "stair": true
+      "stair": true,
+      "detail": true
     },
     {
-      "name": "Place landing cabinet",
-      "note": "Install the deeper landing cabinet and its long pullout. Check its position and bearing at the cockpit approach.",
+      "key": "place-case-3",
+      "name": "Place the Stair 3 case",
+      "note": "Set the empty case on its protective bearing. Check its position and keep the aisle opening accessible. The drawers go in after the fixed guards.",
       "bench": null,
       "placement": true,
-      "stair": true
+      "stair": true,
+      "detail": true
     },
     {
-      "name": "Fit treads and landing cap",
-      "note": "Place the finished walking surfaces over the support boxes. Measure the complete route from the floor to the cockpit.",
+      "key": "place-case-4",
+      "name": "Place the Stair 4 case",
+      "note": "Set the empty case on its protective bearing. Check its position and keep the aisle opening accessible. The drawers go in after the fixed guards.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "place-case-5",
+      "name": "Place the Stair 5 case",
+      "note": "Set the empty case on its protective bearing. Check its position and keep the aisle opening accessible. The drawers go in after the fixed guards.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "place-case-6",
+      "name": "Place the Stair 6 case",
+      "note": "Set the empty case on its protective bearing. Check its position and keep the aisle opening accessible. The drawers go in after the fixed guards.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "place-case-7",
+      "name": "Place the landing case",
+      "note": "Set the empty case on its protective bearing. Check its position and keep the aisle opening accessible. The drawers go in after the fixed guards.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "stair-treads",
+      "name": "Fit stair treads",
+      "note": "Place the walking surfaces over the six stair cases. Check tread alignment from the first step to the landing.",
       "bench": null,
       "placement": false,
-      "stair": true
+      "stair": true,
+      "detail": true
     },
     {
-      "name": "Fit fixed stair and landing guards",
-      "note": "Install the separate guard above the storage openings. Continue protection along open sides. The cockpit entrance stays open, subject to an engineered guard and transfer review.",
+      "key": "landing-cap",
+      "name": "Fit the cockpit landing cap",
+      "note": "Set the upper landing cap and check the transition at the open cockpit entry.",
       "bench": null,
       "placement": false,
-      "stair": true
+      "stair": true,
+      "detail": true
     },
     {
+      "key": "stair-guards",
+      "name": "Fit the stair guard panels",
+      "note": "Fit the continuous inboard panel and the separate outboard segments. Check that guard attachments remain accessible from the aisle.",
+      "bench": null,
+      "placement": false,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "landing-guards",
+      "name": "Fit the fixed cockpit and landing guards",
+      "note": "Fit the fixed returns and upper deck containment. The cockpit entry stays open. Guard design and transfer clearance need review.",
+      "bench": null,
+      "placement": false,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "stair-handholds",
+      "name": "Fit the stair and turn handholds",
+      "note": "Place the separate handholds and their returns. Review reach and support along the route.",
+      "bench": null,
+      "placement": false,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "insert-drawer-2",
+      "name": "Insert the Stair 2 drawer",
+      "note": "Slide the completed drawer in from the aisle. Check operation and retention with the matching case and the fixed guard in place.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "insert-drawer-3",
+      "name": "Insert the Stair 3 drawer",
+      "note": "Slide the completed drawer in from the aisle. Check operation and retention with the matching case and the fixed guard in place.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "insert-drawer-4",
+      "name": "Insert the Stair 4 drawer",
+      "note": "Slide the completed drawer in from the aisle. Check operation and retention with the matching case and the fixed guard in place.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "insert-drawer-5",
+      "name": "Insert the Stair 5 lower drawer",
+      "note": "Slide the completed drawer in from the aisle. Check operation and retention with the matching case and the fixed guard in place.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "insert-drawer-9",
+      "name": "Insert the Stair 5 upper drawer",
+      "note": "Slide the completed drawer in from the aisle. Check operation and retention with the matching case and the fixed guard in place.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "insert-drawer-6",
+      "name": "Insert the Stair 6 lower drawer",
+      "note": "Slide the completed drawer in from the aisle. Check operation and retention with the matching case and the fixed guard in place.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "insert-drawer-10",
+      "name": "Insert the Stair 6 upper drawer",
+      "note": "Slide the completed drawer in from the aisle. Check operation and retention with the matching case and the fixed guard in place.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "insert-drawer-7",
+      "name": "Insert the landing lower drawer",
+      "note": "Slide the completed drawer in from the aisle. Check operation and retention with the matching case and the fixed guard in place.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "insert-drawer-8",
+      "name": "Insert the landing upper drawer",
+      "note": "Slide the completed drawer in from the aisle. Check operation and retention with the matching case and the fixed guard in place.",
+      "bench": null,
+      "placement": true,
+      "stair": true,
+      "detail": true
+    },
+    {
+      "key": "original-17",
       "name": "Habitat walls and entry",
       "note": "Install the lower enclosure and entry framing from the room side. The habitat back is already in place.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
-      "name": "Cockpit rear facets",
-      "note": "Place the actual aft surfaces at the wall-side depth. Keep restraint inspection accessible from the room.",
+      "key": "cockpit-aft",
+      "name": "Fit the cockpit aft liner",
+      "note": "Bring in the wall-side liner while the cabin is open. Check the view and access to the wall restraints.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": true
     },
     {
-      "name": "Cockpit side and shoulder facets",
-      "note": "Bring the turned side pieces in from the room side and check their mating edges against the rear and deck.",
+      "key": "cockpit-aft-skin",
+      "name": "Close the aft hull around the entry",
+      "note": "Fit the aft belly and flare pieces and the transom above the entry. Keep the stair-to-cockpit opening clear.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": true
     },
     {
-      "name": "Cockpit front hull facets",
-      "note": "Fit the front shell in separate sections. The guard and deck have their own support.",
+      "key": "cockpit-belly",
+      "name": "Fit the lower cockpit side facets",
+      "note": "Set the graphite belly pieces along the sides. Check the seams and supporting edges before covering them with the shoulders.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": true
     },
     {
-      "name": "Projecting nose lip",
-      "note": "Fit the lightweight layered lip to the front shell. Verify room clearance and the removable mounting interface.",
+      "key": "cockpit-shoulders",
+      "name": "Fit the cockpit shoulders and side fairings",
+      "note": "Fit the flared shoulder panels and landing fairings from the room side. Check their mating edges and access for later removal.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": true
     },
     {
-      "name": "Window surrounds and rebates",
-      "note": "Fit frames and support strips to the hull openings before glazing.",
+      "key": "cockpit-nose",
+      "name": "Close the front hull",
+      "note": "Fit the front prow and brow facets. Check the landing, deck guard and window reveals while the projection is still off.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": true
     },
     {
-      "name": "Window and porthole infill",
-      "note": "Place separately retained panes and check each opening\u2019s fit. Confirm glazing and guard requirements.",
+      "key": "cockpit-lip",
+      "name": "Fit the projecting nose lip",
+      "note": "Fit the separate layered lip and check its clearance. The lip is trim. Its mounting and supporting structure need review.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": true
     },
     {
-      "name": "Bench \u00b7 Canopy and crown pieces",
-      "note": "Lay out the lower roof facets and crown on the bench. Check bevels, seam matching and carry size.",
+      "key": "window-rebates",
+      "name": "Fit the window rebates",
+      "note": "Dry-fit the dark strips and check the opening at each angled facet. The final pane retention detail still needs design.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
+    },
+    {
+      "key": "window-infill",
+      "name": "Set the window and porthole infill",
+      "note": "Check individual panes against the openings and rebates. Confirm retention and edge finish with the guard review.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
+    },
+    {
+      "key": "window-bezels",
+      "name": "Close the window surrounds",
+      "note": "Fit the removable surrounds over the reveals. Keep access for pane replacement.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
+    },
+    {
+      "key": "canopy-bench",
+      "name": "Bench \u00b7 Dry-fit the lower canopy facets",
+      "note": "Match the lower roof facets on the bench. Check bevels, seam alignment and the order in which they can be lifted.",
       "bench": "roof",
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
-      "name": "Fit lower canopy panels",
-      "note": "Set the lower roof facets onto the cockpit sides and rear. Check ceiling and fixture clearance.",
+      "key": "crown-bench",
+      "name": "Bench \u00b7 Check crown and seam trim",
+      "note": "Dry-fit the cupola pieces over the canopy and match-mark each seam batten. Carry long pieces separately where the route is tight.",
+      "bench": "roof",
+      "placement": false,
+      "stair": false,
+      "detail": false
+    },
+    {
+      "key": "canopy-fit",
+      "name": "Fit the lower canopy facets",
+      "note": "Bring in the matched lower facets and check ceiling and fixture clearance before proceeding.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": true
     },
     {
-      "name": "Set the crown and seam trim",
-      "note": "Place the crown and upper pieces after the lower assembly. Keep fasteners accessible for future removal.",
+      "key": "cupola-fit",
+      "name": "Fit the cupola sides and transition",
+      "note": "Position the raised sides and transition while the top remains accessible. Check seating along the lower roof seams.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": true
     },
     {
+      "key": "crown-fit",
+      "name": "Set the crown cap",
+      "note": "Place the top cap over the raised sides. Verify that the lift and tool access are possible below the actual ceiling.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
+    },
+    {
+      "key": "crown-trim",
+      "name": "Fit removable roof seam trim",
+      "note": "Close the roof seams with matched battens once the crown fits. Keep the access needed to reverse the sequence.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
+    },
+    {
+      "key": "original-22",
       "name": "Lower storage and work surface",
       "note": "Fit the lower storage and workbench from the front. The plywood back can stiffen the cabinet if designed to transfer load.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
+      "key": "original-23",
       "name": "Cockpit pads and controls",
       "note": "Fit the seats and removable control modules. Check reach and retain service access.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     },
     {
+      "key": "original-24",
       "name": "Painted trim and light pods",
       "note": "Place the finished graphics and low-voltage light housings. Keep them removable for service.",
       "bench": null,
       "placement": false,
-      "stair": false
+      "stair": false,
+      "detail": false
     }
   ],
-  "stairReadyPhase": 19,
+  "stairReadyPhase": 39,
   "drawerStroke": 400,
   "drawerAisle": {
     "closedMm": 1336,
@@ -468,7 +766,7 @@
       "id": "L001",
       "node": 401,
       "name": "ACCESS | clear front continuation above fixed sill",
-      "phase": 19,
+      "phase": 29,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -480,7 +778,7 @@
       "id": "L002",
       "node": 403,
       "name": "ACCESS | continuous inboard stair enclosure",
-      "phase": 19,
+      "phase": 28,
       "finishes": [
         {
           "name": "Navy",
@@ -493,7 +791,7 @@
       "id": "L003",
       "node": 405,
       "name": "ACCESS | fixed aft cabin heel",
-      "phase": 19,
+      "phase": 29,
       "finishes": [
         {
           "name": "Navy",
@@ -506,7 +804,7 @@
       "id": "L004",
       "node": 406,
       "name": "ACCESS | fixed rear landing return",
-      "phase": 19,
+      "phase": 29,
       "finishes": [
         {
           "name": "Birch",
@@ -519,7 +817,7 @@
       "id": "L005",
       "node": 407,
       "name": "ACCESS | fixed forward landing return",
-      "phase": 19,
+      "phase": 29,
       "finishes": [
         {
           "name": "Navy",
@@ -531,7 +829,7 @@
       "id": "L006",
       "node": 408,
       "name": "ACCESS | flight handhold 1",
-      "phase": 19,
+      "phase": 30,
       "finishes": [
         {
           "name": "Pale birch",
@@ -544,7 +842,7 @@
       "id": "L007",
       "node": 409,
       "name": "ACCESS | flight handhold 2",
-      "phase": 19,
+      "phase": 30,
       "finishes": [
         {
           "name": "Pale birch",
@@ -557,7 +855,7 @@
       "id": "L008",
       "node": 422,
       "name": "ACCESS | full-width occupied deck nose containment",
-      "phase": 19,
+      "phase": 29,
       "finishes": [
         {
           "name": "Navy",
@@ -569,7 +867,7 @@
       "id": "L009",
       "node": 423,
       "name": "ACCESS | left forward cabin infill beyond gate",
-      "phase": 19,
+      "phase": 29,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -581,7 +879,7 @@
       "id": "L010",
       "node": 424,
       "name": "ACCESS | level upper transfer landing",
-      "phase": 18,
+      "phase": 27,
       "finishes": [
         {
           "name": "Pale birch",
@@ -594,7 +892,7 @@
       "id": "L011",
       "node": 425,
       "name": "ACCESS | long right wing quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -606,7 +904,7 @@
       "id": "L012",
       "node": 426,
       "name": "ACCESS | observatory upper slit panoramic nose quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -618,7 +916,7 @@
       "id": "L013",
       "node": 427,
       "name": "ACCESS | observatory upper slit port cheek quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -630,7 +928,7 @@
       "id": "L014",
       "node": 428,
       "name": "ACCESS | observatory upper slit port shoulder quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -642,7 +940,7 @@
       "id": "L015",
       "node": 429,
       "name": "ACCESS | observatory upper slit starboard cheek quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -654,7 +952,7 @@
       "id": "L016",
       "node": 430,
       "name": "ACCESS | observatory upper slit starboard shoulder quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -666,7 +964,7 @@
       "id": "L017",
       "node": 431,
       "name": "ACCESS | panoramic nose quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -678,7 +976,7 @@
       "id": "L018",
       "node": 432,
       "name": "ACCESS | port cheek quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -690,7 +988,7 @@
       "id": "L019",
       "node": 433,
       "name": "ACCESS | port front wing quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -702,7 +1000,7 @@
       "id": "L020",
       "node": 434,
       "name": "ACCESS | port shoulder quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -714,7 +1012,7 @@
       "id": "L021",
       "node": 435,
       "name": "ACCESS | rear landing full protective panel",
-      "phase": 19,
+      "phase": 29,
       "finishes": [
         {
           "name": "Birch",
@@ -727,7 +1025,7 @@
       "id": "L022",
       "node": 436,
       "name": "ACCESS | right fixed lower guard spine",
-      "phase": 19,
+      "phase": 29,
       "finishes": [
         {
           "name": "Navy",
@@ -740,7 +1038,7 @@
       "id": "L023",
       "node": 437,
       "name": "ACCESS | side entry forward fixed protection return",
-      "phase": 19,
+      "phase": 29,
       "finishes": [
         {
           "name": "Navy",
@@ -752,7 +1050,7 @@
       "id": "L024",
       "node": 438,
       "name": "ACCESS | starboard cheek quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -764,7 +1062,7 @@
       "id": "L025",
       "node": 439,
       "name": "ACCESS | starboard shoulder quiet clear infill",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -776,7 +1074,7 @@
       "id": "L026",
       "node": 440,
       "name": "ACCESS | station port lunar window recessed round window",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -793,7 +1091,7 @@
       "id": "L027",
       "node": 441,
       "name": "ACCESS | station starboard lunar port recessed round window",
-      "phase": 26,
+      "phase": 48,
       "finishes": [
         {
           "name": "Moon glaze",
@@ -810,7 +1108,7 @@
       "id": "L028",
       "node": 442,
       "name": "ACCESS | supported rounded termination of inboard handhold",
-      "phase": 19,
+      "phase": 30,
       "finishes": [
         {
           "name": "Pale birch",
@@ -823,7 +1121,7 @@
       "id": "L029",
       "node": 443,
       "name": "ACCESS | tread 1",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Pale birch",
@@ -836,7 +1134,7 @@
       "id": "L030",
       "node": 444,
       "name": "ACCESS | tread 2",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Pale birch",
@@ -849,7 +1147,7 @@
       "id": "L031",
       "node": 445,
       "name": "ACCESS | tread 3",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Pale birch",
@@ -862,7 +1160,7 @@
       "id": "L032",
       "node": 446,
       "name": "ACCESS | tread 4",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Pale birch",
@@ -875,7 +1173,7 @@
       "id": "L033",
       "node": 447,
       "name": "ACCESS | tread 5",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Pale birch",
@@ -888,7 +1186,7 @@
       "id": "L034",
       "node": 448,
       "name": "ACCESS | tread 6",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Pale birch",
@@ -901,7 +1199,7 @@
       "id": "L035",
       "node": 449,
       "name": "ACCESS | tread exposed laminate 1",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Edge",
@@ -914,7 +1212,7 @@
       "id": "L036",
       "node": 450,
       "name": "ACCESS | tread exposed laminate 2",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Edge",
@@ -927,7 +1225,7 @@
       "id": "L037",
       "node": 451,
       "name": "ACCESS | tread exposed laminate 3",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Edge",
@@ -940,7 +1238,7 @@
       "id": "L038",
       "node": 452,
       "name": "ACCESS | tread exposed laminate 4",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Edge",
@@ -953,7 +1251,7 @@
       "id": "L039",
       "node": 453,
       "name": "ACCESS | tread exposed laminate 5",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Edge",
@@ -966,7 +1264,7 @@
       "id": "L040",
       "node": 454,
       "name": "ACCESS | tread exposed laminate 6",
-      "phase": 18,
+      "phase": 26,
       "finishes": [
         {
           "name": "Edge",
@@ -979,7 +1277,7 @@
       "id": "L041",
       "node": 455,
       "name": "ACCESS | turn handhold return 1",
-      "phase": 19,
+      "phase": 30,
       "finishes": [
         {
           "name": "Pale birch",
@@ -992,7 +1290,7 @@
       "id": "L042",
       "node": 457,
       "name": "ART | atlas star inlay 1",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1004,7 +1302,7 @@
       "id": "L043",
       "node": 458,
       "name": "ART | atlas star inlay 2",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1016,7 +1314,7 @@
       "id": "L044",
       "node": 459,
       "name": "ART | atlas star inlay 3",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1028,7 +1326,7 @@
       "id": "L045",
       "node": 460,
       "name": "ART | atlas star inlay 4",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1040,7 +1338,7 @@
       "id": "L046",
       "node": 461,
       "name": "ART | atlas star inlay 5",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1052,7 +1350,7 @@
       "id": "L047",
       "node": 462,
       "name": "ART | center atlas engraved moon",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Lunar",
@@ -1064,7 +1362,7 @@
       "id": "L048",
       "node": 463,
       "name": "ART | flight data inlaid line 1.1",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1077,7 +1375,7 @@
       "id": "L049",
       "node": 464,
       "name": "ART | flight data inlaid line 1.2",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1090,7 +1388,7 @@
       "id": "L050",
       "node": 465,
       "name": "ART | flight data inlaid line 1.3",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1103,7 +1401,7 @@
       "id": "L051",
       "node": 466,
       "name": "ART | flight data inlaid line 1.4",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1116,7 +1414,7 @@
       "id": "L052",
       "node": 467,
       "name": "ART | flight data inlaid line 2.1",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1129,7 +1427,7 @@
       "id": "L053",
       "node": 468,
       "name": "ART | flight data inlaid line 2.2",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1142,7 +1440,7 @@
       "id": "L054",
       "node": 469,
       "name": "ART | flight data inlaid line 2.3",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1155,7 +1453,7 @@
       "id": "L055",
       "node": 470,
       "name": "ART | flight data inlaid line 2.4",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1168,7 +1466,7 @@
       "id": "L056",
       "node": 471,
       "name": "ART | lander ceiling amber practical 1",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Warm light",
@@ -1180,7 +1478,7 @@
       "id": "L057",
       "node": 472,
       "name": "ART | lander ceiling amber practical 2",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Warm light",
@@ -1192,7 +1490,7 @@
       "id": "L058",
       "node": 473,
       "name": "ART | lander ceiling amber practical 3",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Warm light",
@@ -1204,7 +1502,7 @@
       "id": "L059",
       "node": 474,
       "name": "ART | lander ceiling amber practical 4",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Warm light",
@@ -1216,7 +1514,7 @@
       "id": "L060",
       "node": 475,
       "name": "ART | lander den lintel amber light",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Warm light",
@@ -1233,7 +1531,7 @@
       "id": "L061",
       "node": 476,
       "name": "ART | lander nose name",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ivory",
@@ -1245,7 +1543,7 @@
       "id": "L062",
       "node": 477,
       "name": "ART | lander recessed nose nameplate",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -1257,7 +1555,7 @@
       "id": "L063",
       "node": 478,
       "name": "ART | lander station identification",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ivory",
@@ -1269,7 +1567,7 @@
       "id": "L064",
       "node": 479,
       "name": "ART | landing shoulder amber lamp 1",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Warm light",
@@ -1281,7 +1579,7 @@
       "id": "L065",
       "node": 480,
       "name": "ART | landing shoulder amber lamp 2",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Warm light",
@@ -1293,7 +1591,7 @@
       "id": "L066",
       "node": 481,
       "name": "ART | landing shoulder cyan status inlay 1",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1305,7 +1603,7 @@
       "id": "L067",
       "node": 482,
       "name": "ART | landing shoulder cyan status inlay 2",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1317,7 +1615,7 @@
       "id": "L068",
       "node": 483,
       "name": "ART | moon mare inlay one",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Sand",
@@ -1329,7 +1627,7 @@
       "id": "L069",
       "node": 484,
       "name": "ART | moon mare inlay two",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Sandlight",
@@ -1341,7 +1639,7 @@
       "id": "L070",
       "node": 485,
       "name": "ART | shareable console indicator 1",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1353,7 +1651,7 @@
       "id": "L071",
       "node": 486,
       "name": "ART | shareable console indicator 2",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Warm light",
@@ -1365,7 +1663,7 @@
       "id": "L072",
       "node": 487,
       "name": "ART | shareable console indicator 3",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1377,7 +1675,7 @@
       "id": "L073",
       "node": 488,
       "name": "ART | shareable console indicator 4",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Signal red",
@@ -1389,7 +1687,7 @@
       "id": "L074",
       "node": 489,
       "name": "ART | shareable console indicator 5",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Ice",
@@ -1401,7 +1699,7 @@
       "id": "L075",
       "node": 493,
       "name": "ART | station lower layered lunar rubble 1",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Sand",
@@ -1418,7 +1716,7 @@
       "id": "L076",
       "node": 494,
       "name": "ART | station lower layered lunar rubble 2",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Terracotta",
@@ -1435,7 +1733,7 @@
       "id": "L077",
       "node": 495,
       "name": "ART | station lower layered lunar rubble 3",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -1452,7 +1750,7 @@
       "id": "L078",
       "node": 496,
       "name": "ART | station port stray moon ridge 1",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Sand",
@@ -1469,7 +1767,7 @@
       "id": "L079",
       "node": 497,
       "name": "ART | station port stray moon ridge 2",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Terracotta",
@@ -1486,7 +1784,7 @@
       "id": "L080",
       "node": 498,
       "name": "ART | station port stray moon ridge 3",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -1503,7 +1801,7 @@
       "id": "L081",
       "node": 499,
       "name": "ART | station starboard side strata 1",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Sand",
@@ -1515,7 +1813,7 @@
       "id": "L082",
       "node": 500,
       "name": "ART | station starboard side strata 2",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Terracotta",
@@ -1527,7 +1825,7 @@
       "id": "L083",
       "node": 501,
       "name": "ART | station starboard side strata 3",
-      "phase": 32,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -1539,7 +1837,7 @@
       "id": "L084",
       "node": 503,
       "name": "CLADDING | aft entry transom above transfer",
-      "phase": 21,
+      "phase": 42,
       "finishes": [
         {
           "name": "Chalk",
@@ -1552,7 +1850,7 @@
       "id": "L085",
       "node": 504,
       "name": "CLADDING | broad lunar brow long right wing",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Lunar",
@@ -1565,7 +1863,7 @@
       "id": "L086",
       "node": 505,
       "name": "CLADDING | broad lunar brow panoramic nose",
-      "phase": 23,
+      "phase": 45,
       "finishes": [
         {
           "name": "Lunar",
@@ -1578,7 +1876,7 @@
       "id": "L087",
       "node": 506,
       "name": "CLADDING | broad lunar brow port cheek",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Lunar",
@@ -1591,7 +1889,7 @@
       "id": "L088",
       "node": 507,
       "name": "CLADDING | broad lunar brow port shoulder",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Oxidized",
@@ -1604,7 +1902,7 @@
       "id": "L089",
       "node": 508,
       "name": "CLADDING | broad lunar brow starboard cheek",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Lunar",
@@ -1617,7 +1915,7 @@
       "id": "L090",
       "node": 509,
       "name": "CLADDING | broad lunar brow starboard shoulder",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Oxidized",
@@ -1630,7 +1928,7 @@
       "id": "L091",
       "node": 510,
       "name": "CLADDING | central left flared shoulder skin",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Chalk",
@@ -1643,7 +1941,7 @@
       "id": "L092",
       "node": 511,
       "name": "CLADDING | central port upper prow facet",
-      "phase": 23,
+      "phase": 45,
       "finishes": [
         {
           "name": "Chalk",
@@ -1656,7 +1954,7 @@
       "id": "L093",
       "node": 512,
       "name": "CLADDING | central right flared shoulder skin",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Ivory",
@@ -1669,7 +1967,7 @@
       "id": "L094",
       "node": 513,
       "name": "CLADDING | central right upper prow facet",
-      "phase": 23,
+      "phase": 45,
       "finishes": [
         {
           "name": "Lunar",
@@ -1682,7 +1980,7 @@
       "id": "L095",
       "node": 514,
       "name": "CLADDING | closed cupola transition long right wing",
-      "phase": 29,
+      "phase": 53,
       "finishes": [
         {
           "name": "Chalk",
@@ -1690,14 +1988,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L096",
       "node": 515,
       "name": "CLADDING | closed observatory structural envelope crown",
-      "phase": 29,
+      "phase": 54,
       "finishes": [
         {
           "name": "Navy",
@@ -1705,14 +2003,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L097",
       "node": 516,
       "name": "CLADDING | dark ventral prow left cheek",
-      "phase": 22,
+      "phase": 43,
       "finishes": [
         {
           "name": "Charcoal",
@@ -1725,7 +2023,7 @@
       "id": "L098",
       "node": 517,
       "name": "CLADDING | dark ventral prow right cheek",
-      "phase": 22,
+      "phase": 43,
       "finishes": [
         {
           "name": "Navy",
@@ -1738,7 +2036,7 @@
       "id": "L099",
       "node": 518,
       "name": "CLADDING | dressed airlock frame beside interior pier",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -1756,7 +2054,7 @@
       "id": "L100",
       "node": 519,
       "name": "CLADDING | dressed right acoustic wall return over pier",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -1774,7 +2072,7 @@
       "id": "L101",
       "node": 520,
       "name": "CLADDING | graphite swept belly aft access return",
-      "phase": 21,
+      "phase": 42,
       "finishes": [
         {
           "name": "Charcoal",
@@ -1787,7 +2085,7 @@
       "id": "L102",
       "node": 521,
       "name": "CLADDING | graphite swept belly aft taper port",
-      "phase": 21,
+      "phase": 42,
       "finishes": [
         {
           "name": "Charcoal",
@@ -1800,7 +2098,7 @@
       "id": "L103",
       "node": 522,
       "name": "CLADDING | graphite swept belly full aft",
-      "phase": 21,
+      "phase": 42,
       "finishes": [
         {
           "name": "Charcoal",
@@ -1813,7 +2111,7 @@
       "id": "L104",
       "node": 523,
       "name": "CLADDING | graphite swept belly long right wing",
-      "phase": 22,
+      "phase": 43,
       "finishes": [
         {
           "name": "Charcoal",
@@ -1826,7 +2124,7 @@
       "id": "L105",
       "node": 524,
       "name": "CLADDING | graphite swept belly port cheek",
-      "phase": 22,
+      "phase": 43,
       "finishes": [
         {
           "name": "Charcoal",
@@ -1839,7 +2137,7 @@
       "id": "L106",
       "node": 525,
       "name": "CLADDING | graphite swept belly port front wing",
-      "phase": 22,
+      "phase": 43,
       "finishes": [
         {
           "name": "Charcoal",
@@ -1852,7 +2150,7 @@
       "id": "L107",
       "node": 526,
       "name": "CLADDING | graphite swept belly port shoulder",
-      "phase": 22,
+      "phase": 43,
       "finishes": [
         {
           "name": "Charcoal",
@@ -1865,7 +2163,7 @@
       "id": "L108",
       "node": 527,
       "name": "CLADDING | graphite swept belly starboard cheek",
-      "phase": 22,
+      "phase": 43,
       "finishes": [
         {
           "name": "Charcoal",
@@ -1878,7 +2176,7 @@
       "id": "L109",
       "node": 528,
       "name": "CLADDING | graphite swept belly starboard shoulder",
-      "phase": 22,
+      "phase": 43,
       "finishes": [
         {
           "name": "Charcoal",
@@ -1891,7 +2189,7 @@
       "id": "L110",
       "node": 529,
       "name": "CLADDING | ivory swept flare aft access return",
-      "phase": 21,
+      "phase": 42,
       "finishes": [
         {
           "name": "Chalk",
@@ -1904,7 +2202,7 @@
       "id": "L111",
       "node": 530,
       "name": "CLADDING | ivory swept flare aft taper port",
-      "phase": 21,
+      "phase": 42,
       "finishes": [
         {
           "name": "Chalk",
@@ -1917,7 +2215,7 @@
       "id": "L112",
       "node": 531,
       "name": "CLADDING | ivory swept flare full aft",
-      "phase": 21,
+      "phase": 42,
       "finishes": [
         {
           "name": "Lunar",
@@ -1930,7 +2228,7 @@
       "id": "L113",
       "node": 532,
       "name": "CLADDING | ivory swept flare long right wing",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Chalk",
@@ -1943,7 +2241,7 @@
       "id": "L114",
       "node": 533,
       "name": "CLADDING | ivory swept flare port cheek",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Lunar",
@@ -1956,7 +2254,7 @@
       "id": "L115",
       "node": 534,
       "name": "CLADDING | ivory swept flare port front wing",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Chalk",
@@ -1969,7 +2267,7 @@
       "id": "L116",
       "node": 535,
       "name": "CLADDING | ivory swept flare port shoulder",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Chalk",
@@ -1982,7 +2280,7 @@
       "id": "L117",
       "node": 536,
       "name": "CLADDING | ivory swept flare starboard cheek",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Chalk",
@@ -1995,7 +2293,7 @@
       "id": "L118",
       "node": 537,
       "name": "CLADDING | ivory swept flare starboard shoulder",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Lunar",
@@ -2008,7 +2306,7 @@
       "id": "L119",
       "node": 539,
       "name": "CLADDING | lander closed starboard lower wall",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -2021,7 +2319,7 @@
       "id": "L120",
       "node": 540,
       "name": "CLADDING | lander port deck closure",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Charcoal",
@@ -2039,7 +2337,7 @@
       "id": "L121",
       "node": 541,
       "name": "CLADDING | lander recessed prefinished habitat floor",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Pale birch",
@@ -2052,7 +2350,7 @@
       "id": "L122",
       "node": 542,
       "name": "CLADDING | lander reconstructed deck shadow band",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Charcoal",
@@ -2070,7 +2368,7 @@
       "id": "L123",
       "node": 543,
       "name": "CLADDING | lander side encapsulated bay",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Charcoal",
@@ -2088,7 +2386,7 @@
       "id": "L124",
       "node": 544,
       "name": "CLADDING | lander starboard deck closure",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Charcoal",
@@ -2101,7 +2399,7 @@
       "id": "L125",
       "node": 545,
       "name": "CLADDING | landing shoulder fairing 1",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Charcoal",
@@ -2114,7 +2412,7 @@
       "id": "L126",
       "node": 546,
       "name": "CLADDING | landing shoulder fairing 2",
-      "phase": 22,
+      "phase": 44,
       "finishes": [
         {
           "name": "Charcoal",
@@ -2127,7 +2425,7 @@
       "id": "L127",
       "node": 547,
       "name": "CLADDING | long right wing dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Navy",
@@ -2140,7 +2438,7 @@
       "id": "L128",
       "node": 548,
       "name": "CLADDING | long right wing shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Chalk",
@@ -2153,7 +2451,7 @@
       "id": "L129",
       "node": 549,
       "name": "CLADDING | observatory seam batten 1",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2161,14 +2459,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L130",
       "node": 550,
       "name": "CLADDING | observatory seam batten 2",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2176,14 +2474,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L131",
       "node": 551,
       "name": "CLADDING | observatory seam batten 3",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2191,14 +2489,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L132",
       "node": 552,
       "name": "CLADDING | observatory seam batten 4",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2206,14 +2504,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L133",
       "node": 553,
       "name": "CLADDING | observatory seam batten 5",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2221,14 +2519,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L134",
       "node": 554,
       "name": "CLADDING | observatory seam batten 6",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2236,14 +2534,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L135",
       "node": 555,
       "name": "CLADDING | observatory seam batten 7",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2251,14 +2549,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L136",
       "node": 556,
       "name": "CLADDING | observatory seam batten 8",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2266,14 +2564,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L137",
       "node": 557,
       "name": "CLADDING | observatory seam batten 9",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2281,14 +2579,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L138",
       "node": 558,
       "name": "CLADDING | observatory seam batten 10",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2296,14 +2594,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L139",
       "node": 559,
       "name": "CLADDING | observatory seam batten 11",
-      "phase": 29,
+      "phase": 55,
       "finishes": [
         {
           "name": "Navy",
@@ -2311,14 +2609,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L140",
       "node": 560,
       "name": "CLADDING | observatory upper slit panoramic nose dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Brass",
@@ -2331,7 +2629,7 @@
       "id": "L141",
       "node": 561,
       "name": "CLADDING | observatory upper slit panoramic nose shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Navy",
@@ -2344,7 +2642,7 @@
       "id": "L142",
       "node": 562,
       "name": "CLADDING | observatory upper slit port cheek dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Brass",
@@ -2357,7 +2655,7 @@
       "id": "L143",
       "node": 563,
       "name": "CLADDING | observatory upper slit port cheek shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Navy",
@@ -2370,7 +2668,7 @@
       "id": "L144",
       "node": 564,
       "name": "CLADDING | observatory upper slit port shoulder dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Brass",
@@ -2383,7 +2681,7 @@
       "id": "L145",
       "node": 565,
       "name": "CLADDING | observatory upper slit port shoulder shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Navy",
@@ -2396,7 +2694,7 @@
       "id": "L146",
       "node": 566,
       "name": "CLADDING | observatory upper slit starboard cheek dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Brass",
@@ -2409,7 +2707,7 @@
       "id": "L147",
       "node": 567,
       "name": "CLADDING | observatory upper slit starboard cheek shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Navy",
@@ -2422,7 +2720,7 @@
       "id": "L148",
       "node": 568,
       "name": "CLADDING | observatory upper slit starboard shoulder dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Brass",
@@ -2435,7 +2733,7 @@
       "id": "L149",
       "node": 569,
       "name": "CLADDING | observatory upper slit starboard shoulder shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Navy",
@@ -2448,7 +2746,7 @@
       "id": "L150",
       "node": 570,
       "name": "CLADDING | panoramic nose dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Navy",
@@ -2461,7 +2759,7 @@
       "id": "L151",
       "node": 571,
       "name": "CLADDING | panoramic nose shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Chalk",
@@ -2474,7 +2772,7 @@
       "id": "L152",
       "node": 572,
       "name": "CLADDING | port cheek dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Navy",
@@ -2487,7 +2785,7 @@
       "id": "L153",
       "node": 573,
       "name": "CLADDING | port cheek shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Chalk",
@@ -2500,7 +2798,7 @@
       "id": "L154",
       "node": 574,
       "name": "CLADDING | port front wing dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Navy",
@@ -2513,7 +2811,7 @@
       "id": "L155",
       "node": 575,
       "name": "CLADDING | port front wing shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Chalk",
@@ -2526,7 +2824,7 @@
       "id": "L156",
       "node": 576,
       "name": "CLADDING | port shoulder dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Navy",
@@ -2539,7 +2837,7 @@
       "id": "L157",
       "node": 577,
       "name": "CLADDING | port shoulder shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Chalk",
@@ -2552,7 +2850,7 @@
       "id": "L158",
       "node": 578,
       "name": "CLADDING | port sweeping lower nose plane",
-      "phase": 23,
+      "phase": 45,
       "finishes": [
         {
           "name": "Charcoal",
@@ -2565,7 +2863,7 @@
       "id": "L159",
       "node": 579,
       "name": "CLADDING | sealed aft cabinet wall aft access return",
-      "phase": 21,
+      "phase": 41,
       "finishes": [
         {
           "name": "Lunar",
@@ -2578,7 +2876,7 @@
       "id": "L160",
       "node": 580,
       "name": "CLADDING | sealed aft cabinet wall aft taper port",
-      "phase": 21,
+      "phase": 41,
       "finishes": [
         {
           "name": "Lunar",
@@ -2591,7 +2889,7 @@
       "id": "L161",
       "node": 581,
       "name": "CLADDING | sealed aft cabinet wall full aft",
-      "phase": 21,
+      "phase": 41,
       "finishes": [
         {
           "name": "Lunar",
@@ -2604,7 +2902,7 @@
       "id": "L162",
       "node": 582,
       "name": "CLADDING | sealed cupola side aft access return",
-      "phase": 29,
+      "phase": 53,
       "finishes": [
         {
           "name": "Lunar",
@@ -2612,14 +2910,14 @@
         }
       ],
       "wallFit": "crown",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L163",
       "node": 583,
       "name": "CLADDING | sealed cupola side aft taper port",
-      "phase": 29,
+      "phase": 53,
       "finishes": [
         {
           "name": "Lunar",
@@ -2627,14 +2925,14 @@
         }
       ],
       "wallFit": "crown",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L164",
       "node": 584,
       "name": "CLADDING | sealed cupola side full aft",
-      "phase": 29,
+      "phase": 53,
       "finishes": [
         {
           "name": "Lunar",
@@ -2642,14 +2940,14 @@
         }
       ],
       "wallFit": "crown",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L165",
       "node": 585,
       "name": "CLADDING | sealed cupola side left access",
-      "phase": 29,
+      "phase": 53,
       "finishes": [
         {
           "name": "Lunar",
@@ -2657,14 +2955,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L166",
       "node": 586,
       "name": "CLADDING | sealed cupola side port front wing",
-      "phase": 29,
+      "phase": 53,
       "finishes": [
         {
           "name": "Lunar",
@@ -2672,14 +2970,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 51,
       "module": "roof"
     },
     {
       "id": "L167",
       "node": 587,
       "name": "CLADDING | sealed lower roof facet aft access return",
-      "phase": 28,
+      "phase": 52,
       "finishes": [
         {
           "name": "Lunar",
@@ -2687,14 +2985,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 50,
       "module": "roof"
     },
     {
       "id": "L168",
       "node": 588,
       "name": "CLADDING | sealed lower roof facet aft taper port",
-      "phase": 28,
+      "phase": 52,
       "finishes": [
         {
           "name": "Lunar",
@@ -2702,14 +3000,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 50,
       "module": "roof"
     },
     {
       "id": "L169",
       "node": 589,
       "name": "CLADDING | sealed lower roof facet full aft",
-      "phase": 28,
+      "phase": 52,
       "finishes": [
         {
           "name": "Lunar",
@@ -2717,14 +3015,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 50,
       "module": "roof"
     },
     {
       "id": "L170",
       "node": 590,
       "name": "CLADDING | sealed lower roof facet left access",
-      "phase": 28,
+      "phase": 52,
       "finishes": [
         {
           "name": "Lunar",
@@ -2732,14 +3030,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 50,
       "module": "roof"
     },
     {
       "id": "L171",
       "node": 591,
       "name": "CLADDING | sealed lower roof facet port front wing",
-      "phase": 28,
+      "phase": 52,
       "finishes": [
         {
           "name": "Lunar",
@@ -2747,14 +3045,14 @@
         }
       ],
       "wallFit": "cabin",
-      "bench": 27,
+      "bench": 50,
       "module": "roof"
     },
     {
       "id": "L172",
       "node": 592,
       "name": "CLADDING | starboard cheek dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Navy",
@@ -2767,7 +3065,7 @@
       "id": "L173",
       "node": 593,
       "name": "CLADDING | starboard cheek shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Chalk",
@@ -2780,7 +3078,7 @@
       "id": "L174",
       "node": 594,
       "name": "CLADDING | starboard shoulder dark glazing rebate",
-      "phase": 25,
+      "phase": 47,
       "finishes": [
         {
           "name": "Navy",
@@ -2793,7 +3091,7 @@
       "id": "L175",
       "node": 595,
       "name": "CLADDING | starboard shoulder shaped window bezel",
-      "phase": 25,
+      "phase": 49,
       "finishes": [
         {
           "name": "Chalk",
@@ -2806,7 +3104,7 @@
       "id": "L176",
       "node": 596,
       "name": "CLADDING | starboard sweeping lower nose plane",
-      "phase": 23,
+      "phase": 45,
       "finishes": [
         {
           "name": "Charcoal",
@@ -2819,7 +3117,7 @@
       "id": "L177",
       "node": 597,
       "name": "CLADDING | station aperture header",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -2836,7 +3134,7 @@
       "id": "L178",
       "node": 598,
       "name": "CLADDING | station broad crescent airlock rim 1",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Chalk",
@@ -2853,7 +3151,7 @@
       "id": "L179",
       "node": 599,
       "name": "CLADDING | station broad crescent airlock rim 2",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Chalk",
@@ -2870,7 +3168,7 @@
       "id": "L180",
       "node": 600,
       "name": "CLADDING | station broad crescent airlock rim 3",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Chalk",
@@ -2887,7 +3185,7 @@
       "id": "L181",
       "node": 601,
       "name": "CLADDING | station inner bay left",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -2904,7 +3202,7 @@
       "id": "L182",
       "node": 602,
       "name": "CLADDING | station inner bay right",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -2921,7 +3219,7 @@
       "id": "L183",
       "node": 603,
       "name": "CLADDING | station outer return at lunar port",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -2938,7 +3236,7 @@
       "id": "L184",
       "node": 604,
       "name": "CLADDING | station port lower strip",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -2955,7 +3253,7 @@
       "id": "L185",
       "node": 605,
       "name": "CLADDING | station port lunar window fitted wall around aperture",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -2972,7 +3270,7 @@
       "id": "L186",
       "node": 606,
       "name": "CLADDING | station port lunar window laminated edge ring",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Pale birch",
@@ -2989,7 +3287,7 @@
       "id": "L187",
       "node": 607,
       "name": "CLADDING | station port upper strip",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3006,7 +3304,7 @@
       "id": "L188",
       "node": 608,
       "name": "CLADDING | station port-side outside corner",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3023,7 +3321,7 @@
       "id": "L189",
       "node": 609,
       "name": "CLADDING | station port-side window lower bank",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3040,7 +3338,7 @@
       "id": "L190",
       "node": 610,
       "name": "CLADDING | station port-side window upper bank",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3057,7 +3355,7 @@
       "id": "L191",
       "node": 611,
       "name": "CLADDING | station starboard lunar port fitted wall around aperture",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3074,7 +3372,7 @@
       "id": "L192",
       "node": 612,
       "name": "CLADDING | station starboard lunar port laminated edge ring",
-      "phase": 20,
+      "phase": 40,
       "finishes": [
         {
           "name": "Pale birch",
@@ -3434,7 +3732,7 @@
       "id": "L217",
       "node": 639,
       "name": "STORAGE_INTERIOR | aft shared lunar star atlas mounting plate",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -3447,7 +3745,7 @@
       "id": "L218",
       "node": 640,
       "name": "STORAGE_INTERIOR | bayside book and sample cargo cabinet",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Pale birch",
@@ -3459,7 +3757,7 @@
       "id": "L219",
       "node": 641,
       "name": "STORAGE_INTERIOR | cargo matching machined pull 1",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Brass",
@@ -3471,7 +3769,7 @@
       "id": "L220",
       "node": 642,
       "name": "STORAGE_INTERIOR | cargo matching machined pull 2",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Brass",
@@ -3483,7 +3781,7 @@
       "id": "L221",
       "node": 643,
       "name": "STORAGE_INTERIOR | cargo matching removable tray 1",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3495,7 +3793,7 @@
       "id": "L222",
       "node": 644,
       "name": "STORAGE_INTERIOR | cargo matching removable tray 2",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3507,7 +3805,7 @@
       "id": "L223",
       "node": 645,
       "name": "STORAGE_INTERIOR | lander aft flight data chart 1",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Blue gray",
@@ -3520,7 +3818,7 @@
       "id": "L224",
       "node": 646,
       "name": "STORAGE_INTERIOR | lander aft flight data chart 2",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Blue gray",
@@ -3533,7 +3831,7 @@
       "id": "L225",
       "node": 647,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 1",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -3545,7 +3843,7 @@
       "id": "L226",
       "node": 648,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 2",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -3557,7 +3855,7 @@
       "id": "L227",
       "node": 649,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 3",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -3569,7 +3867,7 @@
       "id": "L228",
       "node": 650,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 4",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -3581,7 +3879,7 @@
       "id": "L229",
       "node": 651,
       "name": "STORAGE_INTERIOR | Lander port game controls dark case",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3593,7 +3891,7 @@
       "id": "L230",
       "node": 652,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick knob",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Sienna",
@@ -3605,7 +3903,7 @@
       "id": "L231",
       "node": 653,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick pedestal",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Graphite",
@@ -3617,7 +3915,7 @@
       "id": "L232",
       "node": 654,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick shaft",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Steel",
@@ -3629,7 +3927,7 @@
       "id": "L233",
       "node": 655,
       "name": "STORAGE_INTERIOR | Lander port game controls separate removable top",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Ink",
@@ -3641,7 +3939,7 @@
       "id": "L234",
       "node": 656,
       "name": "STORAGE_INTERIOR | Lander port game controls separate unplugged service enclosure",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Navy",
@@ -3653,7 +3951,7 @@
       "id": "L235",
       "node": 657,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 1",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Ice",
@@ -3665,7 +3963,7 @@
       "id": "L236",
       "node": 658,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 2",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Warm light",
@@ -3677,7 +3975,7 @@
       "id": "L237",
       "node": 659,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 3",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Signal red",
@@ -3689,7 +3987,7 @@
       "id": "L238",
       "node": 660,
       "name": "STORAGE_INTERIOR | Lander starboard game controls dark case",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3701,7 +3999,7 @@
       "id": "L239",
       "node": 661,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick knob",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Sienna",
@@ -3713,7 +4011,7 @@
       "id": "L240",
       "node": 662,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick pedestal",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Graphite",
@@ -3725,7 +4023,7 @@
       "id": "L241",
       "node": 663,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick shaft",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Steel",
@@ -3737,7 +4035,7 @@
       "id": "L242",
       "node": 664,
       "name": "STORAGE_INTERIOR | Lander starboard game controls separate removable top",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Ink",
@@ -3749,7 +4047,7 @@
       "id": "L243",
       "node": 665,
       "name": "STORAGE_INTERIOR | Lander starboard game controls separate unplugged service enclosure",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Navy",
@@ -3761,7 +4059,7 @@
       "id": "L244",
       "node": 666,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 1",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Ice",
@@ -3773,7 +4071,7 @@
       "id": "L245",
       "node": 667,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 2",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Warm light",
@@ -3785,7 +4083,7 @@
       "id": "L246",
       "node": 668,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 3",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Signal red",
@@ -3797,7 +4095,7 @@
       "id": "L247",
       "node": 669,
       "name": "STORAGE_INTERIOR | loose standard back pillow 1",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Seat green",
@@ -3809,7 +4107,7 @@
       "id": "L248",
       "node": 670,
       "name": "STORAGE_INTERIOR | loose standard back pillow 2",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Cream",
@@ -3821,7 +4119,7 @@
       "id": "L249",
       "node": 671,
       "name": "STORAGE_INTERIOR | pretend kitchen basin",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Charcoal",
@@ -3833,7 +4131,7 @@
       "id": "L250",
       "node": 672,
       "name": "STORAGE_INTERIOR | pretend kitchen brushed sink rim",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Steel",
@@ -3845,7 +4143,7 @@
       "id": "L251",
       "node": 673,
       "name": "STORAGE_INTERIOR | reading bench integrated toy box",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Pale birch",
@@ -3857,7 +4155,7 @@
       "id": "L252",
       "node": 674,
       "name": "STORAGE_INTERIOR | reading bench separately purchased soft pad",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Pad",
@@ -3869,7 +4167,7 @@
       "id": "L253",
       "node": 675,
       "name": "STORAGE_INTERIOR | reading nook finished pillow",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Sienna",
@@ -3881,7 +4179,7 @@
       "id": "L254",
       "node": 676,
       "name": "STORAGE_INTERIOR | reading nook geometry book 1",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Navy",
@@ -3893,7 +4191,7 @@
       "id": "L255",
       "node": 677,
       "name": "STORAGE_INTERIOR | reading nook geometry book 2",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Sienna",
@@ -3905,7 +4203,7 @@
       "id": "L256",
       "node": 678,
       "name": "STORAGE_INTERIOR | reading nook geometry book 3",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Ivory",
@@ -3917,7 +4215,7 @@
       "id": "L257",
       "node": 679,
       "name": "STORAGE_INTERIOR | reading nook geometry book 4",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Teal",
@@ -3929,7 +4227,7 @@
       "id": "L258",
       "node": 680,
       "name": "STORAGE_INTERIOR | reading nook removable shelf",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Pale birch",
@@ -3941,7 +4239,7 @@
       "id": "L259",
       "node": 681,
       "name": "STORAGE_INTERIOR | ready-made nominal cover and pad 1",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Seat green",
@@ -3953,7 +4251,7 @@
       "id": "L260",
       "node": 682,
       "name": "STORAGE_INTERIOR | ready-made nominal cover and pad 2",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Pad",
@@ -3965,7 +4263,7 @@
       "id": "L261",
       "node": 683,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 1",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Charcoal",
@@ -3977,7 +4275,7 @@
       "id": "L262",
       "node": 684,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 2",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Charcoal",
@@ -3989,7 +4287,7 @@
       "id": "L263",
       "node": 685,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 3",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4001,7 +4299,7 @@
       "id": "L264",
       "node": 686,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 4",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4013,7 +4311,7 @@
       "id": "L265",
       "node": 687,
       "name": "STORAGE_INTERIOR | science and pretend-home service surface",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4025,7 +4323,7 @@
       "id": "L266",
       "node": 688,
       "name": "STORAGE_INTERIOR | separate cushion seat cassette 1",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4037,7 +4335,7 @@
       "id": "L267",
       "node": 689,
       "name": "STORAGE_INTERIOR | separate cushion seat cassette 2",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4049,7 +4347,7 @@
       "id": "L268",
       "node": 690,
       "name": "STORAGE_INTERIOR | separate pretend science sample 1",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Teal",
@@ -4061,7 +4359,7 @@
       "id": "L269",
       "node": 691,
       "name": "STORAGE_INTERIOR | separate pretend science sample 2",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Cream",
@@ -4073,7 +4371,7 @@
       "id": "L270",
       "node": 692,
       "name": "STORAGE_INTERIOR | separate pretend science sample 3",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Terracotta",
@@ -4085,7 +4383,7 @@
       "id": "L271",
       "node": 693,
       "name": "STORAGE_INTERIOR | service worktop end-standard 1",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Birch",
@@ -4097,7 +4395,7 @@
       "id": "L272",
       "node": 694,
       "name": "STORAGE_INTERIOR | service worktop end-standard 2",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Birch",
@@ -4109,7 +4407,7 @@
       "id": "L273",
       "node": 695,
       "name": "STORAGE_INTERIOR | shared angular command instrument chassis",
-      "phase": 31,
+      "phase": 57,
       "finishes": [
         {
           "name": "Navy",
@@ -4121,7 +4419,7 @@
       "id": "L274",
       "node": 696,
       "name": "STORAGE_INTERIOR | shared bridge instrument mullion",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Birch",
@@ -4133,7 +4431,7 @@
       "id": "L275",
       "node": 697,
       "name": "STORAGE_INTERIOR | shelf for figures and samples",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Birch",
@@ -4145,7 +4443,7 @@
       "id": "L276",
       "node": 698,
       "name": "STORAGE_INTERIOR | short faucet prop",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Steel",
@@ -4157,7 +4455,7 @@
       "id": "L277",
       "node": 699,
       "name": "STORAGE_INTERIOR | single pretend cooktop",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4169,7 +4467,7 @@
       "id": "L278",
       "node": 700,
       "name": "STORAGE_INTERIOR | warm birch sealed aft liner",
-      "phase": 30,
+      "phase": 56,
       "finishes": [
         {
           "name": "Birch",
@@ -4737,7 +5035,7 @@
       "id": "M006",
       "name": "Stair 1 \u00b7 base",
       "module": "low",
-      "phase": 15,
+      "phase": 19,
       "box": {
         "size": [
           682,
@@ -4763,7 +5061,7 @@
       "id": "M007",
       "name": "Stair 1 \u00b7 top bearing panel",
       "module": "low",
-      "phase": 15,
+      "phase": 19,
       "box": {
         "size": [
           682,
@@ -4776,7 +5074,7 @@
           -1929.0
         ]
       },
-      "bench": 9,
+      "bench": 10,
       "case": 1,
       "finishes": [
         {
@@ -4789,7 +5087,7 @@
       "id": "M008",
       "name": "Stair 1 \u00b7 inside support panel",
       "module": "low",
-      "phase": 15,
+      "phase": 19,
       "box": {
         "size": [
           18,
@@ -4815,7 +5113,7 @@
       "id": "M009",
       "name": "Stair 1 \u00b7 lower end divider",
       "module": "low",
-      "phase": 15,
+      "phase": 19,
       "box": {
         "size": [
           664,
@@ -4828,7 +5126,7 @@
           -2041.0
         ]
       },
-      "bench": 8,
+      "bench": 9,
       "case": 1,
       "finishes": [
         {
@@ -4841,7 +5139,7 @@
       "id": "M010",
       "name": "Stair 1 \u00b7 upper end divider",
       "module": "low",
-      "phase": 15,
+      "phase": 19,
       "box": {
         "size": [
           664,
@@ -4854,7 +5152,7 @@
           -1817.0
         ]
       },
-      "bench": 8,
+      "bench": 9,
       "case": 1,
       "finishes": [
         {
@@ -4867,7 +5165,7 @@
       "id": "M011",
       "name": "Stair 1 \u00b7 closed outside face",
       "module": "low",
-      "phase": 15,
+      "phase": 19,
       "box": {
         "size": [
           18,
@@ -4880,7 +5178,7 @@
           -1929.0
         ]
       },
-      "bench": 9,
+      "bench": 10,
       "case": 1,
       "finishes": [
         {
@@ -4893,7 +5191,7 @@
       "id": "M012",
       "name": "Stair 2 \u00b7 base",
       "module": "tall",
-      "phase": 15,
+      "phase": 20,
       "box": {
         "size": [
           682,
@@ -4906,7 +5204,7 @@
           -1687.5
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 2,
       "finishes": [
         {
@@ -4919,7 +5217,7 @@
       "id": "M013",
       "name": "Stair 2 \u00b7 top bearing panel",
       "module": "tall",
-      "phase": 15,
+      "phase": 20,
       "box": {
         "size": [
           682,
@@ -4932,7 +5230,7 @@
           -1687.5
         ]
       },
-      "bench": 11,
+      "bench": 13,
       "case": 2,
       "finishes": [
         {
@@ -4945,7 +5243,7 @@
       "id": "M014",
       "name": "Stair 2 \u00b7 inside support panel",
       "module": "tall",
-      "phase": 15,
+      "phase": 20,
       "box": {
         "size": [
           18,
@@ -4958,7 +5256,7 @@
           -1687.5
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 2,
       "finishes": [
         {
@@ -4971,7 +5269,7 @@
       "id": "M015",
       "name": "Stair 2 \u00b7 lower end divider",
       "module": "tall",
-      "phase": 15,
+      "phase": 20,
       "box": {
         "size": [
           664,
@@ -4984,7 +5282,7 @@
           -1799.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 2,
       "finishes": [
         {
@@ -4997,7 +5295,7 @@
       "id": "M016",
       "name": "Stair 2 \u00b7 upper end divider",
       "module": "tall",
-      "phase": 15,
+      "phase": 20,
       "box": {
         "size": [
           664,
@@ -5010,7 +5308,7 @@
           -1576.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 2,
       "finishes": [
         {
@@ -5023,7 +5321,7 @@
       "id": "M017",
       "name": "Stair 2 drawer \u00b7 flush front",
       "module": "drawers",
-      "phase": 15,
+      "phase": 31,
       "box": {
         "size": [
           18,
@@ -5037,7 +5335,7 @@
         ]
       },
       "drawer": 2,
-      "bench": 13,
+      "bench": 17,
       "case": 2,
       "finishes": [
         {
@@ -5050,7 +5348,7 @@
       "id": "M018",
       "name": "Stair 2 drawer \u00b7 bottom",
       "module": "drawers",
-      "phase": 15,
+      "phase": 31,
       "box": {
         "size": [
           624,
@@ -5064,7 +5362,7 @@
         ]
       },
       "drawer": 2,
-      "bench": 12,
+      "bench": 15,
       "case": 2,
       "finishes": [
         {
@@ -5077,7 +5375,7 @@
       "id": "M019",
       "name": "Stair 2 drawer \u00b7 first side",
       "module": "drawers",
-      "phase": 15,
+      "phase": 31,
       "box": {
         "size": [
           624,
@@ -5091,7 +5389,7 @@
         ]
       },
       "drawer": 2,
-      "bench": 12,
+      "bench": 15,
       "case": 2,
       "finishes": [
         {
@@ -5104,7 +5402,7 @@
       "id": "M020",
       "name": "Stair 2 drawer \u00b7 second side",
       "module": "drawers",
-      "phase": 15,
+      "phase": 31,
       "box": {
         "size": [
           624,
@@ -5118,7 +5416,7 @@
         ]
       },
       "drawer": 2,
-      "bench": 12,
+      "bench": 15,
       "case": 2,
       "finishes": [
         {
@@ -5131,7 +5429,7 @@
       "id": "M021",
       "name": "Stair 2 drawer \u00b7 inner front",
       "module": "drawers",
-      "phase": 15,
+      "phase": 31,
       "box": {
         "size": [
           12,
@@ -5145,7 +5443,7 @@
         ]
       },
       "drawer": 2,
-      "bench": 13,
+      "bench": 16,
       "case": 2,
       "finishes": [
         {
@@ -5158,7 +5456,7 @@
       "id": "M022",
       "name": "Stair 2 drawer \u00b7 rear wall",
       "module": "drawers",
-      "phase": 15,
+      "phase": 31,
       "box": {
         "size": [
           12,
@@ -5172,7 +5470,7 @@
         ]
       },
       "drawer": 2,
-      "bench": 13,
+      "bench": 16,
       "case": 2,
       "finishes": [
         {
@@ -5185,7 +5483,7 @@
       "id": "M023",
       "name": "Stair 2 drawer \u00b7 recessed pull reference",
       "module": "drawers",
-      "phase": 15,
+      "phase": 31,
       "box": {
         "size": [
           4,
@@ -5199,7 +5497,7 @@
         ]
       },
       "drawer": 2,
-      "bench": 13,
+      "bench": 17,
       "case": 2,
       "finishes": [
         {
@@ -5212,7 +5510,7 @@
       "id": "M024",
       "name": "Stair 2 \u00b7 first slide allowance",
       "module": "tall",
-      "phase": 15,
+      "phase": 20,
       "box": {
         "size": [
           620,
@@ -5225,7 +5523,7 @@
           -1781.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 2,
       "finishes": [
         {
@@ -5238,7 +5536,7 @@
       "id": "M025",
       "name": "Stair 2 \u00b7 second slide allowance",
       "module": "tall",
-      "phase": 15,
+      "phase": 20,
       "box": {
         "size": [
           620,
@@ -5251,7 +5549,7 @@
           -1594.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 2,
       "finishes": [
         {
@@ -5264,7 +5562,7 @@
       "id": "M026",
       "name": "Stair 3 \u00b7 base",
       "module": "tall",
-      "phase": 15,
+      "phase": 21,
       "box": {
         "size": [
           682,
@@ -5277,7 +5575,7 @@
           -1446.0
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 3,
       "finishes": [
         {
@@ -5290,7 +5588,7 @@
       "id": "M027",
       "name": "Stair 3 \u00b7 top bearing panel",
       "module": "tall",
-      "phase": 15,
+      "phase": 21,
       "box": {
         "size": [
           682,
@@ -5303,7 +5601,7 @@
           -1446.0
         ]
       },
-      "bench": 11,
+      "bench": 13,
       "case": 3,
       "finishes": [
         {
@@ -5316,7 +5614,7 @@
       "id": "M028",
       "name": "Stair 3 \u00b7 inside support panel",
       "module": "tall",
-      "phase": 15,
+      "phase": 21,
       "box": {
         "size": [
           18,
@@ -5329,7 +5627,7 @@
           -1446.0
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 3,
       "finishes": [
         {
@@ -5342,7 +5640,7 @@
       "id": "M029",
       "name": "Stair 3 \u00b7 lower end divider",
       "module": "tall",
-      "phase": 15,
+      "phase": 21,
       "box": {
         "size": [
           664,
@@ -5355,7 +5653,7 @@
           -1558.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 3,
       "finishes": [
         {
@@ -5368,7 +5666,7 @@
       "id": "M030",
       "name": "Stair 3 \u00b7 upper end divider",
       "module": "tall",
-      "phase": 15,
+      "phase": 21,
       "box": {
         "size": [
           664,
@@ -5381,7 +5679,7 @@
           -1334.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 3,
       "finishes": [
         {
@@ -5394,7 +5692,7 @@
       "id": "M031",
       "name": "Stair 3 drawer \u00b7 flush front",
       "module": "drawers",
-      "phase": 15,
+      "phase": 32,
       "box": {
         "size": [
           18,
@@ -5408,7 +5706,7 @@
         ]
       },
       "drawer": 3,
-      "bench": 13,
+      "bench": 17,
       "case": 3,
       "finishes": [
         {
@@ -5421,7 +5719,7 @@
       "id": "M032",
       "name": "Stair 3 drawer \u00b7 bottom",
       "module": "drawers",
-      "phase": 15,
+      "phase": 32,
       "box": {
         "size": [
           624,
@@ -5435,7 +5733,7 @@
         ]
       },
       "drawer": 3,
-      "bench": 12,
+      "bench": 15,
       "case": 3,
       "finishes": [
         {
@@ -5448,7 +5746,7 @@
       "id": "M033",
       "name": "Stair 3 drawer \u00b7 first side",
       "module": "drawers",
-      "phase": 15,
+      "phase": 32,
       "box": {
         "size": [
           624,
@@ -5462,7 +5760,7 @@
         ]
       },
       "drawer": 3,
-      "bench": 12,
+      "bench": 15,
       "case": 3,
       "finishes": [
         {
@@ -5475,7 +5773,7 @@
       "id": "M034",
       "name": "Stair 3 drawer \u00b7 second side",
       "module": "drawers",
-      "phase": 15,
+      "phase": 32,
       "box": {
         "size": [
           624,
@@ -5489,7 +5787,7 @@
         ]
       },
       "drawer": 3,
-      "bench": 12,
+      "bench": 15,
       "case": 3,
       "finishes": [
         {
@@ -5502,7 +5800,7 @@
       "id": "M035",
       "name": "Stair 3 drawer \u00b7 inner front",
       "module": "drawers",
-      "phase": 15,
+      "phase": 32,
       "box": {
         "size": [
           12,
@@ -5516,7 +5814,7 @@
         ]
       },
       "drawer": 3,
-      "bench": 13,
+      "bench": 16,
       "case": 3,
       "finishes": [
         {
@@ -5529,7 +5827,7 @@
       "id": "M036",
       "name": "Stair 3 drawer \u00b7 rear wall",
       "module": "drawers",
-      "phase": 15,
+      "phase": 32,
       "box": {
         "size": [
           12,
@@ -5543,7 +5841,7 @@
         ]
       },
       "drawer": 3,
-      "bench": 13,
+      "bench": 16,
       "case": 3,
       "finishes": [
         {
@@ -5556,7 +5854,7 @@
       "id": "M037",
       "name": "Stair 3 drawer \u00b7 recessed pull reference",
       "module": "drawers",
-      "phase": 15,
+      "phase": 32,
       "box": {
         "size": [
           4,
@@ -5570,7 +5868,7 @@
         ]
       },
       "drawer": 3,
-      "bench": 13,
+      "bench": 17,
       "case": 3,
       "finishes": [
         {
@@ -5583,7 +5881,7 @@
       "id": "M038",
       "name": "Stair 3 \u00b7 first slide allowance",
       "module": "tall",
-      "phase": 15,
+      "phase": 21,
       "box": {
         "size": [
           620,
@@ -5596,7 +5894,7 @@
           -1540.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 3,
       "finishes": [
         {
@@ -5609,7 +5907,7 @@
       "id": "M039",
       "name": "Stair 3 \u00b7 second slide allowance",
       "module": "tall",
-      "phase": 15,
+      "phase": 21,
       "box": {
         "size": [
           620,
@@ -5622,7 +5920,7 @@
           -1352.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 3,
       "finishes": [
         {
@@ -5635,7 +5933,7 @@
       "id": "M040",
       "name": "Stair 4 \u00b7 base",
       "module": "tall",
-      "phase": 16,
+      "phase": 22,
       "box": {
         "size": [
           682,
@@ -5648,7 +5946,7 @@
           -1204.0
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 4,
       "finishes": [
         {
@@ -5661,7 +5959,7 @@
       "id": "M041",
       "name": "Stair 4 \u00b7 top bearing panel",
       "module": "tall",
-      "phase": 16,
+      "phase": 22,
       "box": {
         "size": [
           682,
@@ -5674,7 +5972,7 @@
           -1204.0
         ]
       },
-      "bench": 11,
+      "bench": 13,
       "case": 4,
       "finishes": [
         {
@@ -5687,7 +5985,7 @@
       "id": "M042",
       "name": "Stair 4 \u00b7 inside support panel",
       "module": "tall",
-      "phase": 16,
+      "phase": 22,
       "box": {
         "size": [
           18,
@@ -5700,7 +5998,7 @@
           -1204.0
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 4,
       "finishes": [
         {
@@ -5713,7 +6011,7 @@
       "id": "M043",
       "name": "Stair 4 \u00b7 lower end divider",
       "module": "tall",
-      "phase": 16,
+      "phase": 22,
       "box": {
         "size": [
           664,
@@ -5726,7 +6024,7 @@
           -1316.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 4,
       "finishes": [
         {
@@ -5739,7 +6037,7 @@
       "id": "M044",
       "name": "Stair 4 \u00b7 upper end divider",
       "module": "tall",
-      "phase": 16,
+      "phase": 22,
       "box": {
         "size": [
           664,
@@ -5752,7 +6050,7 @@
           -1092.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 4,
       "finishes": [
         {
@@ -5765,7 +6063,7 @@
       "id": "M045",
       "name": "Stair 4 drawer \u00b7 flush front",
       "module": "drawers",
-      "phase": 16,
+      "phase": 33,
       "box": {
         "size": [
           18,
@@ -5779,7 +6077,7 @@
         ]
       },
       "drawer": 4,
-      "bench": 13,
+      "bench": 17,
       "case": 4,
       "finishes": [
         {
@@ -5792,7 +6090,7 @@
       "id": "M046",
       "name": "Stair 4 drawer \u00b7 bottom",
       "module": "drawers",
-      "phase": 16,
+      "phase": 33,
       "box": {
         "size": [
           624,
@@ -5806,7 +6104,7 @@
         ]
       },
       "drawer": 4,
-      "bench": 12,
+      "bench": 15,
       "case": 4,
       "finishes": [
         {
@@ -5819,7 +6117,7 @@
       "id": "M047",
       "name": "Stair 4 drawer \u00b7 first side",
       "module": "drawers",
-      "phase": 16,
+      "phase": 33,
       "box": {
         "size": [
           624,
@@ -5833,7 +6131,7 @@
         ]
       },
       "drawer": 4,
-      "bench": 12,
+      "bench": 15,
       "case": 4,
       "finishes": [
         {
@@ -5846,7 +6144,7 @@
       "id": "M048",
       "name": "Stair 4 drawer \u00b7 second side",
       "module": "drawers",
-      "phase": 16,
+      "phase": 33,
       "box": {
         "size": [
           624,
@@ -5860,7 +6158,7 @@
         ]
       },
       "drawer": 4,
-      "bench": 12,
+      "bench": 15,
       "case": 4,
       "finishes": [
         {
@@ -5873,7 +6171,7 @@
       "id": "M049",
       "name": "Stair 4 drawer \u00b7 inner front",
       "module": "drawers",
-      "phase": 16,
+      "phase": 33,
       "box": {
         "size": [
           12,
@@ -5887,7 +6185,7 @@
         ]
       },
       "drawer": 4,
-      "bench": 13,
+      "bench": 16,
       "case": 4,
       "finishes": [
         {
@@ -5900,7 +6198,7 @@
       "id": "M050",
       "name": "Stair 4 drawer \u00b7 rear wall",
       "module": "drawers",
-      "phase": 16,
+      "phase": 33,
       "box": {
         "size": [
           12,
@@ -5914,7 +6212,7 @@
         ]
       },
       "drawer": 4,
-      "bench": 13,
+      "bench": 16,
       "case": 4,
       "finishes": [
         {
@@ -5927,7 +6225,7 @@
       "id": "M051",
       "name": "Stair 4 drawer \u00b7 recessed pull reference",
       "module": "drawers",
-      "phase": 16,
+      "phase": 33,
       "box": {
         "size": [
           4,
@@ -5941,7 +6239,7 @@
         ]
       },
       "drawer": 4,
-      "bench": 13,
+      "bench": 17,
       "case": 4,
       "finishes": [
         {
@@ -5954,7 +6252,7 @@
       "id": "M052",
       "name": "Stair 4 \u00b7 first slide allowance",
       "module": "tall",
-      "phase": 16,
+      "phase": 22,
       "box": {
         "size": [
           620,
@@ -5967,7 +6265,7 @@
           -1298.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 4,
       "finishes": [
         {
@@ -5980,7 +6278,7 @@
       "id": "M053",
       "name": "Stair 4 \u00b7 second slide allowance",
       "module": "tall",
-      "phase": 16,
+      "phase": 22,
       "box": {
         "size": [
           620,
@@ -5993,7 +6291,7 @@
           -1110.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 4,
       "finishes": [
         {
@@ -6006,7 +6304,7 @@
       "id": "M054",
       "name": "Stair 5 \u00b7 base",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           682,
@@ -6019,7 +6317,7 @@
           -962.5
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 5,
       "finishes": [
         {
@@ -6032,7 +6330,7 @@
       "id": "M055",
       "name": "Stair 5 \u00b7 top bearing panel",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           682,
@@ -6045,7 +6343,7 @@
           -962.5
         ]
       },
-      "bench": 11,
+      "bench": 13,
       "case": 5,
       "finishes": [
         {
@@ -6058,7 +6356,7 @@
       "id": "M056",
       "name": "Stair 5 \u00b7 inside support panel",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           18,
@@ -6071,7 +6369,7 @@
           -962.5
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 5,
       "finishes": [
         {
@@ -6084,7 +6382,7 @@
       "id": "M057",
       "name": "Stair 5 \u00b7 lower end divider",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           664,
@@ -6097,7 +6395,7 @@
           -1074.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 5,
       "finishes": [
         {
@@ -6110,7 +6408,7 @@
       "id": "M058",
       "name": "Stair 5 \u00b7 upper end divider",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           664,
@@ -6123,7 +6421,7 @@
           -851.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 5,
       "finishes": [
         {
@@ -6136,7 +6434,7 @@
       "id": "M059",
       "name": "Stair 5 \u00b7 fixed mid-height divider",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           664,
@@ -6149,7 +6447,7 @@
           -962.5
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 5,
       "finishes": [
         {
@@ -6162,7 +6460,7 @@
       "id": "M060",
       "name": "Stair 5 lower drawer \u00b7 flush front",
       "module": "drawers",
-      "phase": 16,
+      "phase": 34,
       "box": {
         "size": [
           18,
@@ -6176,7 +6474,7 @@
         ]
       },
       "drawer": 5,
-      "bench": 13,
+      "bench": 17,
       "case": 5,
       "finishes": [
         {
@@ -6189,7 +6487,7 @@
       "id": "M061",
       "name": "Stair 5 lower drawer \u00b7 bottom",
       "module": "drawers",
-      "phase": 16,
+      "phase": 34,
       "box": {
         "size": [
           624,
@@ -6203,7 +6501,7 @@
         ]
       },
       "drawer": 5,
-      "bench": 12,
+      "bench": 15,
       "case": 5,
       "finishes": [
         {
@@ -6216,7 +6514,7 @@
       "id": "M062",
       "name": "Stair 5 lower drawer \u00b7 first side",
       "module": "drawers",
-      "phase": 16,
+      "phase": 34,
       "box": {
         "size": [
           624,
@@ -6230,7 +6528,7 @@
         ]
       },
       "drawer": 5,
-      "bench": 12,
+      "bench": 15,
       "case": 5,
       "finishes": [
         {
@@ -6243,7 +6541,7 @@
       "id": "M063",
       "name": "Stair 5 lower drawer \u00b7 second side",
       "module": "drawers",
-      "phase": 16,
+      "phase": 34,
       "box": {
         "size": [
           624,
@@ -6257,7 +6555,7 @@
         ]
       },
       "drawer": 5,
-      "bench": 12,
+      "bench": 15,
       "case": 5,
       "finishes": [
         {
@@ -6270,7 +6568,7 @@
       "id": "M064",
       "name": "Stair 5 lower drawer \u00b7 inner front",
       "module": "drawers",
-      "phase": 16,
+      "phase": 34,
       "box": {
         "size": [
           12,
@@ -6284,7 +6582,7 @@
         ]
       },
       "drawer": 5,
-      "bench": 13,
+      "bench": 16,
       "case": 5,
       "finishes": [
         {
@@ -6297,7 +6595,7 @@
       "id": "M065",
       "name": "Stair 5 lower drawer \u00b7 rear wall",
       "module": "drawers",
-      "phase": 16,
+      "phase": 34,
       "box": {
         "size": [
           12,
@@ -6311,7 +6609,7 @@
         ]
       },
       "drawer": 5,
-      "bench": 13,
+      "bench": 16,
       "case": 5,
       "finishes": [
         {
@@ -6324,7 +6622,7 @@
       "id": "M066",
       "name": "Stair 5 lower drawer \u00b7 recessed pull reference",
       "module": "drawers",
-      "phase": 16,
+      "phase": 34,
       "box": {
         "size": [
           4,
@@ -6338,7 +6636,7 @@
         ]
       },
       "drawer": 5,
-      "bench": 13,
+      "bench": 17,
       "case": 5,
       "finishes": [
         {
@@ -6351,7 +6649,7 @@
       "id": "M067",
       "name": "Stair 5 lower \u00b7 first slide allowance",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           620,
@@ -6364,7 +6662,7 @@
           -1056.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 5,
       "finishes": [
         {
@@ -6377,7 +6675,7 @@
       "id": "M068",
       "name": "Stair 5 lower \u00b7 second slide allowance",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           620,
@@ -6390,7 +6688,7 @@
           -869.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 5,
       "finishes": [
         {
@@ -6403,7 +6701,7 @@
       "id": "M069",
       "name": "Stair 5 upper drawer \u00b7 flush front",
       "module": "drawers",
-      "phase": 16,
+      "phase": 35,
       "box": {
         "size": [
           18,
@@ -6417,7 +6715,7 @@
         ]
       },
       "drawer": 9,
-      "bench": 13,
+      "bench": 17,
       "case": 5,
       "finishes": [
         {
@@ -6430,7 +6728,7 @@
       "id": "M070",
       "name": "Stair 5 upper drawer \u00b7 bottom",
       "module": "drawers",
-      "phase": 16,
+      "phase": 35,
       "box": {
         "size": [
           624,
@@ -6444,7 +6742,7 @@
         ]
       },
       "drawer": 9,
-      "bench": 12,
+      "bench": 15,
       "case": 5,
       "finishes": [
         {
@@ -6457,7 +6755,7 @@
       "id": "M071",
       "name": "Stair 5 upper drawer \u00b7 first side",
       "module": "drawers",
-      "phase": 16,
+      "phase": 35,
       "box": {
         "size": [
           624,
@@ -6471,7 +6769,7 @@
         ]
       },
       "drawer": 9,
-      "bench": 12,
+      "bench": 15,
       "case": 5,
       "finishes": [
         {
@@ -6484,7 +6782,7 @@
       "id": "M072",
       "name": "Stair 5 upper drawer \u00b7 second side",
       "module": "drawers",
-      "phase": 16,
+      "phase": 35,
       "box": {
         "size": [
           624,
@@ -6498,7 +6796,7 @@
         ]
       },
       "drawer": 9,
-      "bench": 12,
+      "bench": 15,
       "case": 5,
       "finishes": [
         {
@@ -6511,7 +6809,7 @@
       "id": "M073",
       "name": "Stair 5 upper drawer \u00b7 inner front",
       "module": "drawers",
-      "phase": 16,
+      "phase": 35,
       "box": {
         "size": [
           12,
@@ -6525,7 +6823,7 @@
         ]
       },
       "drawer": 9,
-      "bench": 13,
+      "bench": 16,
       "case": 5,
       "finishes": [
         {
@@ -6538,7 +6836,7 @@
       "id": "M074",
       "name": "Stair 5 upper drawer \u00b7 rear wall",
       "module": "drawers",
-      "phase": 16,
+      "phase": 35,
       "box": {
         "size": [
           12,
@@ -6552,7 +6850,7 @@
         ]
       },
       "drawer": 9,
-      "bench": 13,
+      "bench": 16,
       "case": 5,
       "finishes": [
         {
@@ -6565,7 +6863,7 @@
       "id": "M075",
       "name": "Stair 5 upper drawer \u00b7 recessed pull reference",
       "module": "drawers",
-      "phase": 16,
+      "phase": 35,
       "box": {
         "size": [
           4,
@@ -6579,7 +6877,7 @@
         ]
       },
       "drawer": 9,
-      "bench": 13,
+      "bench": 17,
       "case": 5,
       "finishes": [
         {
@@ -6592,7 +6890,7 @@
       "id": "M076",
       "name": "Stair 5 upper \u00b7 first slide allowance",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           620,
@@ -6605,7 +6903,7 @@
           -1056.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 5,
       "finishes": [
         {
@@ -6618,7 +6916,7 @@
       "id": "M077",
       "name": "Stair 5 upper \u00b7 second slide allowance",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           620,
@@ -6631,7 +6929,7 @@
           -869.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 5,
       "finishes": [
         {
@@ -6644,7 +6942,7 @@
       "id": "M078",
       "name": "Stair 6 \u00b7 base",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           682,
@@ -6657,7 +6955,7 @@
           -721.0
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 6,
       "finishes": [
         {
@@ -6670,7 +6968,7 @@
       "id": "M079",
       "name": "Stair 6 \u00b7 top bearing panel",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           682,
@@ -6683,7 +6981,7 @@
           -721.0
         ]
       },
-      "bench": 11,
+      "bench": 13,
       "case": 6,
       "finishes": [
         {
@@ -6696,7 +6994,7 @@
       "id": "M080",
       "name": "Stair 6 \u00b7 inside support panel",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           18,
@@ -6709,7 +7007,7 @@
           -721.0
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 6,
       "finishes": [
         {
@@ -6722,7 +7020,7 @@
       "id": "M081",
       "name": "Stair 6 \u00b7 lower end divider",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           664,
@@ -6735,7 +7033,7 @@
           -833.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 6,
       "finishes": [
         {
@@ -6748,7 +7046,7 @@
       "id": "M082",
       "name": "Stair 6 \u00b7 upper end divider",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           664,
@@ -6761,7 +7059,7 @@
           -609.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 6,
       "finishes": [
         {
@@ -6774,7 +7072,7 @@
       "id": "M083",
       "name": "Stair 6 \u00b7 fixed mid-height divider",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           664,
@@ -6787,7 +7085,7 @@
           -721.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 6,
       "finishes": [
         {
@@ -6800,7 +7098,7 @@
       "id": "M084",
       "name": "Stair 6 lower drawer \u00b7 flush front",
       "module": "drawers",
-      "phase": 16,
+      "phase": 36,
       "box": {
         "size": [
           18,
@@ -6814,7 +7112,7 @@
         ]
       },
       "drawer": 6,
-      "bench": 13,
+      "bench": 17,
       "case": 6,
       "finishes": [
         {
@@ -6827,7 +7125,7 @@
       "id": "M085",
       "name": "Stair 6 lower drawer \u00b7 bottom",
       "module": "drawers",
-      "phase": 16,
+      "phase": 36,
       "box": {
         "size": [
           624,
@@ -6841,7 +7139,7 @@
         ]
       },
       "drawer": 6,
-      "bench": 12,
+      "bench": 15,
       "case": 6,
       "finishes": [
         {
@@ -6854,7 +7152,7 @@
       "id": "M086",
       "name": "Stair 6 lower drawer \u00b7 first side",
       "module": "drawers",
-      "phase": 16,
+      "phase": 36,
       "box": {
         "size": [
           624,
@@ -6868,7 +7166,7 @@
         ]
       },
       "drawer": 6,
-      "bench": 12,
+      "bench": 15,
       "case": 6,
       "finishes": [
         {
@@ -6881,7 +7179,7 @@
       "id": "M087",
       "name": "Stair 6 lower drawer \u00b7 second side",
       "module": "drawers",
-      "phase": 16,
+      "phase": 36,
       "box": {
         "size": [
           624,
@@ -6895,7 +7193,7 @@
         ]
       },
       "drawer": 6,
-      "bench": 12,
+      "bench": 15,
       "case": 6,
       "finishes": [
         {
@@ -6908,7 +7206,7 @@
       "id": "M088",
       "name": "Stair 6 lower drawer \u00b7 inner front",
       "module": "drawers",
-      "phase": 16,
+      "phase": 36,
       "box": {
         "size": [
           12,
@@ -6922,7 +7220,7 @@
         ]
       },
       "drawer": 6,
-      "bench": 13,
+      "bench": 16,
       "case": 6,
       "finishes": [
         {
@@ -6935,7 +7233,7 @@
       "id": "M089",
       "name": "Stair 6 lower drawer \u00b7 rear wall",
       "module": "drawers",
-      "phase": 16,
+      "phase": 36,
       "box": {
         "size": [
           12,
@@ -6949,7 +7247,7 @@
         ]
       },
       "drawer": 6,
-      "bench": 13,
+      "bench": 16,
       "case": 6,
       "finishes": [
         {
@@ -6962,7 +7260,7 @@
       "id": "M090",
       "name": "Stair 6 lower drawer \u00b7 recessed pull reference",
       "module": "drawers",
-      "phase": 16,
+      "phase": 36,
       "box": {
         "size": [
           4,
@@ -6976,7 +7274,7 @@
         ]
       },
       "drawer": 6,
-      "bench": 13,
+      "bench": 17,
       "case": 6,
       "finishes": [
         {
@@ -6989,7 +7287,7 @@
       "id": "M091",
       "name": "Stair 6 lower \u00b7 first slide allowance",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           620,
@@ -7002,7 +7300,7 @@
           -815.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 6,
       "finishes": [
         {
@@ -7015,7 +7313,7 @@
       "id": "M092",
       "name": "Stair 6 lower \u00b7 second slide allowance",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           620,
@@ -7028,7 +7326,7 @@
           -627.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 6,
       "finishes": [
         {
@@ -7041,7 +7339,7 @@
       "id": "M093",
       "name": "Stair 6 upper drawer \u00b7 flush front",
       "module": "drawers",
-      "phase": 16,
+      "phase": 37,
       "box": {
         "size": [
           18,
@@ -7055,7 +7353,7 @@
         ]
       },
       "drawer": 10,
-      "bench": 13,
+      "bench": 17,
       "case": 6,
       "finishes": [
         {
@@ -7068,7 +7366,7 @@
       "id": "M094",
       "name": "Stair 6 upper drawer \u00b7 bottom",
       "module": "drawers",
-      "phase": 16,
+      "phase": 37,
       "box": {
         "size": [
           624,
@@ -7082,7 +7380,7 @@
         ]
       },
       "drawer": 10,
-      "bench": 12,
+      "bench": 15,
       "case": 6,
       "finishes": [
         {
@@ -7095,7 +7393,7 @@
       "id": "M095",
       "name": "Stair 6 upper drawer \u00b7 first side",
       "module": "drawers",
-      "phase": 16,
+      "phase": 37,
       "box": {
         "size": [
           624,
@@ -7109,7 +7407,7 @@
         ]
       },
       "drawer": 10,
-      "bench": 12,
+      "bench": 15,
       "case": 6,
       "finishes": [
         {
@@ -7122,7 +7420,7 @@
       "id": "M096",
       "name": "Stair 6 upper drawer \u00b7 second side",
       "module": "drawers",
-      "phase": 16,
+      "phase": 37,
       "box": {
         "size": [
           624,
@@ -7136,7 +7434,7 @@
         ]
       },
       "drawer": 10,
-      "bench": 12,
+      "bench": 15,
       "case": 6,
       "finishes": [
         {
@@ -7149,7 +7447,7 @@
       "id": "M097",
       "name": "Stair 6 upper drawer \u00b7 inner front",
       "module": "drawers",
-      "phase": 16,
+      "phase": 37,
       "box": {
         "size": [
           12,
@@ -7163,7 +7461,7 @@
         ]
       },
       "drawer": 10,
-      "bench": 13,
+      "bench": 16,
       "case": 6,
       "finishes": [
         {
@@ -7176,7 +7474,7 @@
       "id": "M098",
       "name": "Stair 6 upper drawer \u00b7 rear wall",
       "module": "drawers",
-      "phase": 16,
+      "phase": 37,
       "box": {
         "size": [
           12,
@@ -7190,7 +7488,7 @@
         ]
       },
       "drawer": 10,
-      "bench": 13,
+      "bench": 16,
       "case": 6,
       "finishes": [
         {
@@ -7203,7 +7501,7 @@
       "id": "M099",
       "name": "Stair 6 upper drawer \u00b7 recessed pull reference",
       "module": "drawers",
-      "phase": 16,
+      "phase": 37,
       "box": {
         "size": [
           4,
@@ -7217,7 +7515,7 @@
         ]
       },
       "drawer": 10,
-      "bench": 13,
+      "bench": 17,
       "case": 6,
       "finishes": [
         {
@@ -7230,7 +7528,7 @@
       "id": "M100",
       "name": "Stair 6 upper \u00b7 first slide allowance",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           620,
@@ -7243,7 +7541,7 @@
           -815.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 6,
       "finishes": [
         {
@@ -7256,7 +7554,7 @@
       "id": "M101",
       "name": "Stair 6 upper \u00b7 second slide allowance",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           620,
@@ -7269,7 +7567,7 @@
           -627.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 6,
       "finishes": [
         {
@@ -7282,7 +7580,7 @@
       "id": "M102",
       "name": "Landing \u00b7 base",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           682,
@@ -7295,7 +7593,7 @@
           -261.0
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 7,
       "finishes": [
         {
@@ -7308,7 +7606,7 @@
       "id": "M103",
       "name": "Landing \u00b7 top bearing panel",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           682,
@@ -7321,7 +7619,7 @@
           -261.0
         ]
       },
-      "bench": 11,
+      "bench": 13,
       "case": 7,
       "finishes": [
         {
@@ -7334,7 +7632,7 @@
       "id": "M104",
       "name": "Landing \u00b7 inside support panel",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           18,
@@ -7347,7 +7645,7 @@
           -261.0
         ]
       },
-      "bench": 10,
+      "bench": 11,
       "case": 7,
       "finishes": [
         {
@@ -7360,7 +7658,7 @@
       "id": "M105",
       "name": "Landing \u00b7 lower end divider",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           664,
@@ -7373,7 +7671,7 @@
           -591.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 7,
       "finishes": [
         {
@@ -7386,7 +7684,7 @@
       "id": "M106",
       "name": "Landing \u00b7 upper end divider",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           664,
@@ -7399,7 +7697,7 @@
           69.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 7,
       "finishes": [
         {
@@ -7412,7 +7710,7 @@
       "id": "M107",
       "name": "Landing \u00b7 fixed mid-height divider",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           664,
@@ -7425,7 +7723,7 @@
           -261.0
         ]
       },
-      "bench": 10,
+      "bench": 12,
       "case": 7,
       "finishes": [
         {
@@ -7438,7 +7736,7 @@
       "id": "M108",
       "name": "Landing lower drawer \u00b7 flush front",
       "module": "drawers",
-      "phase": 17,
+      "phase": 38,
       "box": {
         "size": [
           18,
@@ -7452,7 +7750,7 @@
         ]
       },
       "drawer": 7,
-      "bench": 13,
+      "bench": 17,
       "case": 7,
       "finishes": [
         {
@@ -7465,7 +7763,7 @@
       "id": "M109",
       "name": "Landing lower drawer \u00b7 bottom",
       "module": "drawers",
-      "phase": 17,
+      "phase": 38,
       "box": {
         "size": [
           624,
@@ -7479,7 +7777,7 @@
         ]
       },
       "drawer": 7,
-      "bench": 12,
+      "bench": 15,
       "case": 7,
       "finishes": [
         {
@@ -7492,7 +7790,7 @@
       "id": "M110",
       "name": "Landing lower drawer \u00b7 first side",
       "module": "drawers",
-      "phase": 17,
+      "phase": 38,
       "box": {
         "size": [
           624,
@@ -7506,7 +7804,7 @@
         ]
       },
       "drawer": 7,
-      "bench": 12,
+      "bench": 15,
       "case": 7,
       "finishes": [
         {
@@ -7519,7 +7817,7 @@
       "id": "M111",
       "name": "Landing lower drawer \u00b7 second side",
       "module": "drawers",
-      "phase": 17,
+      "phase": 38,
       "box": {
         "size": [
           624,
@@ -7533,7 +7831,7 @@
         ]
       },
       "drawer": 7,
-      "bench": 12,
+      "bench": 15,
       "case": 7,
       "finishes": [
         {
@@ -7546,7 +7844,7 @@
       "id": "M112",
       "name": "Landing lower drawer \u00b7 inner front",
       "module": "drawers",
-      "phase": 17,
+      "phase": 38,
       "box": {
         "size": [
           12,
@@ -7560,7 +7858,7 @@
         ]
       },
       "drawer": 7,
-      "bench": 13,
+      "bench": 16,
       "case": 7,
       "finishes": [
         {
@@ -7573,7 +7871,7 @@
       "id": "M113",
       "name": "Landing lower drawer \u00b7 rear wall",
       "module": "drawers",
-      "phase": 17,
+      "phase": 38,
       "box": {
         "size": [
           12,
@@ -7587,7 +7885,7 @@
         ]
       },
       "drawer": 7,
-      "bench": 13,
+      "bench": 16,
       "case": 7,
       "finishes": [
         {
@@ -7600,7 +7898,7 @@
       "id": "M114",
       "name": "Landing lower drawer \u00b7 recessed pull reference",
       "module": "drawers",
-      "phase": 17,
+      "phase": 38,
       "box": {
         "size": [
           4,
@@ -7614,7 +7912,7 @@
         ]
       },
       "drawer": 7,
-      "bench": 13,
+      "bench": 17,
       "case": 7,
       "finishes": [
         {
@@ -7627,7 +7925,7 @@
       "id": "M115",
       "name": "Landing lower \u00b7 first slide allowance",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           620,
@@ -7640,7 +7938,7 @@
           -573.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 7,
       "finishes": [
         {
@@ -7653,7 +7951,7 @@
       "id": "M116",
       "name": "Landing lower \u00b7 second slide allowance",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           620,
@@ -7666,7 +7964,7 @@
           51.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 7,
       "finishes": [
         {
@@ -7679,7 +7977,7 @@
       "id": "M117",
       "name": "Landing upper drawer \u00b7 flush front",
       "module": "drawers",
-      "phase": 17,
+      "phase": 39,
       "box": {
         "size": [
           18,
@@ -7693,7 +7991,7 @@
         ]
       },
       "drawer": 8,
-      "bench": 13,
+      "bench": 17,
       "case": 7,
       "finishes": [
         {
@@ -7706,7 +8004,7 @@
       "id": "M118",
       "name": "Landing upper drawer \u00b7 bottom",
       "module": "drawers",
-      "phase": 17,
+      "phase": 39,
       "box": {
         "size": [
           624,
@@ -7720,7 +8018,7 @@
         ]
       },
       "drawer": 8,
-      "bench": 12,
+      "bench": 15,
       "case": 7,
       "finishes": [
         {
@@ -7733,7 +8031,7 @@
       "id": "M119",
       "name": "Landing upper drawer \u00b7 first side",
       "module": "drawers",
-      "phase": 17,
+      "phase": 39,
       "box": {
         "size": [
           624,
@@ -7747,7 +8045,7 @@
         ]
       },
       "drawer": 8,
-      "bench": 12,
+      "bench": 15,
       "case": 7,
       "finishes": [
         {
@@ -7760,7 +8058,7 @@
       "id": "M120",
       "name": "Landing upper drawer \u00b7 second side",
       "module": "drawers",
-      "phase": 17,
+      "phase": 39,
       "box": {
         "size": [
           624,
@@ -7774,7 +8072,7 @@
         ]
       },
       "drawer": 8,
-      "bench": 12,
+      "bench": 15,
       "case": 7,
       "finishes": [
         {
@@ -7787,7 +8085,7 @@
       "id": "M121",
       "name": "Landing upper drawer \u00b7 inner front",
       "module": "drawers",
-      "phase": 17,
+      "phase": 39,
       "box": {
         "size": [
           12,
@@ -7801,7 +8099,7 @@
         ]
       },
       "drawer": 8,
-      "bench": 13,
+      "bench": 16,
       "case": 7,
       "finishes": [
         {
@@ -7814,7 +8112,7 @@
       "id": "M122",
       "name": "Landing upper drawer \u00b7 rear wall",
       "module": "drawers",
-      "phase": 17,
+      "phase": 39,
       "box": {
         "size": [
           12,
@@ -7828,7 +8126,7 @@
         ]
       },
       "drawer": 8,
-      "bench": 13,
+      "bench": 16,
       "case": 7,
       "finishes": [
         {
@@ -7841,7 +8139,7 @@
       "id": "M123",
       "name": "Landing upper drawer \u00b7 recessed pull reference",
       "module": "drawers",
-      "phase": 17,
+      "phase": 39,
       "box": {
         "size": [
           4,
@@ -7855,7 +8153,7 @@
         ]
       },
       "drawer": 8,
-      "bench": 13,
+      "bench": 17,
       "case": 7,
       "finishes": [
         {
@@ -7868,7 +8166,7 @@
       "id": "M124",
       "name": "Landing upper \u00b7 first slide allowance",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           620,
@@ -7881,7 +8179,7 @@
           -573.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 7,
       "finishes": [
         {
@@ -7894,7 +8192,7 @@
       "id": "M125",
       "name": "Landing upper \u00b7 second slide allowance",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           620,
@@ -7907,7 +8205,7 @@
           51.0
         ]
       },
-      "bench": 11,
+      "bench": 14,
       "case": 7,
       "finishes": [
         {
@@ -7920,7 +8218,7 @@
       "id": "M126",
       "name": "Outboard guard segment 1",
       "module": "guard",
-      "phase": 19,
+      "phase": 28,
       "polygon": {
         "x": 35,
         "thickness": 24,
@@ -7954,7 +8252,7 @@
       "id": "M127",
       "name": "Outboard guard segment 2",
       "module": "guard",
-      "phase": 19,
+      "phase": 28,
       "polygon": {
         "x": 35,
         "thickness": 24,
@@ -7988,7 +8286,7 @@
       "id": "M128",
       "name": "Outboard guard segment 3",
       "module": "guard",
-      "phase": 19,
+      "phase": 28,
       "polygon": {
         "x": 35,
         "thickness": 24,
@@ -8022,7 +8320,7 @@
       "id": "M129",
       "name": "Outboard guard segment 4",
       "module": "guard",
-      "phase": 19,
+      "phase": 28,
       "polygon": {
         "x": 35,
         "thickness": 24,
@@ -8056,7 +8354,7 @@
       "id": "M130",
       "name": "Outboard guard segment 5",
       "module": "guard",
-      "phase": 19,
+      "phase": 28,
       "polygon": {
         "x": 35,
         "thickness": 24,
@@ -8090,7 +8388,7 @@
       "id": "M131",
       "name": "Outboard guard segment 6",
       "module": "guard",
-      "phase": 19,
+      "phase": 28,
       "polygon": {
         "x": 35,
         "thickness": 24,
@@ -8124,7 +8422,7 @@
       "id": "M132",
       "name": "Outboard guard segment 7",
       "module": "guard",
-      "phase": 19,
+      "phase": 28,
       "polygon": {
         "x": 35,
         "thickness": 24,
@@ -8158,7 +8456,7 @@
       "id": "SP1",
       "name": "Stair 1 \u00b7 floor protection envelope",
       "module": "low",
-      "phase": 15,
+      "phase": 19,
       "box": {
         "size": [
           682,
@@ -8183,7 +8481,7 @@
       "id": "SP2",
       "name": "Stair 2 \u00b7 floor protection envelope",
       "module": "tall",
-      "phase": 15,
+      "phase": 20,
       "box": {
         "size": [
           682,
@@ -8208,7 +8506,7 @@
       "id": "SP3",
       "name": "Stair 3 \u00b7 floor protection envelope",
       "module": "tall",
-      "phase": 15,
+      "phase": 21,
       "box": {
         "size": [
           682,
@@ -8233,7 +8531,7 @@
       "id": "SP4",
       "name": "Stair 4 \u00b7 floor protection envelope",
       "module": "tall",
-      "phase": 16,
+      "phase": 22,
       "box": {
         "size": [
           682,
@@ -8258,7 +8556,7 @@
       "id": "SP5",
       "name": "Stair 5 \u00b7 floor protection envelope",
       "module": "tall",
-      "phase": 16,
+      "phase": 23,
       "box": {
         "size": [
           682,
@@ -8283,7 +8581,7 @@
       "id": "SP6",
       "name": "Stair 6 \u00b7 floor protection envelope",
       "module": "tall",
-      "phase": 16,
+      "phase": 24,
       "box": {
         "size": [
           682,
@@ -8308,7 +8606,7 @@
       "id": "SP7",
       "name": "Landing \u00b7 floor protection envelope",
       "module": "tall",
-      "phase": 17,
+      "phase": 25,
       "box": {
         "size": [
           682,
@@ -8333,7 +8631,7 @@
       "id": "FR1",
       "name": "Port fa\u00e7ade mounting return",
       "module": "habitat-front",
-      "phase": 20,
+      "phase": 40,
       "box": {
         "size": [
           18,
@@ -8357,7 +8655,7 @@
       "id": "FR2",
       "name": "Starboard fa\u00e7ade mounting return",
       "module": "habitat-front",
-      "phase": 20,
+      "phase": 40,
       "box": {
         "size": [
           18,
@@ -8379,7 +8677,7 @@
     },
     {
       "id": "C01",
-      "phase": 30,
+      "phase": 56,
       "name": "Fixed workbench cabinet back",
       "finishes": [
         {
@@ -8390,7 +8688,7 @@
     },
     {
       "id": "N01",
-      "phase": 24,
+      "phase": 46,
       "name": "Projecting nose lip",
       "finishes": [
         {
@@ -8401,7 +8699,7 @@
     },
     {
       "id": "N02",
-      "phase": 32,
+      "phase": 58,
       "name": "Port light pod",
       "finishes": [
         {
@@ -8412,7 +8710,7 @@
     },
     {
       "id": "N03",
-      "phase": 32,
+      "phase": 58,
       "name": "Starboard light pod",
       "finishes": [
         {
