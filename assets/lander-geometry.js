@@ -42,7 +42,7 @@ function addOptions(assembly, entries, parts, pods) {
   }
   const finishes = new Map();
   for (const part of parts) {
-    if (!part.box && !part.polygon && !part.pod && !part.lid) continue;
+    if (!part.box && !part.polygon && !part.pod && !part.lid && !part.seat) continue;
     const color = part.finishes[0].hex;
     if (!finishes.has(color)) finishes.set(color,new MeshStandardMaterial({color,roughness:.76}));
     const material = finishes.get(color);
@@ -57,6 +57,20 @@ function addOptions(assembly, entries, parts, pods) {
         const mesh = new Mesh(new ExtrudeGeometry(shape,{depth:thicknessMm/1000,bevelEnabled:false}),material);
         mesh.rotation.x = -Math.PI/2;
         mesh.position.y = lowerMm/1000;
+        group.add(mesh);
+      } else if (part.seat) {
+        const {pointsMm,axis,startMm,thicknessMm} = part.seat;
+        const transverse = axis === 'x';
+        const shape = new Shape();
+        pointsMm.forEach(([x,y],i) => shape[i ? 'lineTo' : 'moveTo']((transverse?-x:x)/1000,y/1000));
+        shape.closePath();
+        const mesh = new Mesh(new ExtrudeGeometry(shape,{depth:thicknessMm/1000,bevelEnabled:false}),material);
+        if (transverse) {
+          mesh.rotation.y = -Math.PI/2;
+          mesh.position.x = (startMm+thicknessMm)/1000;
+        } else {
+          mesh.position.z = -(startMm+thicknessMm)/1000;
+        }
         group.add(mesh);
       } else if (part.pod) {
         const {shape:profile,centerMm} = part.pod;

@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=crown-lid-009';
+import {buildLanderGeometry} from './lander-geometry.js?v=crown-seats-010';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -45,7 +45,7 @@ function benchIncludes(part,mode,active) {
   if (!part.bench || part.bench > active) return false;
   const drawer = Number(drawerPicker.value);
   const cabinet = drawers.find(item => item.id === drawer)?.case;
-  if (mode === 'crown-lid') return part.module === mode;
+  if (mode === 'crown-lid' || mode === 'crown-seats') return part.module === mode;
   if (mode === 'pods') return part.module === podPicker.value;
   if (mode === 'drawers') return part.drawer === drawer;
   if (mode === 'tall') return part.module === 'tall' && part.case === cabinet;
@@ -218,7 +218,7 @@ function prepare(gltf,data) {
     }
     if (bounds.isEmpty()) return;
     const aspect = stage.clientWidth / Math.max(1,stage.clientHeight);
-    const minimum = phases[step-1].bench === 'pods' ? .55 : 1.1;
+    const minimum = id?.match(/^K(0[3-9]|10)$/) ? .24 : phases[step-1].bench === 'pods' ? .55 : 1.1;
     const distance = Math.max(minimum,bounds.getSize(new Vector3()).length()*1.68 / Math.min(1,aspect));
     model.setView({name:'detail',detail:{target:bounds.getCenter(new Vector3()).toArray(),orbit:[...angle,distance]}});
   };

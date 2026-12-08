@@ -485,6 +485,15 @@
       "detail": true
     },
     {
+      "key": "crown-seat-bench",
+      "name": "Bench \u00b7 Match the four crown seats",
+      "note": "Stack the two identical plywood profiles for each seat. Match-mark the aft, port and starboard locations against their inner panel faces.",
+      "bench": "crown-seats",
+      "placement": false,
+      "stair": false,
+      "detail": false
+    },
+    {
       "key": "crown-lid-bench",
       "name": "Bench \u00b7 Assemble the flat crown lid",
       "note": "Dry-fit the two backing strips under the inset lid. Check the flat outline before bringing the assembly overhead.",
@@ -492,6 +501,15 @@
       "placement": false,
       "stair": false,
       "detail": false
+    },
+    {
+      "key": "crown-seat-fit",
+      "name": "Fit the crown seats from inside",
+      "note": "Position and level the four seat blocks against their opaque panels. Keep the bearing faces at the same height and leave tool access below.",
+      "bench": null,
+      "placement": false,
+      "stair": false,
+      "detail": true
     },
     {
       "key": "crown-fit",
@@ -1435,7 +1453,7 @@
       "id": "L042",
       "node": 457,
       "name": "ART | atlas star inlay 1",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1447,7 +1465,7 @@
       "id": "L043",
       "node": 458,
       "name": "ART | atlas star inlay 2",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1459,7 +1477,7 @@
       "id": "L044",
       "node": 459,
       "name": "ART | atlas star inlay 3",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1471,7 +1489,7 @@
       "id": "L045",
       "node": 460,
       "name": "ART | atlas star inlay 4",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1483,7 +1501,7 @@
       "id": "L046",
       "node": 461,
       "name": "ART | atlas star inlay 5",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1495,7 +1513,7 @@
       "id": "L047",
       "node": 462,
       "name": "ART | center atlas engraved moon",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Lunar",
@@ -1507,7 +1525,7 @@
       "id": "L048",
       "node": 463,
       "name": "ART | flight data inlaid line 1.1",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1520,7 +1538,7 @@
       "id": "L049",
       "node": 464,
       "name": "ART | flight data inlaid line 1.2",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1533,7 +1551,7 @@
       "id": "L050",
       "node": 465,
       "name": "ART | flight data inlaid line 1.3",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1546,7 +1564,7 @@
       "id": "L051",
       "node": 466,
       "name": "ART | flight data inlaid line 1.4",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1559,7 +1577,7 @@
       "id": "L052",
       "node": 467,
       "name": "ART | flight data inlaid line 2.1",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1572,7 +1590,7 @@
       "id": "L053",
       "node": 468,
       "name": "ART | flight data inlaid line 2.2",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1585,7 +1603,7 @@
       "id": "L054",
       "node": 469,
       "name": "ART | flight data inlaid line 2.3",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1598,7 +1616,7 @@
       "id": "L055",
       "node": 470,
       "name": "ART | flight data inlaid line 2.4",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Pale birch",
@@ -1611,7 +1629,7 @@
       "id": "L056",
       "node": 471,
       "name": "ART | lander ceiling amber practical 1",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Warm light",
@@ -1623,7 +1641,7 @@
       "id": "L057",
       "node": 472,
       "name": "ART | lander ceiling amber practical 2",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Warm light",
@@ -1635,7 +1653,7 @@
       "id": "L058",
       "node": 473,
       "name": "ART | lander ceiling amber practical 3",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Warm light",
@@ -1647,7 +1665,7 @@
       "id": "L059",
       "node": 474,
       "name": "ART | lander ceiling amber practical 4",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Warm light",
@@ -1659,7 +1677,7 @@
       "id": "L060",
       "node": 475,
       "name": "ART | lander den lintel amber light",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Warm light",
@@ -1676,7 +1694,7 @@
       "id": "L061",
       "node": 476,
       "name": "ART | lander nose name",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ivory",
@@ -1688,7 +1706,7 @@
       "id": "L062",
       "node": 477,
       "name": "ART | lander recessed nose nameplate",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Navy",
@@ -1700,7 +1718,7 @@
       "id": "L063",
       "node": 478,
       "name": "ART | lander station identification",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ivory",
@@ -1712,7 +1730,7 @@
       "id": "L066",
       "node": 481,
       "name": "ART | landing shoulder cyan status inlay 1",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1724,7 +1742,7 @@
       "id": "L067",
       "node": 482,
       "name": "ART | landing shoulder cyan status inlay 2",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1736,7 +1754,7 @@
       "id": "L068",
       "node": 483,
       "name": "ART | moon mare inlay one",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Sand",
@@ -1748,7 +1766,7 @@
       "id": "L069",
       "node": 484,
       "name": "ART | moon mare inlay two",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Sandlight",
@@ -1760,7 +1778,7 @@
       "id": "L070",
       "node": 485,
       "name": "ART | shareable console indicator 1",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1772,7 +1790,7 @@
       "id": "L071",
       "node": 486,
       "name": "ART | shareable console indicator 2",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Warm light",
@@ -1784,7 +1802,7 @@
       "id": "L072",
       "node": 487,
       "name": "ART | shareable console indicator 3",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1796,7 +1814,7 @@
       "id": "L073",
       "node": 488,
       "name": "ART | shareable console indicator 4",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Signal red",
@@ -1808,7 +1826,7 @@
       "id": "L074",
       "node": 489,
       "name": "ART | shareable console indicator 5",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Ice",
@@ -1820,7 +1838,7 @@
       "id": "L075",
       "node": 493,
       "name": "ART | station lower layered lunar rubble 1",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Sand",
@@ -1837,7 +1855,7 @@
       "id": "L076",
       "node": 494,
       "name": "ART | station lower layered lunar rubble 2",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Terracotta",
@@ -1854,7 +1872,7 @@
       "id": "L077",
       "node": 495,
       "name": "ART | station lower layered lunar rubble 3",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Navy",
@@ -1871,7 +1889,7 @@
       "id": "L078",
       "node": 496,
       "name": "ART | station port stray moon ridge 1",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Sand",
@@ -1888,7 +1906,7 @@
       "id": "L079",
       "node": 497,
       "name": "ART | station port stray moon ridge 2",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Terracotta",
@@ -1905,7 +1923,7 @@
       "id": "L080",
       "node": 498,
       "name": "ART | station port stray moon ridge 3",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Navy",
@@ -1922,7 +1940,7 @@
       "id": "L081",
       "node": 499,
       "name": "ART | station starboard side strata 1",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Sand",
@@ -1934,7 +1952,7 @@
       "id": "L082",
       "node": 500,
       "name": "ART | station starboard side strata 2",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Terracotta",
@@ -1946,7 +1964,7 @@
       "id": "L083",
       "node": 501,
       "name": "ART | station starboard side strata 3",
-      "phase": 59,
+      "phase": 61,
       "finishes": [
         {
           "name": "Navy",
@@ -2116,7 +2134,7 @@
       "id": "L096",
       "node": 515,
       "name": "CLADDING | Inset flat crown lid",
-      "phase": 55,
+      "phase": 57,
       "finishes": [
         {
           "name": "Navy",
@@ -2167,7 +2185,7 @@
         "placementMm": 20
       },
       "module": "crown-lid",
-      "bench": 54
+      "bench": 55
     },
     {
       "id": "L097",
@@ -2614,7 +2632,7 @@
       "id": "L130",
       "node": 550,
       "name": "CLADDING | observatory seam batten 2",
-      "phase": 56,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -2629,7 +2647,7 @@
       "id": "L131",
       "node": 551,
       "name": "CLADDING | observatory seam batten 3",
-      "phase": 56,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -2644,7 +2662,7 @@
       "id": "L132",
       "node": 552,
       "name": "CLADDING | observatory seam batten 4",
-      "phase": 56,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -2659,7 +2677,7 @@
       "id": "L133",
       "node": 553,
       "name": "CLADDING | observatory seam batten 5",
-      "phase": 56,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -2674,7 +2692,7 @@
       "id": "L134",
       "node": 554,
       "name": "CLADDING | observatory seam batten 6",
-      "phase": 56,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -2689,7 +2707,7 @@
       "id": "L135",
       "node": 555,
       "name": "CLADDING | observatory seam batten 7",
-      "phase": 56,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -2704,7 +2722,7 @@
       "id": "L136",
       "node": 556,
       "name": "CLADDING | observatory seam batten 8",
-      "phase": 56,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -2719,7 +2737,7 @@
       "id": "L137",
       "node": 557,
       "name": "CLADDING | observatory seam batten 9",
-      "phase": 56,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -2734,7 +2752,7 @@
       "id": "L138",
       "node": 558,
       "name": "CLADDING | observatory seam batten 10",
-      "phase": 56,
+      "phase": 58,
       "finishes": [
         {
           "name": "Navy",
@@ -3921,7 +3939,7 @@
       "id": "L217",
       "node": 639,
       "name": "STORAGE_INTERIOR | aft shared lunar star atlas mounting plate",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Navy",
@@ -3934,7 +3952,7 @@
       "id": "L218",
       "node": 640,
       "name": "STORAGE_INTERIOR | bayside book and sample cargo cabinet",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Pale birch",
@@ -3946,7 +3964,7 @@
       "id": "L219",
       "node": 641,
       "name": "STORAGE_INTERIOR | cargo matching machined pull 1",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Brass",
@@ -3958,7 +3976,7 @@
       "id": "L220",
       "node": 642,
       "name": "STORAGE_INTERIOR | cargo matching machined pull 2",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Brass",
@@ -3970,7 +3988,7 @@
       "id": "L221",
       "node": 643,
       "name": "STORAGE_INTERIOR | cargo matching removable tray 1",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3982,7 +4000,7 @@
       "id": "L222",
       "node": 644,
       "name": "STORAGE_INTERIOR | cargo matching removable tray 2",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Oxidized",
@@ -3994,7 +4012,7 @@
       "id": "L223",
       "node": 645,
       "name": "STORAGE_INTERIOR | lander aft flight data chart 1",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Blue gray",
@@ -4007,7 +4025,7 @@
       "id": "L224",
       "node": 646,
       "name": "STORAGE_INTERIOR | lander aft flight data chart 2",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Blue gray",
@@ -4020,7 +4038,7 @@
       "id": "L225",
       "node": 647,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 1",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Navy",
@@ -4032,7 +4050,7 @@
       "id": "L226",
       "node": 648,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 2",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Navy",
@@ -4044,7 +4062,7 @@
       "id": "L227",
       "node": 649,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 3",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Navy",
@@ -4056,7 +4074,7 @@
       "id": "L228",
       "node": 650,
       "name": "STORAGE_INTERIOR | lander flush ceiling rail housing 4",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Navy",
@@ -4068,7 +4086,7 @@
       "id": "L229",
       "node": 651,
       "name": "STORAGE_INTERIOR | Lander port game controls dark case",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Oxidized",
@@ -4080,7 +4098,7 @@
       "id": "L230",
       "node": 652,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick knob",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Sienna",
@@ -4092,7 +4110,7 @@
       "id": "L231",
       "node": 653,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick pedestal",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Graphite",
@@ -4104,7 +4122,7 @@
       "id": "L232",
       "node": 654,
       "name": "STORAGE_INTERIOR | Lander port game controls joystick shaft",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Steel",
@@ -4116,7 +4134,7 @@
       "id": "L233",
       "node": 655,
       "name": "STORAGE_INTERIOR | Lander port game controls separate removable top",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Ink",
@@ -4128,7 +4146,7 @@
       "id": "L234",
       "node": 656,
       "name": "STORAGE_INTERIOR | Lander port game controls separate unplugged service enclosure",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Navy",
@@ -4140,7 +4158,7 @@
       "id": "L235",
       "node": 657,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 1",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Ice",
@@ -4152,7 +4170,7 @@
       "id": "L236",
       "node": 658,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 2",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Warm light",
@@ -4164,7 +4182,7 @@
       "id": "L237",
       "node": 659,
       "name": "STORAGE_INTERIOR | Lander port game controls tactile key 3",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Signal red",
@@ -4176,7 +4194,7 @@
       "id": "L238",
       "node": 660,
       "name": "STORAGE_INTERIOR | Lander starboard game controls dark case",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Oxidized",
@@ -4188,7 +4206,7 @@
       "id": "L239",
       "node": 661,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick knob",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Sienna",
@@ -4200,7 +4218,7 @@
       "id": "L240",
       "node": 662,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick pedestal",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Graphite",
@@ -4212,7 +4230,7 @@
       "id": "L241",
       "node": 663,
       "name": "STORAGE_INTERIOR | Lander starboard game controls joystick shaft",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Steel",
@@ -4224,7 +4242,7 @@
       "id": "L242",
       "node": 664,
       "name": "STORAGE_INTERIOR | Lander starboard game controls separate removable top",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Ink",
@@ -4236,7 +4254,7 @@
       "id": "L243",
       "node": 665,
       "name": "STORAGE_INTERIOR | Lander starboard game controls separate unplugged service enclosure",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Navy",
@@ -4248,7 +4266,7 @@
       "id": "L244",
       "node": 666,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 1",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Ice",
@@ -4260,7 +4278,7 @@
       "id": "L245",
       "node": 667,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 2",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Warm light",
@@ -4272,7 +4290,7 @@
       "id": "L246",
       "node": 668,
       "name": "STORAGE_INTERIOR | Lander starboard game controls tactile key 3",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Signal red",
@@ -4284,7 +4302,7 @@
       "id": "L247",
       "node": 669,
       "name": "STORAGE_INTERIOR | loose standard back pillow 1",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Seat green",
@@ -4301,7 +4319,7 @@
       "id": "L248",
       "node": 670,
       "name": "STORAGE_INTERIOR | loose standard back pillow 2",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Cream",
@@ -4313,7 +4331,7 @@
       "id": "L249",
       "node": 671,
       "name": "STORAGE_INTERIOR | pretend kitchen basin",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4325,7 +4343,7 @@
       "id": "L250",
       "node": 672,
       "name": "STORAGE_INTERIOR | pretend kitchen brushed sink rim",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Steel",
@@ -4337,7 +4355,7 @@
       "id": "L251",
       "node": 673,
       "name": "STORAGE_INTERIOR | reading bench integrated toy box",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4349,7 +4367,7 @@
       "id": "L252",
       "node": 674,
       "name": "STORAGE_INTERIOR | reading bench separately purchased soft pad",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Pad",
@@ -4361,7 +4379,7 @@
       "id": "L253",
       "node": 675,
       "name": "STORAGE_INTERIOR | reading nook finished pillow",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Sienna",
@@ -4373,7 +4391,7 @@
       "id": "L254",
       "node": 676,
       "name": "STORAGE_INTERIOR | reading nook geometry book 1",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Navy",
@@ -4385,7 +4403,7 @@
       "id": "L255",
       "node": 677,
       "name": "STORAGE_INTERIOR | reading nook geometry book 2",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Sienna",
@@ -4397,7 +4415,7 @@
       "id": "L256",
       "node": 678,
       "name": "STORAGE_INTERIOR | reading nook geometry book 3",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Ivory",
@@ -4409,7 +4427,7 @@
       "id": "L257",
       "node": 679,
       "name": "STORAGE_INTERIOR | reading nook geometry book 4",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Teal",
@@ -4421,7 +4439,7 @@
       "id": "L258",
       "node": 680,
       "name": "STORAGE_INTERIOR | reading nook removable shelf",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4433,7 +4451,7 @@
       "id": "L259",
       "node": 681,
       "name": "STORAGE_INTERIOR | ready-made nominal cover and pad 1",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Seat green",
@@ -4450,7 +4468,7 @@
       "id": "L260",
       "node": 682,
       "name": "STORAGE_INTERIOR | ready-made nominal cover and pad 2",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Pad",
@@ -4462,7 +4480,7 @@
       "id": "L261",
       "node": 683,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 1",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4474,7 +4492,7 @@
       "id": "L262",
       "node": 684,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 2",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4486,7 +4504,7 @@
       "id": "L263",
       "node": 685,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 3",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4498,7 +4516,7 @@
       "id": "L264",
       "node": 686,
       "name": "STORAGE_INTERIOR | reversible bridge console mount 4",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4510,7 +4528,7 @@
       "id": "L265",
       "node": 687,
       "name": "STORAGE_INTERIOR | science and pretend-home service surface",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4522,7 +4540,7 @@
       "id": "L266",
       "node": 688,
       "name": "STORAGE_INTERIOR | separate cushion seat cassette 1",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4539,7 +4557,7 @@
       "id": "L267",
       "node": 689,
       "name": "STORAGE_INTERIOR | separate cushion seat cassette 2",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Pale birch",
@@ -4551,7 +4569,7 @@
       "id": "L268",
       "node": 690,
       "name": "STORAGE_INTERIOR | separate pretend science sample 1",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Teal",
@@ -4563,7 +4581,7 @@
       "id": "L269",
       "node": 691,
       "name": "STORAGE_INTERIOR | separate pretend science sample 2",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Cream",
@@ -4575,7 +4593,7 @@
       "id": "L270",
       "node": 692,
       "name": "STORAGE_INTERIOR | separate pretend science sample 3",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Terracotta",
@@ -4587,7 +4605,7 @@
       "id": "L271",
       "node": 693,
       "name": "STORAGE_INTERIOR | service worktop end-standard 1",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Birch",
@@ -4599,7 +4617,7 @@
       "id": "L272",
       "node": 694,
       "name": "STORAGE_INTERIOR | service worktop end-standard 2",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Birch",
@@ -4611,7 +4629,7 @@
       "id": "L273",
       "node": 695,
       "name": "STORAGE_INTERIOR | shared angular command instrument chassis",
-      "phase": 58,
+      "phase": 60,
       "finishes": [
         {
           "name": "Navy",
@@ -4623,7 +4641,7 @@
       "id": "L274",
       "node": 696,
       "name": "STORAGE_INTERIOR | shared bridge instrument mullion",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Birch",
@@ -4635,7 +4653,7 @@
       "id": "L275",
       "node": 697,
       "name": "STORAGE_INTERIOR | shelf for figures and samples",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Birch",
@@ -4647,7 +4665,7 @@
       "id": "L276",
       "node": 698,
       "name": "STORAGE_INTERIOR | short faucet prop",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Steel",
@@ -4659,7 +4677,7 @@
       "id": "L277",
       "node": 699,
       "name": "STORAGE_INTERIOR | single pretend cooktop",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Charcoal",
@@ -4671,7 +4689,7 @@
       "id": "L278",
       "node": 700,
       "name": "STORAGE_INTERIOR | warm birch sealed aft liner",
-      "phase": 57,
+      "phase": 59,
       "finishes": [
         {
           "name": "Birch",
@@ -8905,7 +8923,7 @@
     },
     {
       "id": "C01",
-      "phase": 57,
+      "phase": 59,
       "name": "Fixed workbench cabinet back",
       "finishes": [
         {
@@ -8927,7 +8945,7 @@
     },
     {
       "id": "K01",
-      "phase": 55,
+      "phase": 57,
       "name": "Crown lid backing strip 1",
       "module": "crown-lid",
       "box": {
@@ -8948,11 +8966,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 54
+      "bench": 55
     },
     {
       "id": "K02",
-      "phase": 55,
+      "phase": 57,
       "name": "Crown lid backing strip 2",
       "module": "crown-lid",
       "box": {
@@ -8973,11 +8991,11 @@
           "hex": "#b79265"
         }
       ],
-      "bench": 54
+      "bench": 55
     },
     {
       "id": "N02",
-      "phase": 61,
+      "phase": 63,
       "name": "Port light pod \u00b7 Backing plate",
       "module": "light-pod-1",
       "pod": {
@@ -8995,11 +9013,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N03",
-      "phase": 62,
+      "phase": 64,
       "name": "Port light pod \u00b7 Inner spacer 1",
       "module": "light-pod-1",
       "pod": {
@@ -9017,11 +9035,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N04",
-      "phase": 62,
+      "phase": 64,
       "name": "Port light pod \u00b7 Inner spacer 2",
       "module": "light-pod-1",
       "pod": {
@@ -9039,11 +9057,11 @@
           "hex": "#586b7a"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N05",
-      "phase": 62,
+      "phase": 64,
       "name": "Port light pod \u00b7 Inner spacer 3",
       "module": "light-pod-1",
       "pod": {
@@ -9061,11 +9079,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N06",
-      "phase": 62,
+      "phase": 64,
       "name": "Port light pod \u00b7 Ivory collar",
       "module": "light-pod-1",
       "pod": {
@@ -9083,11 +9101,11 @@
           "hex": "#e3dcc9"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N07",
-      "phase": 63,
+      "phase": 65,
       "name": "Port light pod \u00b7 Removable bezel",
       "module": "light-pod-1",
       "pod": {
@@ -9105,11 +9123,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N08",
-      "phase": 64,
+      "phase": 66,
       "name": "Port light pod \u00b7 removable insert envelope",
       "module": "light-pod-1",
       "pod": {
@@ -9129,7 +9147,7 @@
     },
     {
       "id": "N09",
-      "phase": 61,
+      "phase": 63,
       "name": "Starboard light pod \u00b7 Backing plate",
       "module": "light-pod-2",
       "pod": {
@@ -9147,11 +9165,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N10",
-      "phase": 62,
+      "phase": 64,
       "name": "Starboard light pod \u00b7 Inner spacer 1",
       "module": "light-pod-2",
       "pod": {
@@ -9169,11 +9187,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N11",
-      "phase": 62,
+      "phase": 64,
       "name": "Starboard light pod \u00b7 Inner spacer 2",
       "module": "light-pod-2",
       "pod": {
@@ -9191,11 +9209,11 @@
           "hex": "#586b7a"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N12",
-      "phase": 62,
+      "phase": 64,
       "name": "Starboard light pod \u00b7 Inner spacer 3",
       "module": "light-pod-2",
       "pod": {
@@ -9213,11 +9231,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N13",
-      "phase": 62,
+      "phase": 64,
       "name": "Starboard light pod \u00b7 Ivory collar",
       "module": "light-pod-2",
       "pod": {
@@ -9235,11 +9253,11 @@
           "hex": "#e3dcc9"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N14",
-      "phase": 63,
+      "phase": 65,
       "name": "Starboard light pod \u00b7 Removable bezel",
       "module": "light-pod-2",
       "pod": {
@@ -9257,11 +9275,11 @@
           "hex": "#263443"
         }
       ],
-      "bench": 60
+      "bench": 62
     },
     {
       "id": "N15",
-      "phase": 64,
+      "phase": 66,
       "name": "Starboard light pod \u00b7 removable insert envelope",
       "module": "light-pod-2",
       "pod": {
@@ -9278,6 +9296,478 @@
           "hex": "#5be7fa"
         }
       ]
+    },
+    {
+      "id": "K03",
+      "phase": 56,
+      "name": "Aft port crown seat \u00b7 Lamination 1",
+      "module": "crown-seats",
+      "seat": {
+        "anchor": "L164",
+        "axis": "x",
+        "startMm": 1742,
+        "pointsMm": [
+          [
+            223.43,
+            2616
+          ],
+          [
+            249.57,
+            2625
+          ],
+          [
+            251.94,
+            2626
+          ],
+          [
+            253.28,
+            2627
+          ],
+          [
+            253.65,
+            2628
+          ],
+          [
+            253.31,
+            2629
+          ],
+          [
+            252.49,
+            2630
+          ],
+          [
+            246.99,
+            2634
+          ],
+          [
+            286.43,
+            2634
+          ],
+          [
+            286.43,
+            2616
+          ]
+        ],
+        "thicknessMm": 18
+      },
+      "finishes": [
+        {
+          "name": "Warm birch",
+          "hex": "#b79265"
+        }
+      ],
+      "bench": 54
+    },
+    {
+      "id": "K04",
+      "phase": 56,
+      "name": "Aft port crown seat \u00b7 Lamination 2",
+      "module": "crown-seats",
+      "seat": {
+        "anchor": "L164",
+        "axis": "x",
+        "startMm": 1760,
+        "pointsMm": [
+          [
+            223.43,
+            2616
+          ],
+          [
+            249.57,
+            2625
+          ],
+          [
+            251.94,
+            2626
+          ],
+          [
+            253.28,
+            2627
+          ],
+          [
+            253.65,
+            2628
+          ],
+          [
+            253.31,
+            2629
+          ],
+          [
+            252.49,
+            2630
+          ],
+          [
+            246.99,
+            2634
+          ],
+          [
+            286.43,
+            2634
+          ],
+          [
+            286.43,
+            2616
+          ]
+        ],
+        "thicknessMm": 18
+      },
+      "finishes": [
+        {
+          "name": "Warm birch",
+          "hex": "#b79265"
+        }
+      ],
+      "bench": 54
+    },
+    {
+      "id": "K05",
+      "phase": 56,
+      "name": "Aft starboard crown seat \u00b7 Lamination 1",
+      "module": "crown-seats",
+      "seat": {
+        "anchor": "L164",
+        "axis": "x",
+        "startMm": 2482,
+        "pointsMm": [
+          [
+            223.43,
+            2616
+          ],
+          [
+            249.57,
+            2625
+          ],
+          [
+            251.94,
+            2626
+          ],
+          [
+            253.28,
+            2627
+          ],
+          [
+            253.65,
+            2628
+          ],
+          [
+            253.31,
+            2629
+          ],
+          [
+            252.49,
+            2630
+          ],
+          [
+            246.99,
+            2634
+          ],
+          [
+            286.43,
+            2634
+          ],
+          [
+            286.43,
+            2616
+          ]
+        ],
+        "thicknessMm": 18
+      },
+      "finishes": [
+        {
+          "name": "Warm birch",
+          "hex": "#b79265"
+        }
+      ],
+      "bench": 54
+    },
+    {
+      "id": "K06",
+      "phase": 56,
+      "name": "Aft starboard crown seat \u00b7 Lamination 2",
+      "module": "crown-seats",
+      "seat": {
+        "anchor": "L164",
+        "axis": "x",
+        "startMm": 2500,
+        "pointsMm": [
+          [
+            223.43,
+            2616
+          ],
+          [
+            249.57,
+            2625
+          ],
+          [
+            251.94,
+            2626
+          ],
+          [
+            253.28,
+            2627
+          ],
+          [
+            253.65,
+            2628
+          ],
+          [
+            253.31,
+            2629
+          ],
+          [
+            252.49,
+            2630
+          ],
+          [
+            246.99,
+            2634
+          ],
+          [
+            286.43,
+            2634
+          ],
+          [
+            286.43,
+            2616
+          ]
+        ],
+        "thicknessMm": 18
+      },
+      "finishes": [
+        {
+          "name": "Warm birch",
+          "hex": "#b79265"
+        }
+      ],
+      "bench": 54
+    },
+    {
+      "id": "K07",
+      "phase": 56,
+      "name": "Port crown seat \u00b7 Lamination 1",
+      "module": "crown-seats",
+      "seat": {
+        "anchor": "L165",
+        "axis": "z",
+        "startMm": 437,
+        "pointsMm": [
+          [
+            1544.45,
+            2616
+          ],
+          [
+            1561.28,
+            2622
+          ],
+          [
+            1563.72,
+            2623
+          ],
+          [
+            1564.78,
+            2624
+          ],
+          [
+            1565.25,
+            2625
+          ],
+          [
+            1565.0,
+            2627
+          ],
+          [
+            1562.5,
+            2634
+          ],
+          [
+            1584.21,
+            2634
+          ],
+          [
+            1584.21,
+            2616
+          ]
+        ],
+        "thicknessMm": 18
+      },
+      "finishes": [
+        {
+          "name": "Warm birch",
+          "hex": "#b79265"
+        }
+      ],
+      "bench": 54
+    },
+    {
+      "id": "K08",
+      "phase": 56,
+      "name": "Port crown seat \u00b7 Lamination 2",
+      "module": "crown-seats",
+      "seat": {
+        "anchor": "L165",
+        "axis": "z",
+        "startMm": 455,
+        "pointsMm": [
+          [
+            1544.45,
+            2616
+          ],
+          [
+            1561.28,
+            2622
+          ],
+          [
+            1563.72,
+            2623
+          ],
+          [
+            1564.78,
+            2624
+          ],
+          [
+            1565.25,
+            2625
+          ],
+          [
+            1565.0,
+            2627
+          ],
+          [
+            1562.5,
+            2634
+          ],
+          [
+            1584.21,
+            2634
+          ],
+          [
+            1584.21,
+            2616
+          ]
+        ],
+        "thicknessMm": 18
+      },
+      "finishes": [
+        {
+          "name": "Warm birch",
+          "hex": "#b79265"
+        }
+      ],
+      "bench": 54
+    },
+    {
+      "id": "K09",
+      "phase": 56,
+      "name": "Starboard crown seat \u00b7 Lamination 1",
+      "module": "crown-seats",
+      "seat": {
+        "anchor": "L095",
+        "axis": "z",
+        "startMm": 707,
+        "pointsMm": [
+          [
+            2815.04,
+            2616
+          ],
+          [
+            2798.04,
+            2622
+          ],
+          [
+            2795.58,
+            2623
+          ],
+          [
+            2794.52,
+            2624
+          ],
+          [
+            2794.04,
+            2625
+          ],
+          [
+            2794.3,
+            2627
+          ],
+          [
+            2796.79,
+            2634
+          ],
+          [
+            2774.39,
+            2634
+          ],
+          [
+            2774.39,
+            2616
+          ]
+        ],
+        "thicknessMm": 18
+      },
+      "finishes": [
+        {
+          "name": "Warm birch",
+          "hex": "#b79265"
+        }
+      ],
+      "bench": 54
+    },
+    {
+      "id": "K10",
+      "phase": 56,
+      "name": "Starboard crown seat \u00b7 Lamination 2",
+      "module": "crown-seats",
+      "seat": {
+        "anchor": "L095",
+        "axis": "z",
+        "startMm": 725,
+        "pointsMm": [
+          [
+            2815.04,
+            2616
+          ],
+          [
+            2798.04,
+            2622
+          ],
+          [
+            2795.58,
+            2623
+          ],
+          [
+            2794.52,
+            2624
+          ],
+          [
+            2794.04,
+            2625
+          ],
+          [
+            2794.3,
+            2627
+          ],
+          [
+            2796.79,
+            2634
+          ],
+          [
+            2774.39,
+            2634
+          ],
+          [
+            2774.39,
+            2616
+          ]
+        ],
+        "thicknessMm": 18
+      },
+      "finishes": [
+        {
+          "name": "Warm birch",
+          "hex": "#b79265"
+        }
+      ],
+      "bench": 54
     }
   ],
   "held": [
@@ -9864,6 +10354,38 @@
     {
       "part": "L165",
       "reason": "Review the paired upper bevel, foot relief, crown cap interface and removable trim."
+    },
+    {
+      "part": "K03",
+      "reason": "Verify bedding at L164 and design the permanent seat and lid fasteners."
+    },
+    {
+      "part": "K04",
+      "reason": "Verify bedding at L164 and design the permanent seat and lid fasteners."
+    },
+    {
+      "part": "K05",
+      "reason": "Verify bedding at L164 and design the permanent seat and lid fasteners."
+    },
+    {
+      "part": "K06",
+      "reason": "Verify bedding at L164 and design the permanent seat and lid fasteners."
+    },
+    {
+      "part": "K07",
+      "reason": "Verify bedding at L165 and design the permanent seat and lid fasteners."
+    },
+    {
+      "part": "K08",
+      "reason": "Verify bedding at L165 and design the permanent seat and lid fasteners."
+    },
+    {
+      "part": "K09",
+      "reason": "Verify bedding at L095 and design the permanent seat and lid fasteners."
+    },
+    {
+      "part": "K10",
+      "reason": "Verify bedding at L095 and design the permanent seat and lid fasteners."
     }
   ],
   "podGeometry": {
@@ -10175,6 +10697,250 @@
           "split": false,
           "x": 1879,
           "y": 796
+        },
+        {
+          "id": "P327",
+          "part": "K06",
+          "stock": "threeQuarter",
+          "w": 69,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              26.139999999999986,
+              9
+            ],
+            [
+              28.50999999999999,
+              10
+            ],
+            [
+              29.849999999999994,
+              11
+            ],
+            [
+              30.22,
+              12
+            ],
+            [
+              29.879999999999995,
+              13
+            ],
+            [
+              29.060000000000002,
+              14
+            ],
+            [
+              23.560000000000002,
+              18
+            ],
+            [
+              63.0,
+              18
+            ],
+            [
+              63.0,
+              0
+            ]
+          ],
+          "x": 1073,
+          "y": 1180
+        },
+        {
+          "id": "P330",
+          "part": "K09",
+          "stock": "threeQuarter",
+          "w": 47,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              40.65000000000009,
+              0
+            ],
+            [
+              23.65000000000009,
+              6
+            ],
+            [
+              21.190000000000055,
+              7
+            ],
+            [
+              20.13000000000011,
+              8
+            ],
+            [
+              19.65000000000009,
+              9
+            ],
+            [
+              19.91000000000031,
+              11
+            ],
+            [
+              22.40000000000009,
+              18
+            ],
+            [
+              0.0,
+              18
+            ],
+            [
+              0.0,
+              0
+            ]
+          ],
+          "x": 1150,
+          "y": 1180
+        },
+        {
+          "id": "P331",
+          "part": "K10",
+          "stock": "threeQuarter",
+          "w": 47,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              40.65000000000009,
+              0
+            ],
+            [
+              23.65000000000009,
+              6
+            ],
+            [
+              21.190000000000055,
+              7
+            ],
+            [
+              20.13000000000011,
+              8
+            ],
+            [
+              19.65000000000009,
+              9
+            ],
+            [
+              19.91000000000031,
+              11
+            ],
+            [
+              22.40000000000009,
+              18
+            ],
+            [
+              0.0,
+              18
+            ],
+            [
+              0.0,
+              0
+            ]
+          ],
+          "x": 1205,
+          "y": 1180
+        },
+        {
+          "id": "P328",
+          "part": "K07",
+          "stock": "threeQuarter",
+          "w": 46,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              16.829999999999927,
+              6
+            ],
+            [
+              19.269999999999982,
+              7
+            ],
+            [
+              20.329999999999927,
+              8
+            ],
+            [
+              20.799999999999955,
+              9
+            ],
+            [
+              20.549999999999955,
+              11
+            ],
+            [
+              18.049999999999955,
+              18
+            ],
+            [
+              39.75999999999999,
+              18
+            ],
+            [
+              39.75999999999999,
+              0
+            ]
+          ],
+          "x": 1260,
+          "y": 1180
+        },
+        {
+          "id": "P329",
+          "part": "K08",
+          "stock": "threeQuarter",
+          "w": 46,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              16.829999999999927,
+              6
+            ],
+            [
+              19.269999999999982,
+              7
+            ],
+            [
+              20.329999999999927,
+              8
+            ],
+            [
+              20.799999999999955,
+              9
+            ],
+            [
+              20.549999999999955,
+              11
+            ],
+            [
+              18.049999999999955,
+              18
+            ],
+            [
+              39.75999999999999,
+              18
+            ],
+            [
+              39.75999999999999,
+              0
+            ]
+          ],
+          "x": 1314,
+          "y": 1180
         }
       ],
       "offcut": {
@@ -13158,6 +13924,162 @@
             ]
           ],
           "x": 12,
+          "y": 1183
+        },
+        {
+          "id": "P324",
+          "part": "K03",
+          "stock": "threeQuarter",
+          "w": 69,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              26.139999999999986,
+              9
+            ],
+            [
+              28.50999999999999,
+              10
+            ],
+            [
+              29.849999999999994,
+              11
+            ],
+            [
+              30.22,
+              12
+            ],
+            [
+              29.879999999999995,
+              13
+            ],
+            [
+              29.060000000000002,
+              14
+            ],
+            [
+              23.560000000000002,
+              18
+            ],
+            [
+              63.0,
+              18
+            ],
+            [
+              63.0,
+              0
+            ]
+          ],
+          "x": 1077,
+          "y": 1183
+        },
+        {
+          "id": "P325",
+          "part": "K04",
+          "stock": "threeQuarter",
+          "w": 69,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              26.139999999999986,
+              9
+            ],
+            [
+              28.50999999999999,
+              10
+            ],
+            [
+              29.849999999999994,
+              11
+            ],
+            [
+              30.22,
+              12
+            ],
+            [
+              29.879999999999995,
+              13
+            ],
+            [
+              29.060000000000002,
+              14
+            ],
+            [
+              23.560000000000002,
+              18
+            ],
+            [
+              63.0,
+              18
+            ],
+            [
+              63.0,
+              0
+            ]
+          ],
+          "x": 1154,
+          "y": 1183
+        },
+        {
+          "id": "P326",
+          "part": "K05",
+          "stock": "threeQuarter",
+          "w": 69,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              26.139999999999986,
+              9
+            ],
+            [
+              28.50999999999999,
+              10
+            ],
+            [
+              29.849999999999994,
+              11
+            ],
+            [
+              30.22,
+              12
+            ],
+            [
+              29.879999999999995,
+              13
+            ],
+            [
+              29.060000000000002,
+              14
+            ],
+            [
+              23.560000000000002,
+              18
+            ],
+            [
+              63.0,
+              18
+            ],
+            [
+              63.0,
+              0
+            ]
+          ],
+          "x": 1231,
           "y": 1183
         }
       ],
@@ -25176,6 +26098,250 @@
           "split": false,
           "x": 1879,
           "y": 796
+        },
+        {
+          "id": "P327",
+          "part": "K06",
+          "stock": "threeQuarter",
+          "w": 69,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              26.139999999999986,
+              9
+            ],
+            [
+              28.50999999999999,
+              10
+            ],
+            [
+              29.849999999999994,
+              11
+            ],
+            [
+              30.22,
+              12
+            ],
+            [
+              29.879999999999995,
+              13
+            ],
+            [
+              29.060000000000002,
+              14
+            ],
+            [
+              23.560000000000002,
+              18
+            ],
+            [
+              63.0,
+              18
+            ],
+            [
+              63.0,
+              0
+            ]
+          ],
+          "x": 1073,
+          "y": 1180
+        },
+        {
+          "id": "P330",
+          "part": "K09",
+          "stock": "threeQuarter",
+          "w": 47,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              40.65000000000009,
+              0
+            ],
+            [
+              23.65000000000009,
+              6
+            ],
+            [
+              21.190000000000055,
+              7
+            ],
+            [
+              20.13000000000011,
+              8
+            ],
+            [
+              19.65000000000009,
+              9
+            ],
+            [
+              19.91000000000031,
+              11
+            ],
+            [
+              22.40000000000009,
+              18
+            ],
+            [
+              0.0,
+              18
+            ],
+            [
+              0.0,
+              0
+            ]
+          ],
+          "x": 1150,
+          "y": 1180
+        },
+        {
+          "id": "P331",
+          "part": "K10",
+          "stock": "threeQuarter",
+          "w": 47,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              40.65000000000009,
+              0
+            ],
+            [
+              23.65000000000009,
+              6
+            ],
+            [
+              21.190000000000055,
+              7
+            ],
+            [
+              20.13000000000011,
+              8
+            ],
+            [
+              19.65000000000009,
+              9
+            ],
+            [
+              19.91000000000031,
+              11
+            ],
+            [
+              22.40000000000009,
+              18
+            ],
+            [
+              0.0,
+              18
+            ],
+            [
+              0.0,
+              0
+            ]
+          ],
+          "x": 1205,
+          "y": 1180
+        },
+        {
+          "id": "P328",
+          "part": "K07",
+          "stock": "threeQuarter",
+          "w": 46,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              16.829999999999927,
+              6
+            ],
+            [
+              19.269999999999982,
+              7
+            ],
+            [
+              20.329999999999927,
+              8
+            ],
+            [
+              20.799999999999955,
+              9
+            ],
+            [
+              20.549999999999955,
+              11
+            ],
+            [
+              18.049999999999955,
+              18
+            ],
+            [
+              39.75999999999999,
+              18
+            ],
+            [
+              39.75999999999999,
+              0
+            ]
+          ],
+          "x": 1260,
+          "y": 1180
+        },
+        {
+          "id": "P329",
+          "part": "K08",
+          "stock": "threeQuarter",
+          "w": 46,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              16.829999999999927,
+              6
+            ],
+            [
+              19.269999999999982,
+              7
+            ],
+            [
+              20.329999999999927,
+              8
+            ],
+            [
+              20.799999999999955,
+              9
+            ],
+            [
+              20.549999999999955,
+              11
+            ],
+            [
+              18.049999999999955,
+              18
+            ],
+            [
+              39.75999999999999,
+              18
+            ],
+            [
+              39.75999999999999,
+              0
+            ]
+          ],
+          "x": 1314,
+          "y": 1180
         }
       ],
       "offcut": {
@@ -28159,6 +29325,162 @@
             ]
           ],
           "x": 12,
+          "y": 1183
+        },
+        {
+          "id": "P324",
+          "part": "K03",
+          "stock": "threeQuarter",
+          "w": 69,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              26.139999999999986,
+              9
+            ],
+            [
+              28.50999999999999,
+              10
+            ],
+            [
+              29.849999999999994,
+              11
+            ],
+            [
+              30.22,
+              12
+            ],
+            [
+              29.879999999999995,
+              13
+            ],
+            [
+              29.060000000000002,
+              14
+            ],
+            [
+              23.560000000000002,
+              18
+            ],
+            [
+              63.0,
+              18
+            ],
+            [
+              63.0,
+              0
+            ]
+          ],
+          "x": 1077,
+          "y": 1183
+        },
+        {
+          "id": "P325",
+          "part": "K04",
+          "stock": "threeQuarter",
+          "w": 69,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              26.139999999999986,
+              9
+            ],
+            [
+              28.50999999999999,
+              10
+            ],
+            [
+              29.849999999999994,
+              11
+            ],
+            [
+              30.22,
+              12
+            ],
+            [
+              29.879999999999995,
+              13
+            ],
+            [
+              29.060000000000002,
+              14
+            ],
+            [
+              23.560000000000002,
+              18
+            ],
+            [
+              63.0,
+              18
+            ],
+            [
+              63.0,
+              0
+            ]
+          ],
+          "x": 1154,
+          "y": 1183
+        },
+        {
+          "id": "P326",
+          "part": "K05",
+          "stock": "threeQuarter",
+          "w": 69,
+          "h": 24,
+          "split": false,
+          "outline": [
+            [
+              0.0,
+              0
+            ],
+            [
+              26.139999999999986,
+              9
+            ],
+            [
+              28.50999999999999,
+              10
+            ],
+            [
+              29.849999999999994,
+              11
+            ],
+            [
+              30.22,
+              12
+            ],
+            [
+              29.879999999999995,
+              13
+            ],
+            [
+              29.060000000000002,
+              14
+            ],
+            [
+              23.560000000000002,
+              18
+            ],
+            [
+              63.0,
+              18
+            ],
+            [
+              63.0,
+              0
+            ]
+          ],
+          "x": 1231,
           "y": 1183
         }
       ],
