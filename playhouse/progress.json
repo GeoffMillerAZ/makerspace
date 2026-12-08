@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Playhouse",
-  "latest": "shell-002",
+  "latest": "furniture-003",
   "revisions": [
     {
       "id": "scan-001",
@@ -34,12 +34,22 @@
       "note": "Provisional reconstruction from the scan with recreated materials. The closet east wall, door swings and hidden stair geometry need confirmation. The bath threshold is abbreviated; ceilings and lower-floor geometry are outside this cutaway. Verify physical dimensions before fit or construction decisions.",
       "geometry": "3,942 triangles",
       "furniture": "Room only"
+    },
+    {
+      "id": "furniture-003",
+      "number": 3,
+      "phase": "furniture",
+      "title": "Clean room and furniture",
+      "date": "2026-12-07",
+      "model": "../assets/models/furniture-003.glb",
+      "bytes": 1381620,
+      "sha256": "221b7eb702c09f4f6f28f349de2528eb83454580c48dc15eff2ce794080a38cb",
+      "heading": "Clean room and furniture",
+      "tag": "DESIGN REVIEW / DIMENSIONS PROVISIONAL",
+      "description": "Clean architecture with 18 separate furniture assemblies in their original positions. The bunk-bed/playhouse and its mattresses are retained. Loose clutter and the temporary floor mattress are removed.",
+      "note": "Provisional reconstruction with recreated materials and approximate furniture dimensions. Furniture is grouped for repositioning in a 3D editor; this viewer provides camera controls. Door swings, the closet east boundary and hidden stair geometry need confirmation. Verify physical dimensions before planning fit or construction.",
+      "geometry": "21,574 triangles",
+      "furniture": "18 separate assemblies"
     }
-  ],
-  "work": {
-    "phase": "furniture",
-    "status": "review",
-    "summary": "The clean room shell is available for review. Furniture reconstruction is being corrected after independent review.",
-    "updatedAt": "2026-12-08T01:56:20.334639+00:00"
-  }
+  ]
 }
