@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js?v=part-edges-024';
-import {buildLanderGeometry} from './lander-geometry.js?v=integrated-build-026';
+import {buildLanderGeometry} from './lander-geometry.js?v=shoulder-kit-028';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -29,6 +29,7 @@ const placeProgress = byId('kit-placement');
 const crownDetail = byId('kit-crown-detail');
 const crownWaypoints = byId('kit-crown-waypoints');
 const roofWaypoints = byId('kit-roof-waypoints');
+const shoulderWaypoints = byId('kit-shoulder-waypoints');
 let stairReadyPhase;
 let drawers = [];
 let placementFrame = 0;
@@ -152,8 +153,9 @@ function prepare(gltf,data) {
         : entry.part.module === 'wall-bolts' ? [0,0,.185]
         : drawer ? [-drawer.serviceTravelMm/1000,0,0]
         : entry.part.case ? [-.85,0,0] : entry.part.phase === 2 ? [0,.20,.85] : [-.85,.20,.25];
+      const step = data.phases[entry.part.phase-1];
       const waypoints = entry.part.module === 'crown-lid'
-        ? data.crownApproach : data.phases[entry.part.phase-1].roofApproach;
+        ? data.crownApproach : step.panelApproach ?? step.roofApproach;
       const route = waypoints
         ? waypoints.map(point=>({at:point.at,offset:point.offsetMm.map(mm=>mm/1000)}))
         : [{at:0,offset:approach},{at:100,offset:[0,0,0]}];
@@ -566,15 +568,19 @@ function updatePhase(selected = '', mode = 'assembly') {
   placeProgress.value = '100';
   const showCrownApproach = mode === 'assembly' && step.key === 'crown-fit';
   const showRoofApproach = mode === 'assembly' && Boolean(step.roofApproach);
-  const placed = showCrownApproach || showRoofApproach ? 'Seated' : '100%';
+  const showShoulderApproach = mode === 'assembly' && Boolean(step.panelApproach);
+  const placed = showCrownApproach || showRoofApproach || showShoulderApproach ? 'Seated' : '100%';
   byId('kit-placement-value').value = placed;
-  if (showCrownApproach || showRoofApproach) placeProgress.setAttribute('aria-valuetext',placed);
+  if (showCrownApproach || showRoofApproach || showShoulderApproach) placeProgress.setAttribute('aria-valuetext',placed);
   else placeProgress.removeAttribute('aria-valuetext');
   crownWaypoints.hidden = !showCrownApproach;
   roofWaypoints.hidden = !showRoofApproach;
+  shoulderWaypoints.hidden = !showShoulderApproach;
   byId('kit-install-preview').hidden = mode !== 'assembly' || !step.placement;
-  playPlacement.textContent = showRoofApproach ? 'Play panel route' : 'Play placement';
-  byId('kit-placement-note').textContent = showRoofApproach
+  playPlacement.textContent = showRoofApproach || showShoulderApproach ? 'Play panel route' : 'Play placement';
+  byId('kit-placement-note').textContent = showShoulderApproach
+    ? 'Use the stops in reverse to preview removal after releasing the fasteners.'
+    : showRoofApproach
     ? 'Model clearance from bench height. Measure overhead obstructions and verify lifting equipment and support on site.'
     : 'Illustrative placement. Check handling and clearance on site.';
   byId('kit-crown-detail-control').hidden = mode !== 'assembly' ||
@@ -753,7 +759,7 @@ async function start() {
       cancelAnimationFrame(placementFrame);
       const start = performance.now();
       const step = phases[Number(phase.value)-1];
-      const hasWaypoints = step.key === 'crown-fit' || step.roofApproach;
+      const hasWaypoints = step.key === 'crown-fit' || step.roofApproach || step.panelApproach;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
         placeProgress.value = '0';
         syncPlacement();
@@ -770,7 +776,7 @@ async function start() {
     function syncPlacement() {
       const step = phases[Number(phase.value)-1];
       let label = `${placeProgress.value}%`;
-      const stops = step.roofApproach ?? (step.key === 'crown-fit' ? data.crownApproach : null);
+      const stops = step.panelApproach ?? step.roofApproach ?? (step.key === 'crown-fit' ? data.crownApproach : null);
       if (stops) {
         const stop = stops.find(point=>point.at === Number(placeProgress.value));
         if (stop) label = stop.label;
@@ -795,6 +801,7 @@ async function start() {
     }
     addPlacementStops(crownWaypoints,data.crownApproach);
     addPlacementStops(roofWaypoints,data.phases.find(step=>step.roofApproach).roofApproach);
+    addPlacementStops(shoulderWaypoints,data.phases.find(step=>step.panelApproach).panelApproach);
     placeProgress.addEventListener('input', () => {
       cancelAnimationFrame(placementFrame);
       syncPlacement();

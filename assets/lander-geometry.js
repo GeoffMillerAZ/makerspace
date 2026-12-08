@@ -122,7 +122,12 @@ function addOptions(assembly, entries, parts, pods) {
       } else if (part.bored) {
         const {outlineMm,thicknessMm,bores,frontMm} = part.bored;
         const mesh = new Mesh(extrudedProfile(outlineMm,thicknessMm,bores),material);
-        mesh.position.z = -frontMm/1000;
+        if (part.panelCuts?.length) {
+          mesh.geometry.translate(0,0,-frontMm/1000);
+          for (const cut of part.panelCuts) mesh.geometry = trimPanel(mesh.geometry,cut);
+        } else {
+          mesh.position.z = -frontMm/1000;
+        }
         group.add(mesh);
       } else if (part.lid || part.deckOpening) {
         const {outlineMm,lowerMm,thicknessMm,bores,pocketMm} = part.lid ?? part.deckOpening;
