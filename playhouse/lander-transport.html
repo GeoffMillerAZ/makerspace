@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lander carry-size review · Makerspace</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lander-kit.css"><script type="module" src="../assets/lander-transport.js"></script></head>
+<body><a class="skip" href="#main">Skip to carry sizes</a>
+<header class="topbar"><nav class="nav wrap" aria-label="Main"><a class="identity" href="../"><img src="../assets/mark.svg" alt="" width="38" height="38">Makerspace</a>
+<div class="navlinks"><a href="lander-kit.html">Lander build review</a></div></nav></header>
+<main id="main" class="wrap">
+<header class="project-header"><div><p class="eyebrow">Lunar Lander / move planning</p><h1>Can the pieces get upstairs again?</h1>
+<p>Use the actual model envelopes to plan what travels assembled and what goes up as loose parts. Allow for packing, hand clearance and hardware.</p></div></header>
+<section class="kit-section" aria-labelledby="opening-heading">
+<h2 id="opening-heading">Check a straight opening</h2>
+<p>Enter measured clear width and height after door stops and trim. The comparison tries right-angle orientations for each rectangular envelope. The third dimension is the carry depth. Check turns, headroom, hand clearance and weight separately.</p>
+<div class="kit-prices">
+<label for="carry-width">Clear width (mm)<input id="carry-width" type="number" min="1" max="9999" step="any" inputmode="decimal"></label>
+<label for="carry-height">Clear height (mm)<input id="carry-height" type="number" min="1" max="9999" step="any" inputmode="decimal"></label>
+</div>
+<p id="carry-summary" role="status">Enter both measurements to compare the envelopes.</p>
+<div class="kit-table"><table><caption>Model envelopes, rounded up in mm</caption>
+<thead><tr><th scope="col">Carry unit</th><th scope="col">Model X × Y × Z</th><th scope="col">Handling decision</th><th scope="col">Straight opening</th></tr></thead>
+<tbody><tr data-envelope="1760,18,140">
+        <th scope="row">Longest runner board<br><span class="quiet">R131</span></th>
+        <td>1,760 × 18 × 140</td>
+        <td>If runner laminations are joined permanently, use the full runner dimensions instead.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="2540,55,140">
+        <th scope="row">One assembled runner<br><span class="quiet">7 identified parts</span></th>
+        <td>2,540 × 55 × 140</td>
+        <td>Full length after assembly. Check the carry route before choosing permanent joints.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="1775,109,100">
+        <th scope="row">Longest beam envelope<br><span class="quiet">L211</span></th>
+        <td>1,775 × 109 × 100</td>
+        <td>Provisional section. Confirm dimensions and handling once sized.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="598,39,1258">
+        <th scope="row">Largest deck cassette<br><span class="quiet">L209</span></th>
+        <td>598 × 39 × 1,258</td>
+        <td>Model envelope before lifting points, padding or hardware.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="1986,109,143">
+        <th scope="row">Largest crown or roof piece<br><span class="quiet">L169</span></th>
+        <td>1,986 × 109 × 143</td>
+        <td>Carry the roof pieces separately.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="2585,968,233">
+        <th scope="row">Rear habitat cabinet, assembled<br><span class="quiet">5 identified parts</span></th>
+        <td>2,585 × 968 × 233</td>
+        <td>Bring the individual back panels and returns into the room before joining them.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="868,968,18">
+        <th scope="row">Largest rear cabinet panel<br><span class="quiet">M003</span></th>
+        <td>868 × 968 × 18</td>
+        <td>Loose component before the cabinet goes together.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="682,146,242">
+        <th scope="row">Stair case 1<br><span class="quiet">6 identified parts</span></th>
+        <td>682 × 146 × 242</td>
+        <td>Carry the case, drawers and guard sections separately.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="682,321,241">
+        <th scope="row">Stair case 2<br><span class="quiet">7 identified parts</span></th>
+        <td>682 × 321 × 241</td>
+        <td>Carry the case, drawers and guard sections separately.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="682,495,242">
+        <th scope="row">Stair case 3<br><span class="quiet">7 identified parts</span></th>
+        <td>682 × 495 × 242</td>
+        <td>Carry the case, drawers and guard sections separately.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="682,669,242">
+        <th scope="row">Stair case 4<br><span class="quiet">7 identified parts</span></th>
+        <td>682 × 669 × 242</td>
+        <td>Carry the case, drawers and guard sections separately.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="682,843,241">
+        <th scope="row">Stair case 5<br><span class="quiet">10 identified parts</span></th>
+        <td>682 × 843 × 241</td>
+        <td>Carry the case, drawers and guard sections separately.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="682,1018,242">
+        <th scope="row">Stair case 6<br><span class="quiet">10 identified parts</span></th>
+        <td>682 × 1,018 × 242</td>
+        <td>Carry the case, drawers and guard sections separately.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="682,1189,678">
+        <th scope="row">Landing case<br><span class="quiet">10 identified parts</span></th>
+        <td>682 × 1,189 × 678</td>
+        <td>Carry the case, drawers and guard sections separately.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="18,1153,678">
+        <th scope="row">Largest loose landing panel<br><span class="quiet">M104</span></th>
+        <td>18 × 1,153 × 678</td>
+        <td>Option if the case must go upstairs in pieces. Verify the on-site assembly and connections.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="646,273,199">
+        <th scope="row">Stair 2 drawer<br><span class="quiet">7 identified parts</span></th>
+        <td>646 × 273 × 199</td>
+        <td>Treat the drawer as a separate load.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="646,447,200">
+        <th scope="row">Stair 3 drawer<br><span class="quiet">7 identified parts</span></th>
+        <td>646 × 447 × 200</td>
+        <td>Treat the drawer as a separate load.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="646,621,200">
+        <th scope="row">Stair 4 drawer<br><span class="quiet">7 identified parts</span></th>
+        <td>646 × 621 × 200</td>
+        <td>Treat the drawer as a separate load.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="646,384,199">
+        <th scope="row">Stair 5 lower drawer<br><span class="quiet">7 identified parts</span></th>
+        <td>646 × 384 × 199</td>
+        <td>Treat the drawer as a separate load.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="646,385,199">
+        <th scope="row">Stair 5 upper drawer<br><span class="quiet">7 identified parts</span></th>
+        <td>646 × 385 × 199</td>
+        <td>Treat the drawer as a separate load.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="646,471,200">
+        <th scope="row">Stair 6 lower drawer<br><span class="quiet">7 identified parts</span></th>
+        <td>646 × 471 × 200</td>
+        <td>Treat the drawer as a separate load.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="646,473,200">
+        <th scope="row">Stair 6 upper drawer<br><span class="quiet">7 identified parts</span></th>
+        <td>646 × 473 × 200</td>
+        <td>Treat the drawer as a separate load.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="646,557,636">
+        <th scope="row">Landing lower drawer<br><span class="quiet">7 identified parts</span></th>
+        <td>646 × 557 × 636</td>
+        <td>Treat the drawer as a separate load.</td><td class="carry-result">Enter an opening size</td></tr><tr data-envelope="646,558,636">
+        <th scope="row">Landing upper drawer<br><span class="quiet">7 identified parts</span></th>
+        <td>646 × 558 × 636</td>
+        <td>Treat the drawer as a separate load.</td><td class="carry-result">Enter an opening size</td></tr></tbody></table></div>
+</section>
+<section class="kit-section"><h2>Make the assembly removable</h2>
+<p>Keep drawers, individual stair cases, cassettes and cockpit facets identifiable. Label wall-restraint access and mating parts. Plan the removal order and temporary support with the engineer before undoing any structural connections. Measure the narrowest opening and also tape the largest pieces at turns.</p>
+<p><a href="lander-setout.html">See the floor layout</a> · <a href="lander-assembly.html">Open the standalone assembly</a></p></section>
+</main><footer class="footer wrap"><a href="lander-kit.html">Back to Lander build review</a></footer></body></html>
