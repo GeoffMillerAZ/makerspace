@@ -40,3 +40,7 @@
 .kit-phase-stock .view-button{min-height:44px;text-align:left;max-width:100%;white-space:normal}
 .kit-blank.kit-highlighted-blank{stroke:#a33e16;stroke-width:10}
 .kit-highlighted-row{background:#f4e0c5}
+
+#coupon-preview{max-width:320px}
+#fit-coupon .kit-controls{padding-inline:0}
+#fit-coupon input{width:90px}

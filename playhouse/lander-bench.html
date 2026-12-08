@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stair 3 drawer bench trial · Makerspace</title><link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/lander-kit.css"></head>
+<link rel="stylesheet" href="../assets/lander-kit.css">
+<script type="module" src="../assets/lander-coupon.js"></script></head>
 <body><a class="skip" href="#main">Skip to bench trial</a>
 <header class="topbar"><nav class="nav wrap" aria-label="Main"><a class="identity" href="../"><img src="../assets/mark.svg" alt="" width="38" height="38">Makerspace</a>
 <div class="navlinks"><a href="lander-kit.html">Lander build review</a></div></nav></header>
@@ -9,6 +10,28 @@
 <header class="project-header"><div><p class="eyebrow">Lunar Lander / bench trial</p><h1>Stair 3 drawer</h1>
 <p>Use scrap stock to dry-fit one unloaded drawer before committing to a slide, joinery, or a full set of sheets.</p>
 <p><a class="button" href="lander-kit.html?step=drawer-face&amp;drawer=3#assembly-heading">View the drawer assembly</a></p></div></header>
+<section class="kit-section" id="fit-coupon"><h2>Calibrate the locating groove on scrap</h2>
+<p>Measure the edge of the plywood that will sit in the groove. Enter that thickness and the pocketing bit diameter to lay out five test widths. Use offcuts from the intended material.</p>
+<div class="kit-controls">
+<label for="coupon-thickness">Measured panel edge (mm) <input id="coupon-thickness" type="number" inputmode="decimal" min="6" max="25" step="0.01" required disabled></label>
+<label for="coupon-cutter">Bit diameter (mm) <input id="coupon-cutter" type="number" inputmode="decimal" min="0.5" max="25" step="0.01" required disabled></label>
+<button type="button" class="view-button" id="coupon-download" disabled>Download pocket outlines</button>
+</div>
+<p id="coupon-status" role="status">Enter both measurements to generate the outlines.</p>
+<noscript><p>Enable JavaScript to generate an SVG using measurements from your plywood and bit.</p></noscript>
+<div id="coupon-result" hidden>
+<svg id="coupon-preview" role="img" aria-label="Five numbered pocket outlines, with widths listed below"></svg>
+<div class="kit-table"><table><caption>Fit pockets, top to bottom</caption>
+<thead><tr><th scope="col">Pocket</th><th scope="col">Width (mm)</th><th scope="col">Extra width (mm)</th></tr></thead>
+<tbody id="coupon-widths"></tbody></table></div>
+</div>
+<ol>
+<li>Import the SVG in millimetres. Check that an outline is exactly 50 mm long. The five rectangles are pocket boundaries. Set depth, paths and hold-down in CAM for the scrap and your setup.</li>
+<li>Pocket the outlines and number them from top to bottom. Test with a short piece of the mating plywood centered in each pocket, clear of the rounded ends.</li>
+<li>Record the first pocket that seats by hand without binding and holds the test piece with the play you want. Record that width, the panel thickness and the bit with the stock batch. Repeat after a material or cutter change.</li>
+</ol>
+<p class="quiet">This tests plywood fit for locating features. Structural joinery, final groove depth and machining settings remain open.</p>
+</section>
 <section class="kit-section"><h2>Cut-profile layouts</h2>
 <p>These full-scale SVG rectangles contain the six modeled profiles for an unloaded bench mockup. They omit cutter compensation, hold-down, holes, joinery and toolpaths. Verify one imported rectangle against the table before using the profiles. Measure actual stock before cutting; a different thickness changes the mating geometry.</p>
 <section><h3>18 mm nominal stock in the model</h3>
