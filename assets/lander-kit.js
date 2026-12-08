@@ -425,7 +425,7 @@ function updateSelection() {
   updateModel?.();
 }
 async function start() {
-  const response = await fetch('./lander-kit.json?v=module-rework',{signal:abort.signal});
+  const response = await fetch(`./lander-kit.json${new URL(import.meta.url).search}`,{signal:abort.signal});
   if (!response.ok) throw new Error('Stock estimate unavailable');
   const data = await response.json();
   allParts = data.parts;
