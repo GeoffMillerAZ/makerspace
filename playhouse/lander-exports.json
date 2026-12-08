@@ -264,6 +264,20 @@
         "kit": "lander-open-031.json",
         "kitSha256": "1057e5e459363856ae9d6b40eeb512ff4f60951aebb01857981e876a6bbd6e15"
       }
+    },
+    {
+      "bytes": 4366920,
+      "sha256": "62a1d214a73092f64db3c7fa5e12cb5f8472180d11898f9cee1fa49fbb1d318c",
+      "triangles": 71992,
+      "model": "lunar-lander-assembly-032.glb",
+      "recipeSha256": "c9bf7c675ce4df87b6700093a6a4a9e1683ca17aec8ff78d5fe1ec204eea6d12",
+      "parts": 687,
+      "review": {
+        "page": "lander-open-032.html",
+        "kit": "lander-open-032.json",
+        "kitSha256": "dc0e8026372eb0477bed8e6451f9c5675f58e5e929c315a8c487ed4ba254d557",
+        "deckSeatGuides": "lander-deck-seat-setout-032.html"
+      }
     }
   ]
 }
