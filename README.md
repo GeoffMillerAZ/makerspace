@@ -20,9 +20,9 @@ and checksum, with package identity pinned in package-lock.json.
 
 ## Add a model revision
 
-Use a reviewed, self-contained GLB with embedded textures, metric coordinates and
+Use a reviewed, self-contained GLB with geometry and recreated materials, metric coordinates and
 the same room origin and axes as the source. Omit camera/location metadata. Keep
-separate furniture nodes and assemblies in future rebuilt models.
+separate furniture nodes and assemblies in rebuilt models.
 
 ```sh
 python3 scripts/add_revision.py /path/to/room-shell.glb \
@@ -51,7 +51,34 @@ paths, and pushes only the committed `site/` contents to `live` without force-pu
 GitHub Pages publishes from `live` at `/`. No custom GitHub Actions workflow is used.
 GitHub's built-in Pages deployment still runs on its hosting service.
 
-The owner approved public clean interior models. The original textured scan is private.
+The owner approved public clean interior models. The original textured scan is excluded from the current public site.
 Original photographs, camera/pose/depth
 and location archives, private evidence, and local reconstruction planning stay in
 ignored directories. The original scan remains immutable in ignored local sources/.
+
+## Concept comparison
+
+The separate concept page compares alternative layouts and appearances, including
+a frame view, optional unscanned TV-wall closet estimate, dimensional studies and
+six assembly stages. It is a feasibility study, not engineered fabrication data.
+
+Public metadata lives in `site/playhouse/concepts.json`. Every GLB and image is
+reviewed before intake. Keep old published GLBs immutable and referenced when adding
+future versions. Do not copy native scenes, source imagery or private receipts.
+
+After updating reviewed metadata and assets, regenerate the static fallback:
+
+```sh
+python3 scripts/render_concepts.py
+python3 scripts/sync_page.py
+npm run check
+python3 scripts/test_publication.py
+```
+
+The concept schema records model identity, features, access/headroom assumptions,
+tradeoffs, appearance variants and optional speculative models. The browser defaults
+to the baseline and labels closet estimates separately. The checker refuses a known
+original capture, embedded images/custom metadata in GLBs, invalid scene graphs,
+unlisted assets, identical baseline/estimate files and stale embedded fallback data.
+Those checks do not prove physical geometry, structural adequacy or image provenance.
+Independent review and actual browser inspection remain required.

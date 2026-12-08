@@ -170,7 +170,13 @@ def concept_assets():
         assert 'assemblyImages' not in study or (isinstance(study['assemblyImages'], list) and study['assemblyImages']), 'Invalid assembly images'
         for row in study['images'] + study.get('assemblyImages', []):
             assert row['alt'].strip() and row['caption'].strip(), 'Missing concept image context'
-            images.add(asset(row['src'], 'concepts', {'.png', '.jpg', '.jpeg'}))
+            image = asset(row['src'], 'concepts', {'.png', '.jpg', '.jpeg'})
+            if 'width' in row or 'height' in row:
+                assert all(type(row.get(k)) is int and row[k] > 0 for k in ('width', 'height')), 'Invalid image dimensions'
+                if image.suffix == '.png':
+                    raw = image.read_bytes()
+                    assert raw[:8] == b'\x89PNG\r\n\x1a\n' and tuple(row[k] for k in ('width', 'height')) == struct.unpack('>II', raw[16:24]), 'Image dimension mismatch'
+            images.add(image)
     assert data['default'] in ids, 'Missing default concept'
     selected = next(s for s in data['studies'] if s['id'] == data['default'])['variants'][0]
     page = Links(); page.feed((SITE / 'playhouse/concepts.html').read_text())
@@ -227,6 +233,8 @@ def check():
         assert r['geometry'] == f"{info['triangles']:,} triangles", 'Incorrect geometry count'
         ids.add(r['id']); nums.add(r['number']); models.add(p)
     assert manifest['latest'] in ids
+    if 'concepts' in manifest:
+        assert manifest['concepts'] == 'concepts.html' and (SITE / 'playhouse/concepts.json').is_file(), 'Missing concept publication'
     latest = next(r for r in manifest['revisions'] if r['id'] == manifest['latest'])
     page = Links()
     page.feed((SITE / 'playhouse/index.html').read_text())

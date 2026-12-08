@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Playhouse",
-  "latest": "furniture-003",
+  "latest": "room-closet-004",
   "revisions": [
     {
       "id": "shell-002",
@@ -34,12 +34,23 @@
       "note": "Provisional reconstruction with recreated materials and approximate furniture dimensions. Furniture is grouped for repositioning in a 3D editor; this viewer provides camera controls. Door swings, the closet east boundary and hidden stair geometry need confirmation. Verify physical dimensions before planning fit or construction.",
       "geometry": "21,574 triangles",
       "furniture": "18 separate assemblies"
+    },
+    {
+      "id": "room-closet-004",
+      "number": 4,
+      "phase": "furniture",
+      "title": "Room with TV-wall closet estimate",
+      "date": "2026-12-07",
+      "model": "../assets/models/room-closet-004.glb",
+      "bytes": 1394216,
+      "sha256": "7d822741bfae0d40ef60769db035cdc4d7c9922a5fae41d4fd719041197b7b92",
+      "heading": "Room with TV-wall closet estimate",
+      "tag": "UNSCANNED CLOSET ESTIMATE / NEEDS SCAN",
+      "description": "The clean room and original furniture, plus a translucent estimate of the additional closet left of the original TV. The existing wall and closed door remain intact.",
+      "note": "The TV-wall closet door is confirmed by the owner. Its translucent interior is an unscanned estimate inferred from surrounding geometry. Choose revision 003 to hide the estimate. This is separate from the girls bedroom closet and proposed playhouse passage. Dimensions and structure remain unverified.",
+      "geometry": "21,622 triangles",
+      "furniture": "18 separate assemblies"
     }
   ],
-  "work": {
-    "phase": "layout",
-    "status": "review",
-    "summary": "Three playhouse studies are being checked for taller-child access, furniture circulation, headroom and CNC assembly. Concept downloads will appear after review.",
-    "updatedAt": "2026-12-08T04:04:30.301232+00:00"
-  }
+  "concepts": "concepts.html"
 }

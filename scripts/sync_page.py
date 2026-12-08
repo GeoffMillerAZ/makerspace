@@ -38,12 +38,14 @@ def sync_page():
     links = ' · '.join(f'<a href="{escape(x["model"], quote=True)}" download>{x["number"]:03} · {escape(x["title"])}</a>' for x in data['revisions'])
     text = re.sub(r'<noscript>.*?</noscript>', lambda _: '<noscript><p class="no-script">JavaScript is needed for interactive 3D. Download a GLB to open in a 3D application: ' + links + '</p></noscript>', text, flags=re.S)
     phases = {x['phase'] for x in data['revisions']}
+    if data.get('concepts') == 'concepts.html':
+        phases.add('layout')
     def milestone(m):
         phase, label = m[1], m[2]
         done = phase in phases
         status = 'Published for review' if done else 'Planned · Not modeled yet'
         if phase == 'capture' and not done:
-            status = 'Private reference · Not published'
+            status = 'Local reference · Not on site'
         if not done and data.get('work', {}).get('phase') == phase:
             status = 'Model under review' if data['work']['status'] == 'review' else 'In progress · Model not yet published'
         return f'<li' + (' class="done"' if done else '') + f' data-phase="{phase}"><strong>{label}</strong><span>{status}</span></li>'

@@ -57,3 +57,15 @@ Next action: revisit when a fitting public-distribution contract exists. No upst
 API promotion is proposed from this single consumer.
 Verification: local publication/refusal checks and scoped Chrome desktop/narrow/keyboard
 observations. Second-consumer adoption and whole-site accessibility remain unverified.
+
+MS-UI-2 / Compare Playhouse concepts and distinguish estimated geometry.
+Observed: alternatives need their own concept/appearance controls, independently
+reviewed model identities, explicit unscanned-layer labels and assembly evidence.
+Ownership: app-specific geometry, privacy, engineering status and scene framing.
+Disposition: local-divergence. The same static-web guidance and independently authored
+CSS remain selected; no private kit or licensed reference assets are distributed.
+Evidence: thirteen local publication/refusal tests, exact fallback/data checks,
+independent geometry review, and scoped Chrome concept/skin/closet/assembly/narrow
+observations. Native popup key handling and broader accessibility remain unverified.
+Next action: revisit if a publicly distributable 3D review contract gains another
+consumer. No upstream API promotion is proposed from this single app.
