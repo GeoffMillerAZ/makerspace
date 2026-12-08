@@ -143,7 +143,9 @@ function prepare(gltf,data) {
       entry.pieces = toLocal(entry.object.parent,movement);
       entry.group = toLocal(entry.object.parent,outward);
       const drawer = data.drawers.find(item => item.id === entry.part.drawer);
-      const approach = entry.part.rib ? entry.part.rib.approachMm.map(mm=>mm/1000)
+      const roofDrop = data.phases[entry.part.phase-1].roofDropMm;
+      const approach = roofDrop ? [0,roofDrop/1000,0]
+        : entry.part.rib ? entry.part.rib.approachMm.map(mm=>mm/1000)
         : ['rear-roof-posts','rear-roof-caps','side-roof-brackets'].includes(entry.part.module) ? [0,.065,0]
         : entry.part.module === 'crown-bolts' ? [0,-.046,0]
         : entry.part.module === 'wall-blocks' ? [0,0,.065]
@@ -561,12 +563,16 @@ function updatePhase(selected = '', mode = 'assembly') {
   cancelAnimationFrame(placementFrame);
   placeProgress.value = '100';
   const showCrownApproach = mode === 'assembly' && step.key === 'crown-fit';
-  const placed = showCrownApproach ? 'Seated' : '100%';
+  const placed = showCrownApproach || step.roofDropMm ? 'Seated' : '100%';
   byId('kit-placement-value').value = placed;
-  if (showCrownApproach) placeProgress.setAttribute('aria-valuetext',placed);
+  if (showCrownApproach || step.roofDropMm) placeProgress.setAttribute('aria-valuetext',placed);
   else placeProgress.removeAttribute('aria-valuetext');
   crownWaypoints.hidden = !showCrownApproach;
   byId('kit-install-preview').hidden = mode !== 'assembly' || !step.placement;
+  playPlacement.textContent = step.roofDropMm ? 'Play final seating' : 'Play placement';
+  byId('kit-placement-note').textContent = step.roofDropMm
+    ? `Last ${step.roofDropMm} mm only. Check the full lift and handling space on site.`
+    : 'Illustrative placement. Check handling and clearance on site.';
   byId('kit-crown-detail-control').hidden = mode !== 'assembly' ||
     !['crown-rib-fit','crown-bolts'].includes(step.key);
   byId('kit-pod-review').hidden = step.bench !== 'pods';
@@ -752,8 +758,13 @@ async function start() {
       placementFrame = requestAnimationFrame(tick);
     });
     function syncPlacement() {
+      const step = phases[Number(phase.value)-1];
       let label = `${placeProgress.value}%`;
-      if (phases[Number(phase.value)-1].key === 'crown-fit') {
+      if (step.roofDropMm) {
+        const offset = step.roofDropMm * (1-Number(placeProgress.value)/100);
+        label = offset ? `${Number(offset.toFixed(1))} mm above seat` : 'Seated';
+        placeProgress.setAttribute('aria-valuetext',label);
+      } else if (step.key === 'crown-fit') {
         const stop = data.crownApproach.find(point=>point.at === Number(placeProgress.value));
         if (stop) label = stop.label;
         placeProgress.setAttribute('aria-valuetext',label);

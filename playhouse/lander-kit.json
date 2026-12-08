@@ -670,9 +670,10 @@
       "name": "Review the long aft edge lower roof panel in place",
       "note": "L169. Inspect the lower roof panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
       "bench": null,
-      "placement": false,
+      "placement": true,
       "stair": false,
       "detail": true,
+      "roofDropMm": 40,
       "roofSeam": "l169"
     },
     {
@@ -680,9 +681,10 @@
       "name": "Review the aft taper lower roof panel in place",
       "note": "L168. The two side seams are cut vertically in the room. The liner tops meet the sloped clearance plane beneath it. Check the cuts on the bench and confirm the full overhead handling path before lifting.",
       "bench": null,
-      "placement": false,
+      "placement": true,
       "stair": false,
       "detail": true,
+      "roofDropMm": 40,
       "roofSeam": "l168"
     },
     {
@@ -690,9 +692,10 @@
       "name": "Review the port access edge lower roof panel in place",
       "note": "L170. Inspect the lower roof panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
       "bench": null,
-      "placement": false,
+      "placement": true,
       "stair": false,
       "detail": true,
+      "roofDropMm": 40,
       "roofSeam": "l170"
     },
     {
@@ -700,9 +703,10 @@
       "name": "Review the port front wing lower roof panel in place",
       "note": "L171. Inspect the lower roof panel against its installed neighbors with the lid off. Compare the joint with the paired bench setup. Resolve the interface and verify the handling path before fitting this piece.",
       "bench": null,
-      "placement": false,
+      "placement": true,
       "stair": false,
       "detail": true,
+      "roofDropMm": 40,
       "roofSeam": "l171"
     },
     {
@@ -2399,6 +2403,14 @@
             -0.63749
           ],
           "offsetMm": -1908.066
+        },
+        {
+          "normal": [
+            0.442537,
+            -0.89675,
+            0
+          ],
+          "offsetMm": -1695.408
         }
       ],
       "wallFit": "cabin"
@@ -2461,6 +2473,16 @@
         {
           "name": "Oxidized",
           "hex": "#5b777f"
+        }
+      ],
+      "panelCuts": [
+        {
+          "normal": [
+            0.36262911,
+            0,
+            -0.93193354
+          ],
+          "offsetMm": 1259.339
         }
       ],
       "wallFit": "cabin"
@@ -3427,6 +3449,16 @@
           "hex": "#eae6d5"
         }
       ],
+      "panelCuts": [
+        {
+          "normal": [
+            0.442537,
+            -0.89675,
+            0
+          ],
+          "offsetMm": -1695.408
+        }
+      ],
       "wallFit": "cabin"
     },
     {
@@ -3739,6 +3771,14 @@
             0.79556141
           ],
           "offsetMm": -1775.5
+        },
+        {
+          "normal": [
+            0.50964617,
+            0,
+            0.86038409
+          ],
+          "offsetMm": 590.93
         }
       ],
       "wallFit": "cabin",
@@ -3764,6 +3804,14 @@
             -0.8828701
           ],
           "offsetMm": -1005.793
+        },
+        {
+          "normal": [
+            -0.50964617,
+            0,
+            -0.86038409
+          ],
+          "offsetMm": -588.93
         }
       ],
       "wallFit": "cabin",
@@ -3779,6 +3827,16 @@
         {
           "name": "Lunar",
           "hex": "#d6dad5"
+        }
+      ],
+      "panelCuts": [
+        {
+          "normal": [
+            -0.36262911,
+            0,
+            0.93193354
+          ],
+          "offsetMm": -1257.339
         }
       ],
       "wallFit": "cabin",
