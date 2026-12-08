@@ -1,6 +1,6 @@
 import {Box3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3} from 'three';
 import {openSection} from './section-viewer.js';
-import {buildLanderGeometry} from './lander-geometry.js?v=drawer-latch-fit-017';
+import {buildLanderGeometry} from './lander-geometry.js?v=drawer-latch-cover-018';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -49,7 +49,8 @@ function benchIncludes(part,mode,active) {
   const cabinet = drawers.find(item => item.id === drawer)?.case;
   if (mode === 'crown-lid' || mode === 'crown-seats' || mode === 'crown-ribs') return part.module === mode;
   if (mode === 'pods') return part.module === podPicker.value;
-  if (mode === 'drawers') return part.drawer === drawer || part.keeperFor === drawer && phases[active-1].key === 'drawer-latches';
+  if (mode === 'drawers') return part.drawer === drawer ||
+    part.keeperFor === drawer && ['drawer-latches','drawer-latch-cover'].includes(phases[active-1].key);
   if (mode === 'tall') return part.module === 'tall' && part.case === cabinet;
   if (mode === 'dryfit') return part.drawer === drawer || part.module === 'tall' && part.case === cabinet;
   return part.module === mode;
@@ -152,6 +153,9 @@ function prepare(gltf,data) {
       entry.approach = route.map(({at,offset})=>({
         at,offset:toLocal(entry.object.parent,new Vector3(...offset))
       }));
+      if (entry.part.latchCover) {
+        entry.coverService = toLocal(entry.object.parent,new Vector3(entry.part.latchCover.serviceMm/1000,0,0));
+      }
       entry.travel = toLocal(entry.object.parent,new Vector3(-data.drawerStroke/1000,0,0));
     }
   }
@@ -159,6 +163,7 @@ function prepare(gltf,data) {
   updateModel = () => {
     const active = Number(phase.value);
     const bench = phases[active-1].bench;
+    const coverFit = phases[active-1].key === 'drawer-latch-cover';
     const fraction = Number(spread.value)/100;
     const pieces = explodeMode.value === 'parts';
     const drawerView = storage.getAttribute('aria-pressed') === 'true';
@@ -193,7 +198,9 @@ function prepare(gltf,data) {
       object.position.copy(origin);
       const amount = drawerView || transferOnly ? 0 : pieces && !bench && active !== part.phase ? 0 : fraction;
       object.position.addScaledVector(pieces ? entry.pieces : entry.group,amount);
-      if (!bench && !drawerView && phases[active-1].placement && part.phase === active) {
+      if (!drawerView && coverFit && entry.coverService) {
+        object.position.addScaledVector(entry.coverService,1-Number(placeProgress.value)/100);
+      } else if (!bench && !drawerView && phases[active-1].placement && part.phase === active) {
         object.position.add(placementOffset(entry.approach,Number(placeProgress.value)));
       }
       const inPlacement = phases[active-1].placement && active === part.phase && Number(placeProgress.value) < 100;
@@ -207,7 +214,8 @@ function prepare(gltf,data) {
         }
       }
     }
-    const placement = !bench && !drawerView && phases[active-1].placement && Number(placeProgress.value) < 100;
+    const placement = (!bench || coverFit) && !drawerView &&
+      phases[active-1].placement && Number(placeProgress.value) < 100;
     const message = placement ? 'Illustrative placement in progress.'
       : drawerView ? `Side drawer preview · ${Math.round(data.drawerStroke*travel)} mm extension. Guards remain visible.`
       : inspectPart.value ? `Showing part ${inspectPart.value}.`
@@ -225,10 +233,17 @@ function prepare(gltf,data) {
     const bounds = new Box3();
     if (introduced) {
       for (const entry of objects) {
-        if (!entry.object.visible || entry.part.phase !== step) continue;
+        if (!entry.object.visible ||
+            (phases[step-1].bench ? entry.part.bench : entry.part.phase) !== step) continue;
         const current = new Box3().setFromObject(entry.object);
         bounds.union(current);
-        if (phases[step-1].placement) {
+        if (phases[step-1].key === 'drawer-latch-cover' && entry.coverService) {
+          const parent = entry.object.parent;
+          const travel = parent.localToWorld(entry.coverService.clone()).sub(parent.localToWorld(new Vector3()));
+          const progress = Number(placeProgress.value)/100;
+          bounds.union(current.clone().translate(travel.clone().multiplyScalar(progress)));
+          bounds.union(current.clone().translate(travel.multiplyScalar(progress-1)));
+        } else if (phases[step-1].placement) {
           const parent = entry.object.parent;
           const currentOffset = parent.localToWorld(placementOffset(entry.approach,Number(placeProgress.value)));
           for (const point of entry.approach) {
@@ -243,7 +258,8 @@ function prepare(gltf,data) {
     if (bounds.isEmpty()) return;
     const aspect = stage.clientWidth / Math.max(1,stage.clientHeight);
     const inspected = allParts.find(part=>part.id === id);
-    const minimum = inspected?.seat || inspected?.rib || inspected?.hardware ? .24 : phases[step-1].bench === 'pods' ? .55 : 1.1;
+    const minimum = inspected?.seat || inspected?.rib || inspected?.hardware ? .24
+      : phases[step-1].key === 'drawer-latch-cover' ? .46 : phases[step-1].bench === 'pods' ? .55 : 1.1;
     const distance = Math.max(minimum,bounds.getSize(new Vector3()).length()*1.68 / Math.min(1,aspect));
     model.setView({name:'detail',detail:{target:bounds.getCenter(new Vector3()).toArray(),orbit:[...angle,distance]}});
   };
@@ -656,6 +672,8 @@ async function start() {
       const step = phases[active-1];
       if (transferView.getAttribute('aria-pressed') === 'true') {
         focusPart(undefined,[-55,35]);
+      } else if (!drawerView && step.key === 'drawer-latch-cover') {
+        focusPart(undefined,[65,44],true);
       } else if (drawerView || bearingView.getAttribute('aria-pressed') === 'true' || step.bench) {
         focusPart(undefined,drawerView ? [-67,73] : [-58,73]);
       } else if (step.key === 'crown-rib-fit') {
