@@ -2,40 +2,56 @@
 
 const quote = document.getElementById('quote');
 const rows = [...quote.querySelectorAll('tr[data-quantity]')];
+const comparisons = [...quote.querySelectorAll('tr[data-quote-method]')];
 const money = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
 
 function updateQuote() {
-  let total = 0;
+  const totals = new Map();
   let extraSheet = null;
-  let missing = 0;
-  let invalid = 0;
 
   for (const row of rows) {
     const price = row.querySelector('input');
     const output = row.querySelector('output');
+    const scope = row.closest('[data-quote-scope]')?.dataset.quoteScope ?? 'common';
+    if (!totals.has(scope)) totals.set(scope, {cost: 0, missing: 0, invalid: 0});
+    const sum = totals.get(scope);
 
     if (!price.validity.valid) {
-      invalid++;
+      sum.invalid++;
       output.value = 'Check price';
       continue;
     }
     if (price.value === '') {
-      missing++;
+      sum.missing++;
       output.value = 'Quote needed';
       continue;
     }
 
     const cents = Math.round(price.valueAsNumber * 100);
     const extended = Number(row.dataset.quantity) * cents;
-    total += extended;
+    sum.cost += extended;
     output.value = money.format(extended / 100);
     if (price.id === 'heavy') extraSheet = cents;
   }
 
-  document.getElementById('recovery-total').value = invalid ? 'Check prices' : money.format(total / 100);
-  document.getElementById('fallback-total').value = invalid ? 'Check prices'
-    : extraSheet === null ? 'Enter the ¾-inch sheet price' : money.format((total + extraSheet) / 100);
-  document.getElementById('missing-quotes').textContent =
+  const common = totals.get('common');
+  for (const row of comparisons) {
+    const method = totals.get(row.dataset.quoteMethod);
+    writeTotals(row.id, {
+      cost: common.cost + method.cost,
+      missing: common.missing + method.missing,
+      invalid: common.invalid + method.invalid,
+    }, extraSheet);
+  }
+  if (!comparisons.length) writeTotals('', common, extraSheet);
+}
+
+function writeTotals(method, {cost, missing, invalid}, extraSheet) {
+  const prefix = method ? `${method}-` : '';
+  document.getElementById(`${prefix}recovery-total`).value = invalid ? 'Check prices' : money.format(cost / 100);
+  document.getElementById(`${prefix}fallback-total`).value = invalid ? 'Check prices'
+    : extraSheet === null ? 'Enter the ¾-inch sheet price' : money.format((cost + extraSheet) / 100);
+  document.getElementById(`${prefix}missing-quotes`).textContent =
     `${missing} unpriced ${missing === 1 ? 'row' : 'rows'}${invalid ? ` · ${invalid} invalid` : ''}`;
 }
 

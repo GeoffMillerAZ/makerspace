@@ -15,6 +15,7 @@
 .kit-table td:first-child{white-space:nowrap}
 .kit-prices{padding:12px 0}
 .kit-prices input{width:82px}
+#quote input[type="number"]{box-sizing:border-box;width:7rem}
 .kit-blank{fill:#bdd7c8;stroke:#173f35;stroke-width:3}
 .kit-blank.split{fill:#ead6ae;stroke-dasharray:12 7}
 @media(max-width:760px){.kit-layout{grid-template-columns:1fr}.kit-controls label{width:100%}.kit-table th,.kit-table td{padding:6px}}
