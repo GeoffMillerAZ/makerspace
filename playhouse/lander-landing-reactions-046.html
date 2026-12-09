@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunar Lander landing reaction review</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lander-kit.css">
+<style>@media print {.screen-only{display:none} .kit-table{overflow:visible} tr{break-inside:avoid}}</style>
+</head><body><main class="wrap" id="main">
+<header class="project-header"><div><p class="eyebrow">Lunar Lander / revision 046</p>
+<h1>Landing reaction review</h1>
+<p>The cabinet bears upward on the landing rim. The three removable straps must also handle the opposite
+direction where the rim tries to lift. The figures below are illustrative forces for engineer review.</p>
+<p class="screen-only"><a href="lander-open-046.html?step=deck-dock-rim#assembly-heading">Inspect the rim and cabinet seat</a> ·
+<a href="lander-open-046.html?step=fit-rim-transfer-2#assembly-heading">Inspect the rail straps</a> · <a href="lander-landing-reactions-046.json" download>Download all cases</a></p>
+</div></header>
+<section class="kit-section" aria-labelledby="reactions">
+<h2 id="reactions">Check the straps in both directions</h2>
+<p>The screen assigns a 1.77 kN step to the rim at three locations. It also tries
+a 890 N guard push along the stair run in both directions, separately and
+with the step. These are trial combinations. An engineer must choose the governing loads.</p>
+<div class="kit-table" tabindex="0" role="region" aria-label="Signed reactions on the rim"><table><caption>Signed reactions on the rim</caption><thead><tr><th scope="col">Connection</th><th scope="col">Peak downward restraint</th><th scope="col">Peak upward reaction</th></tr></thead><tbody><tr><th scope="row">DR11</th><td>-2.32 kN · Room-side step + guard toward room · 0 mm gap, rear ×4, cabinet ×4</td><td>3.74 kN · Wall-side step + guard toward wall · 0 mm gap, rear ×4, cabinet ×0</td></tr><tr><th scope="row">DR23</th><td>-1.70 kN · Guard toward room · 0 mm gap, rear ×0.25, cabinet ×4</td><td>3.34 kN · Wall-side step + guard toward wall · 0 mm gap, rear ×0.25, cabinet ×0</td></tr><tr><th scope="row">DR33</th><td>-2.93 kN · Wall-side step + guard toward wall · 0 mm gap, rear ×0.25, cabinet ×0</td><td>3.93 kN · Room-side step + guard toward room · 0 mm gap, rear ×0.25, cabinet ×0</td></tr></tbody></table></div>
+<p>Run the assembly with the actual measured cabinet bearing. The model tries 0, 1 and 3 mm of clearance.
+Each middle and room-side strap has an assumed stiffness of 1 kN/mm.
+The rear and cabinet multipliers use that same baseline. The cabinet multiplier represents its entire
+bearing strip. A compression patch can open as the rim rotates and the straps still need an independent reverse load path.</p>
+<div class="kit-table" tabindex="0" role="region" aria-label="Example · wall-side step with the stiffer cabinet trial"><table><caption>Example · wall-side step with the stiffer cabinet trial</caption><thead><tr><th scope="col">Initial gap · mm</th><th scope="col">Cabinet compression · kN</th><th scope="col">Room-side strap reaction · kN</th></tr></thead><tbody><tr><th scope="row">0</th><td>1.13</td><td>-0.38</td></tr><tr><th scope="row">1</th><td>0.23</td><td>-0.38</td></tr><tr><th scope="row">3</th><td>0.00</td><td>-0.43</td></tr></tbody></table></div>
+</section>
+<section class="kit-section" aria-labelledby="handoff">
+<h2 id="handoff">Review before selecting hardware</h2>
+<p>The outward guard push is a separate roll check. The modeled upper and lower tie spacing gives
+a 1.63 kN couple component, before connection
+stiffness and fastener forces are considered. Keep the temporary support engaged through the assembly
+checkpoint and independently restrain the unloaded structure before removing a rim connector.</p>
+<div class="kit-table" tabindex="0" role="region" aria-label="Interface review"><table><caption>Interface review</caption><thead><tr><th scope="col">Connection</th><th scope="col">What to demonstrate</th></tr></thead><tbody><tr><th scope="row">DR11 to L210</th><td>Verify both loading directions through the beam end and rear post before counting the rear strap.</td></tr><tr><th scope="row">DR23 and DR33 to the stair-edge rail</th><td>Verify reverse restraint, timber blocks, tool access and the rail connection.</td></tr><tr><th scope="row">M160 to JD01</th><td>Check real bearing length, edge compression, panel retention and continuity to the landing pad.</td></tr><tr><th scope="row">LT01 and upper tie angles</th><td>Check the separate outward-guard roll path into the rear frame.</td></tr></tbody></table></div>
+<p class="screen-only"><a href="lander-open-046.html?step=check-case-rim-restraint#assembly-heading">Open the restraint checkpoint</a> ·
+<a href="lander-open-046.html?step=withdraw-rim-transfer-3#assembly-heading">Open strap service</a> ·
+<a href="https://awc.org/resources/2024-nds">AWC wood connection design reference</a></p>
+</section></main></body></html>
