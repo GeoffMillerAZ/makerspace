@@ -1,0 +1,574 @@
+{
+  "revision": "046",
+  "reference": {
+    "datumAFromWallBayStartMm": 90,
+    "floorStations": {
+      "A": [
+        0,
+        0
+      ],
+      "L193": [
+        910,
+        125
+      ],
+      "L195": [
+        1625,
+        125
+      ],
+      "L197": [
+        3340,
+        125
+      ],
+      "JP1": [
+        910,
+        1142
+      ],
+      "JP2": [
+        3340,
+        1142
+      ],
+      "SP1": [
+        420,
+        2029
+      ],
+      "SP2": [
+        420,
+        1788
+      ],
+      "SP3": [
+        420,
+        1546
+      ],
+      "SP4": [
+        420,
+        1304
+      ],
+      "SP5": [
+        420,
+        1062
+      ],
+      "SP6": [
+        420,
+        821
+      ],
+      "SP7": [
+        420,
+        361
+      ],
+      "HP21-centre": [
+        1585.0,
+        457.5
+      ],
+      "HP21-wall-left": [
+        1421.0,
+        272.0
+      ],
+      "HP21-wall-right": [
+        1749.0,
+        272.0
+      ],
+      "HP21-room-left": [
+        1421.0,
+        643.0
+      ],
+      "HP21-room-right": [
+        1749.0,
+        643.0
+      ],
+      "HP22-centre": [
+        3149.5,
+        756.0
+      ],
+      "HP22-wall-left": [
+        2959.0,
+        591.0
+      ],
+      "HP22-wall-right": [
+        3340.0,
+        591.0
+      ],
+      "HP22-room-left": [
+        2959.0,
+        921.0
+      ],
+      "HP22-room-right": [
+        3340.0,
+        921.0
+      ],
+      "HP23-centre": [
+        1832.0,
+        430.0
+      ],
+      "HP23-wall-left": [
+        1804.5,
+        270.0
+      ],
+      "HP23-wall-right": [
+        1859.5,
+        270.0
+      ],
+      "HP23-room-left": [
+        1804.5,
+        590.0
+      ],
+      "HP23-room-right": [
+        1859.5,
+        590.0
+      ],
+      "HP24-centre": [
+        2824.0,
+        430.0
+      ],
+      "HP24-wall-left": [
+        2796.5,
+        270.0
+      ],
+      "HP24-wall-right": [
+        2851.5,
+        270.0
+      ],
+      "HP24-room-left": [
+        2796.5,
+        590.0
+      ],
+      "HP24-room-right": [
+        2851.5,
+        590.0
+      ]
+    },
+    "rearWallTieStations": {
+      "W05": [
+        990,
+        1120
+      ],
+      "W06": [
+        3090,
+        1120
+      ]
+    },
+    "modelFootprintBandsMm": {
+      "parallel-wall": [
+        22.0,
+        2150.0
+      ],
+      "perpendicular-wall": [
+        79.0,
+        3395.0
+      ]
+    },
+    "header": {
+      "referenceFromWallMm": [
+        1028.0,
+        1180.9
+      ],
+      "benchFromWallMm": [
+        1488.0,
+        1640.9
+      ],
+      "alongWallMm": [
+        857.2,
+        3390.0
+      ],
+      "benchHeightMm": 681.3,
+      "highestPointMm": 1266.0,
+      "supportCentresAlongWallMm": [
+        1710,
+        2540
+      ],
+      "standingLanes": [
+        {
+          "alongWallMm": [
+            930.0,
+            1430.0
+          ],
+          "fromWallMm": [
+            1250.9,
+            2210.9
+          ]
+        },
+        {
+          "alongWallMm": [
+            2750.0,
+            3250.0
+          ],
+          "fromWallMm": [
+            1250.9,
+            2210.9
+          ]
+        }
+      ]
+    },
+    "habitatPads": {
+      "HP21": {
+        "name": "Reading bench",
+        "alongWallMm": [
+          1411.0,
+          1759.0
+        ],
+        "fromWallMm": [
+          262.0,
+          653.0
+        ],
+        "readings": {
+          "HP21-centre": [
+            1585.0,
+            457.5
+          ],
+          "HP21-wall-left": [
+            1421.0,
+            272.0
+          ],
+          "HP21-wall-right": [
+            1749.0,
+            272.0
+          ],
+          "HP21-room-left": [
+            1421.0,
+            643.0
+          ],
+          "HP21-room-right": [
+            1749.0,
+            643.0
+          ]
+        }
+      },
+      "HP22": {
+        "name": "Cargo cabinet",
+        "alongWallMm": [
+          2949.0,
+          3350.0
+        ],
+        "fromWallMm": [
+          581.0,
+          931.0
+        ],
+        "readings": {
+          "HP22-centre": [
+            3149.5,
+            756.0
+          ],
+          "HP22-wall-left": [
+            2959.0,
+            591.0
+          ],
+          "HP22-wall-right": [
+            3340.0,
+            591.0
+          ],
+          "HP22-room-left": [
+            2959.0,
+            921.0
+          ],
+          "HP22-room-right": [
+            3340.0,
+            921.0
+          ]
+        }
+      },
+      "HP23": {
+        "name": "Stair-side worktop end",
+        "alongWallMm": [
+          1794.5,
+          1869.5
+        ],
+        "fromWallMm": [
+          260.0,
+          600.0
+        ],
+        "readings": {
+          "HP23-centre": [
+            1832.0,
+            430.0
+          ],
+          "HP23-wall-left": [
+            1804.5,
+            270.0
+          ],
+          "HP23-wall-right": [
+            1859.5,
+            270.0
+          ],
+          "HP23-room-left": [
+            1804.5,
+            590.0
+          ],
+          "HP23-room-right": [
+            1859.5,
+            590.0
+          ]
+        }
+      },
+      "HP24": {
+        "name": "Far-side worktop end",
+        "alongWallMm": [
+          2786.5,
+          2861.5
+        ],
+        "fromWallMm": [
+          260.0,
+          600.0
+        ],
+        "readings": {
+          "HP24-centre": [
+            2824.0,
+            430.0
+          ],
+          "HP24-wall-left": [
+            2796.5,
+            270.0
+          ],
+          "HP24-wall-right": [
+            2851.5,
+            270.0
+          ],
+          "HP24-room-left": [
+            2796.5,
+            590.0
+          ],
+          "HP24-room-right": [
+            2851.5,
+            590.0
+          ]
+        }
+      }
+    },
+    "rearHandling": {
+      "sideShiftMm": 46,
+      "strapLoweringMm": 100
+    },
+    "landingTeardown": {
+      "M159": {
+        "label": "Landing tread",
+        "step": "withdraw-stepped-rim-tread",
+        "alongWallMm": [
+          -721.0,
+          -40.0
+        ],
+        "fromWallMm": [
+          22.0,
+          699.0
+        ],
+        "setDownHeightMm": 824.0,
+        "highestPointMm": 1452.0
+      },
+      "DW01": {
+        "label": "Deck access strip",
+        "step": "withdraw-landing-access-strip",
+        "alongWallMm": [
+          -109.0,
+          -57.0
+        ],
+        "fromWallMm": [
+          10.0,
+          697.0
+        ],
+        "setDownHeightMm": 871.0,
+        "highestPointMm": 1340.0
+      },
+      "JD01": {
+        "label": "Stepped rim",
+        "step": "withdraw-stepped-rim",
+        "alongWallMm": [
+          -125.0,
+          -55.0
+        ],
+        "fromWallMm": [
+          22.0,
+          698.0
+        ],
+        "setDownHeightMm": 722.0,
+        "highestPointMm": 1506.0
+      }
+    },
+    "installation": {
+      "checks": {
+        "room-route": {
+          "label": "Narrowest clear room walkway with doors at their worst swing",
+          "referenceMm": null,
+          "step": ""
+        },
+        "carry-width": {
+          "label": "Narrowest clear carry width, including trims and handrails",
+          "referenceMm": null,
+          "step": ""
+        },
+        "carry-height": {
+          "label": "Lowest carry opening or obstruction",
+          "referenceMm": null,
+          "step": ""
+        },
+        "stair-headroom": {
+          "label": "Lowest overhead clearance measured from the actual tread nosings",
+          "referenceMm": null,
+          "step": ""
+        },
+        "stair-storage": {
+          "label": "Free storage access from the stair case face toward the banister",
+          "referenceMm": null,
+          "step": "review-stair-5-bin"
+        },
+        "wall-skirt": {
+          "label": "Maximum baseboard projection from the flat wall face",
+          "referenceMm": null,
+          "step": ""
+        },
+        "front-shoe-run": {
+          "label": "Free axial space at the tighter front shoe",
+          "referenceMm": 75,
+          "step": "withdraw-front-far-side-shoe"
+        },
+        "rear-shoe-run": {
+          "label": "Free axial space at the middle rear shoe",
+          "referenceMm": 85,
+          "step": "service-rear-post-shoe"
+        },
+        "bench-side-room": {
+          "label": "Free sideways travel for the empty padded bench",
+          "referenceMm": 300,
+          "step": "move-reading-bench-for-rear-shoe"
+        },
+        "bench-release-width": {
+          "label": "Narrowest clear bore approach for the 24 mm tool envelope",
+          "referenceMm": 24,
+          "step": "release-reading-restraint"
+        },
+        "cargo-stage-room": {
+          "label": "Free sideways travel toward the rear for the empty cargo cabinet",
+          "referenceMm": 220,
+          "step": "stage-cargo-for-front-shoes"
+        },
+        "cargo-tray-run": {
+          "label": "Free run into the habitat to lift out the longer cargo tray",
+          "referenceMm": 383,
+          "step": "remove-cargo-tray-1"
+        }
+      },
+      "benchShoeModelGapsMm": {
+        "NR01": 2.0,
+        "NR03": 3.0
+      },
+      "evidence": {
+        "framing": "Joist or truss product, depth and clear span, supports, stair trimmers and subfloor.",
+        "wall": "Actual wall backing at both tie stations, baseboard, wall bow and utilities. Record concealed areas as unknown.",
+        "overhead": "Ceiling profile, trim gap and location of fixtures over the vehicle, transfer and stair.",
+        "handling": "Carry turns, door swing and banister conflicts. Note the crew, equipment and occupied handling space.",
+        "furniture": "Actual bench receiver-to-shoe gap, tool sizes, restraint hardware and backing observed during fit."
+      }
+    },
+    "modelSha256": "d2202b43f9007ce835e37e88ab89a64ae13b202ae97bfff6758fa54df35e8fa5"
+  },
+  "measurements": {
+    "datumConfirmed": false,
+    "floorLaserToHardwoodMm": {
+      "A": null,
+      "L193": null,
+      "L195": null,
+      "L197": null,
+      "JP1": null,
+      "JP2": null,
+      "SP1": null,
+      "SP2": null,
+      "SP3": null,
+      "SP4": null,
+      "SP5": null,
+      "SP6": null,
+      "SP7": null,
+      "HP21-centre": null,
+      "HP21-wall-left": null,
+      "HP21-wall-right": null,
+      "HP21-room-left": null,
+      "HP21-room-right": null,
+      "HP22-centre": null,
+      "HP22-wall-left": null,
+      "HP22-wall-right": null,
+      "HP22-room-left": null,
+      "HP22-room-right": null,
+      "HP23-centre": null,
+      "HP23-wall-left": null,
+      "HP23-wall-right": null,
+      "HP23-room-left": null,
+      "HP23-room-right": null,
+      "HP24-centre": null,
+      "HP24-wall-left": null,
+      "HP24-wall-right": null,
+      "HP24-room-left": null,
+      "HP24-room-right": null
+    },
+    "joistDirection": null,
+    "consecutiveCentresConfirmed": false,
+    "joistLines": [],
+    "rearWallTieEvidence": {
+      "W05": "",
+      "W06": ""
+    },
+    "headerFitEvidence": "",
+    "habitatPadLoadsN": {
+      "HP21": null,
+      "HP22": null,
+      "HP23": null,
+      "HP24": null
+    },
+    "habitatPadLoadEvidence": "",
+    "rearFrameFitEvidence": "",
+    "rearStrapFitEvidence": "",
+    "landingAisleEvidence": "",
+    "landingBearingEvidence": "",
+    "installationReadings": {
+      "room-route": {
+        "mm": null,
+        "evidence": ""
+      },
+      "carry-width": {
+        "mm": null,
+        "evidence": ""
+      },
+      "carry-height": {
+        "mm": null,
+        "evidence": ""
+      },
+      "stair-headroom": {
+        "mm": null,
+        "evidence": ""
+      },
+      "stair-storage": {
+        "mm": null,
+        "evidence": ""
+      },
+      "wall-skirt": {
+        "mm": null,
+        "evidence": ""
+      },
+      "front-shoe-run": {
+        "mm": null,
+        "evidence": ""
+      },
+      "rear-shoe-run": {
+        "mm": null,
+        "evidence": ""
+      },
+      "bench-side-room": {
+        "mm": null,
+        "evidence": ""
+      },
+      "bench-release-width": {
+        "mm": null,
+        "evidence": ""
+      },
+      "cargo-stage-room": {
+        "mm": null,
+        "evidence": ""
+      },
+      "cargo-tray-run": {
+        "mm": null,
+        "evidence": ""
+      }
+    },
+    "installationEvidence": {
+      "framing": "",
+      "wall": "",
+      "overhead": "",
+      "handling": "",
+      "furniture": ""
+    }
+  }
+}
