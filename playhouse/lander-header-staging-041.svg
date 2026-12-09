@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="450 600 3300 1850" role="img" aria-labelledby="title desc">
+<title id="title">Front header staging floor plan</title>
+<desc id="desc">Above-view diagram of the header at the bench and its installed position, with two room-side standing lanes.</desc>
+<style>text{font:44px sans-serif;fill:#22382e} .lane{fill:#dfe9e2;stroke:#647f70;stroke-width:6}
+.support{fill:#bdb1a1;stroke:#77675a;stroke-width:5} .header{fill:#f5ddb6;stroke:#7a5431;stroke-width:7} .guide{fill:none;stroke:#526658;stroke-width:8}</style>
+<rect x="450" y="600" width="3300" height="1850" fill="#fffcf6"/>
+<text x="525" y="695">Front header · floor plan looking down</text>
+<text x="525" y="775">The header moves 460 mm toward the rear after lifting.</text>
+<rect x="930" y="1150.9" width="500" height="960" class="lane"/><rect x="2750" y="1150.9" width="500" height="960" class="lane"/><rect x="1530" y="1375" width="360" height="240" class="support"/><rect x="2360" y="1375" width="360" height="240" class="support"/><rect x="857.25" y="928" width="2532.75" height="152.9" class="header"/><rect x="857.25" y="1388" width="2532.75" height="152.9" class="header"/>
+<text x="1350" y="1030">Header at the posts</text>
+<text x="1350" y="1495">Header at the bench</text>
+<path class="guide" d="M 2115 1350 v -208 m -36 36 l 36 -36 36 36"/>
+<text x="985" y="1950">Clear floor lane</text><text x="2805" y="1950">Clear floor lane</text>
+<text x="525" y="2235">The shaded lanes show floor to keep clear. Stay on the room side of the header at each position.</text>
+<text x="525" y="2320">Check the actual bench, equipment and handling space on site. See the walkthrough for height changes.</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="263mm" viewBox="0 0 210 263">
+<title>Front rail shoe bench template</title>
+<desc>Full-size rail coupon side view and beam-face placement references. Crosshairs are test centers. Print actual size and measure the scale bar.</desc>
+<style>text{stroke:none;fill:#22382e;font:4px sans-serif} .subtitle{font-size:5px;font-weight:700}</style>
+<g fill="none" stroke="#314b3f" stroke-width=".4">
+<text class="subtitle" x="12" y="10">Front rail shoe bench template</text>
+<text x="12" y="18">Sacrificial mock-up only · Print at 100% · Crosshairs are reference centers</text>
+<text x="12" y="25">Habitat face of rail · Align this coupon end at the left edge</text>
+<rect x="12" y="28" width="180" height="89" data-profile="coupon"/>
+<path d="M 12 117 h 180" stroke-width=".7"/>
+<text x="15" y="113">Bearing face datum</text>
+<g data-marks="coupon"><path d="M 32.5 99 h 5 M 35 96.5 v 5"/></g>
+<text x="41" y="100">23 from end · 18 above bearing</text>
+<text x="12" y="126">Beam face seen from the rail bay · Stair side at right</text>
+<rect x="12" y="130" width="94.5" height="91" data-profile="beam"/>
+<g data-marks="beam"><path d="M 87.25 201 h 5 M 89.75 198.5 v 5"/><path d="M 87.25 154 h 5 M 89.75 151.5 v 5"/><path d="M 25.25 201 h 5 M 27.75 198.5 v 5"/><path d="M 25.25 154 h 5 M 27.75 151.5 v 5"/></g>
+
+<path d="M 106.5 216 h 8" stroke-width=".7"/>
+<text x="115.5" y="217">Bearing plane</text>
+<text x="12" y="230">Check the coupon drops into the mock-up and the pin can be withdrawn.</text>
+<text x="12" y="237">Use the final stock thickness and hole sizes only after engineering review.</text>
+<path d="M 12 247 h 100 M 12 244 v 6 M 112 244 v 6" data-scale="100"/>
+<text x="12" y="256">100 mm print scale</text>
+</g></svg>
