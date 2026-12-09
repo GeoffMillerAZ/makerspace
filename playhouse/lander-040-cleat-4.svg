@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="364mm" height="84mm" viewBox="0 0 364 84">
+<title>Stair 4 cleat register · full size</title>
+<desc>Reference centres for the case-to-cleat bench trial. Verify the 100 mm scale. Hole and recess sizes depend on approved hardware.</desc>
+<style>text {stroke:none;fill:#18362c;font:4px sans-serif}</style>
+<g fill="none" stroke="#18362c" stroke-width=".45">
+<rect x="10" y="15" width="242" height="44"/>
+<text x="10" y="10">Stair 4 · Set the left end at the landing end of the panel</text>
+<text x="266" y="16">Panel edge datum</text>
+<path d="M 59 47 h 6 M 62 44 v 6"/><path d="M 142 47 h 6 M 145 44 v 6"/><path d="M 204 47 h 6 M 207 44 v 6"/><text x="266" y="48">BASE · habitat edge · 32 mm</text><path d="M 59 29 h 6 M 62 26 v 6"/><path d="M 142 29 h 6 M 145 26 v 6"/><path d="M 204 29 h 6 M 207 26 v 6"/><text x="266" y="30">CAP · cleat edge · 14 mm</text>
+<path d="M 10 71 h 100 M 10 69 v 4 M 110 69 v 4"/><text x="10" y="79">100 mm scale</text>
+</g></svg>
