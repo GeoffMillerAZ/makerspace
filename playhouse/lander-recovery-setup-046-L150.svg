@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1375mm" height="783mm" viewBox="0 0 1375 783" role="img">
+<title>L150 canopy cutout registration · sheet 7</title>
+<desc>Check the printed scale. The dashed opening is the opposite face projected into the same coordinates. The blue rectangle is the available stock window.</desc>
+<style>@media screen { :root {width:100vw;height:100vh} }</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="sans-serif" font-size="9" fill="#162923">
+<text x="20" y="15">L150 · sheet 7 · rough blank P096 · view from modeled face</text>
+<text x="20" y="29">Blue origin on sheet is 171.780, 59.524 mm from the layout origin. Preserve the grain direction.</text>
+<rect x="20" y="47" width="1335" height="688" fill="#faf7ef" stroke="#444" stroke-dasharray="3 3"/>
+<polygon points="23.000,93.305 99.210,50.000 1269.470,50.000 1346.350,93.305 1283.750,685.474 1207.170,728.747 172.090,728.747 94.850,685.474" stroke="#273d32" stroke-width="1.2" fill="none"/><polygon points="55.050,106.923 125.240,66.990 1243.700,66.990 1314.510,106.923 1258.190,672.103 1187.540,712.058 191.470,712.058 120.200,672.103" stroke="#244c4d" stroke-width="1.2" fill="none"/><polygon points="55.050,106.914 125.240,66.990 1243.700,66.990 1314.510,106.914 1258.190,672.104 1187.540,712.059 191.470,712.059 120.200,672.104" stroke="#8f6529" stroke-width="1.2" fill="none" stroke-dasharray="6 3"/>
+<rect x="179.780" y="94.524" width="1010" height="590" fill="#d6e9f4" fill-opacity=".42" stroke="#145477"/>
+<path d="M173.780,94.524h12m-6,-6v12" stroke="#145477" /><path d="M173.780,684.524h12m-6,-6v12" stroke="#145477" /><path d="M1183.780,94.524h12m-6,-6v12" stroke="#145477" /><path d="M1183.780,684.524h12m-6,-6v12" stroke="#145477" />
+<text x="187.780" y="111.524">1010 × 590 mm usable rectangle</text>
+<text x="187.780" y="125.524">Inside rough blank 159.780, 47.524 mm</text>
+<path d="M32,754h100m0,0l-7,-3m7,3l-7,3" stroke="#273d32" fill="none"/>
+<text x="141" y="757">100 mm scale check · grain runs this direction</text>
+<text x="20" y="771">Parts from this window · P050 (L104), P005 (L005)</text>
+</g></svg>

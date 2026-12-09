@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838mm" height="471mm" viewBox="0 0 838 471" role="img">
+<title>L175 canopy cutout registration · sheet 5</title>
+<desc>Check the printed scale. The dashed opening is the opposite face projected into the same coordinates. The blue rectangle is the available stock window.</desc>
+<style>@media screen { :root {width:100vw;height:100vh} }</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="sans-serif" font-size="9" fill="#162923">
+<text x="20" y="15">L175 · sheet 5 · rough blank P118 · view from modeled face</text>
+<text x="20" y="29">Blue origin on sheet is 1542.204, 878.374 mm from the layout origin. Preserve the grain direction.</text>
+<rect x="20" y="47" width="798" height="376" fill="#faf7ef" stroke="#444" stroke-dasharray="3 3"/>
+<polygon points="774.167,380.628 57.906,417.352 23.000,402.750 23.015,66.024 57.918,50.000 774.170,57.663 809.128,72.329 809.124,364.545" stroke="#273d32" stroke-width="1.2" fill="none"/><polygon points="728.374,370.089 122.101,399.392 78.639,381.191 78.641,85.320 122.095,65.356 728.379,70.066 771.769,88.304 771.765,350.084" stroke="#244c4d" stroke-width="1.2" fill="none"/><polygon points="728.377,370.085 122.094,399.388 78.640,381.195 78.644,85.317 122.096,65.361 728.380,70.070 771.770,88.308 771.768,350.095" stroke="#8f6529" stroke-width="1.2" fill="none" stroke-dasharray="6 3"/>
+<rect x="130.204" y="112.374" width="590" height="240" fill="#d6e9f4" fill-opacity=".42" stroke="#145477"/>
+<path d="M124.204,112.374h12m-6,-6v12" stroke="#145477" /><path d="M124.204,352.374h12m-6,-6v12" stroke="#145477" /><path d="M714.204,112.374h12m-6,-6v12" stroke="#145477" /><path d="M714.204,352.374h12m-6,-6v12" stroke="#145477" />
+<text x="138.204" y="129.374">590 × 240 mm usable rectangle</text>
+<text x="138.204" y="143.374">Inside rough blank 110.204, 65.374 mm</text>
+<path d="M32,442h100m0,0l-7,-3m7,3l-7,3" stroke="#273d32" fill="none"/>
+<text x="141" y="445">100 mm scale check · grain runs this direction</text>
+<text x="20" y="459">Parts from this window · P037 (L090), P493 (OC04)</text>
+</g></svg>

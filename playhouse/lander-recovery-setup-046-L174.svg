@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="734mm" height="434mm" viewBox="0 0 734 434" role="img">
+<title>L174 canopy cutout registration · sheet 2</title>
+<desc>Check the printed scale. The dashed opening is the opposite face projected into the same coordinates. The blue rectangle is the available stock window.</desc>
+<style>@media screen { :root {width:100vw;height:100vh} }</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="sans-serif" font-size="9" fill="#162923">
+<text x="20" y="15">L174 · sheet 2 · rough blank P117 · view from modeled face</text>
+<text x="20" y="29">Blue origin on sheet is 1155.225, 832.592 mm from the layout origin. Preserve the grain direction.</text>
+<rect x="20" y="47" width="694" height="339" fill="#faf7ef" stroke="#444" stroke-dasharray="3 3"/>
+<polygon points="661.519,350.848 66.463,379.650 23.000,361.527 23.004,69.900 66.467,50.000 661.531,54.665 704.954,72.874 704.949,330.886" stroke="#273d32" stroke-width="1.2" fill="none"/><polygon points="650.383,345.813 78.047,372.675 37.538,355.747 37.539,75.091 78.039,56.509 650.385,60.161 690.905,77.224 690.912,327.103" stroke="#244c4d" stroke-width="1.2" fill="none"/><polygon points="650.377,345.813 78.043,372.681 37.543,355.739 37.547,75.089 78.047,56.507 650.381,60.153 690.911,77.230 690.909,327.095" stroke="#8f6529" stroke-width="1.2" fill="none" stroke-dasharray="6 3"/>
+<rect x="79.225" y="104.592" width="570" height="220" fill="#d6e9f4" fill-opacity=".42" stroke="#145477"/>
+<path d="M73.225,104.592h12m-6,-6v12" stroke="#145477" /><path d="M73.225,324.592h12m-6,-6v12" stroke="#145477" /><path d="M643.225,104.592h12m-6,-6v12" stroke="#145477" /><path d="M643.225,324.592h12m-6,-6v12" stroke="#145477" />
+<text x="87.225" y="121.592">570 × 220 mm usable rectangle</text>
+<text x="87.225" y="135.592">Inside rough blank 59.225, 57.592 mm</text>
+<path d="M32,405h100m0,0l-7,-3m7,3l-7,3" stroke="#273d32" fill="none"/>
+<text x="141" y="408">100 mm scale check · grain runs this direction</text>
+<text x="20" y="422">Parts from this window · TX12-blank (TX12), TX15-blank (TX15), CX07-blank (CX07)</text>
+</g></svg>
