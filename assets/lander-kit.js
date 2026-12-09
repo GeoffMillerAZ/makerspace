@@ -534,7 +534,10 @@ function selectablePart(part,stayInPhase = false) {
     if (part.pod) podPicker.value = part.module;
     if (part.drawer) drawerPicker.value = String(part.drawer);
     else if (part.keeperFor) drawerPicker.value = String(part.keeperFor);
-    else if (part.case > 1) drawerPicker.value = String(drawers.find(item => item.case === part.case).id);
+    else {
+      const drawer = drawers.find(item => item.case === part.case);
+      if (drawer) drawerPicker.value = String(drawer.id);
+    }
     phase.value = String(part.bench ?? Math.max(Number(phase.value),part.phase));
     updatePhase(part.id);
     focusPart(part.id);
@@ -789,6 +792,14 @@ function presentStock(data, query) {
     {input:byId('kit-price-slide'), quantity:data.drawers.length, label:'slide pairs'},
     {input:byId('kit-price-latch'), quantity:data.drawers.length, label:'latch assemblies'},
   ] : [];
+  const headerPrice = byId('kit-price-header');
+  if (budgetBreakdown && headerPrice) {
+    additions.push({
+      input:headerPrice,
+      quantity:data.parts.filter(part => part.module === 'front-header').length,
+      label:'front header members',
+    });
+  }
   const currency = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
   const result = byId('kit-cost');
   function price() {
@@ -805,12 +816,13 @@ function presentStock(data, query) {
       result.textContent = `${currency.format(base)} wood subtotal (${modeName()}) · ${counts[0]} heavy sheets, ${counts[1]} light sheets, ${counts[2]} boards`;
       return;
     }
-    const [rail,slides,latches] = additions.map(({input,quantity}) => quantity * (input.valueAsNumber || 0));
+    const [rail,slides,latches,header = 0] = additions.map(({input,quantity}) => quantity * (input.valueAsNumber || 0));
     const missing = additions.filter(({input,quantity}) => quantity > 0 && input.value === '')
       .map(({label,quantity}) => `${quantity} ${label}`);
-    const wood = base + rail;
+    const wood = base + rail + header;
     const hardware = slides + latches;
-    budgetBreakdown.textContent = `Priced wood ${currency.format(wood)} · Priced drawer hardware ${currency.format(hardware)}` +
+    budgetBreakdown.textContent = `Priced wood ${currency.format(wood)}` +
+      (data.drawers.length ? ` · Priced drawer hardware ${currency.format(hardware)}` : '') +
       (missing.length ? ` · Awaiting prices for ${missing.join(', ')}` : '');
     result.textContent = `${currency.format(wood+hardware)} priced subtotal (${modeName()})`;
   }
@@ -961,6 +973,12 @@ async function start() {
   phases = data.phases;
   stairReadyPhase = data.stairReadyPhase;
   drawers = data.drawers;
+  const hasDrawers = drawers.length > 0;
+  storage.hidden = !hasDrawers;
+  drawerPicker.closest('label').hidden = !hasDrawers;
+  drawerTravel.closest('label').hidden = !hasDrawers;
+  byId('kit-aisle').hidden = !hasDrawers;
+  byId('kit-drawer-capacity').hidden = !hasDrawers;
   for (const drawer of drawers) drawerPicker.add(new Option(drawer.label,drawer.id));
   const capacity = drawers.reduce((sum,{depth,width,height}) => sum+depth*width*height/1e6,0);
   byId('kit-drawer-capacity').textContent = `${drawers.length} modeled drawer envelopes provide about ${Math.round(capacity)} L of combined nominal interior volume. This is a spatial estimate before hardware, corner relief and fit tolerances.`;
@@ -982,6 +1000,8 @@ async function start() {
   const serviceResult = byId('kit-service-clearance');
   const projection = byId('kit-aisle-projection');
   updateAisle = () => {
+    const drawer = drawers.find(item => item.id === Number(drawerPicker.value));
+    if (!drawer) return;
     const measured = fieldAisle.valueAsNumber;
     if (!fieldAisle.validity.valid) {
       aisleResult.value = 'Enter a positive measurement in millimetres.';
@@ -993,7 +1013,6 @@ async function start() {
     const closed = hasMeasurement ? measured : data.drawerAisle.closedMm;
     const extension = Math.round(data.drawerStroke * Number(drawerTravel.value) / 100);
     const left = Math.round(closed - extension);
-    const drawer = drawers.find(item => item.id === Number(drawerPicker.value));
     const serviceLeft = Math.round(closed - drawer.serviceTravelMm);
     const raisedLeft = left-data.drawerLatch.raisedMm;
     serviceResult.value = serviceLeft < 0

@@ -48,6 +48,7 @@
 #kit-rotation-review[hidden]{display:none}
 
 #kit-pod-review[hidden]{display:none}
+.kit-drawers label[hidden],#kit-storage[hidden]{display:none}
 
 /* Keep build navigation and phase details beside the model at wide widths. */
 .kit-control-panel{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
