@@ -500,8 +500,9 @@ function prepare(gltf,data) {
     if (bounds.isEmpty()) return;
     const aspect = stage.clientWidth / Math.max(1,stage.clientHeight);
     const inspected = allParts.find(part=>part.id === id);
-    const minimum = inspected?.seat || inspected?.rib || inspected?.hardware ? .24
+    const defaultMinimum = inspected?.seat || inspected?.rib || inspected?.hardware ? .24
       : phases[step-1].key === 'drawer-latch-cover' ? .46 : phases[step-1].bench === 'pods' ? .55 : 1.1;
+    const minimum = phases[step-1].detailMinDistance ?? defaultMinimum;
     const distance = Math.max(minimum,bounds.getSize(new Vector3()).length()*1.68 / Math.min(1,aspect));
     model.setView({name:'detail',detail:{target:bounds.getCenter(new Vector3()).toArray(),orbit:[...angle,distance]}});
   };
