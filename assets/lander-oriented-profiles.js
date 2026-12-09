@@ -36,7 +36,10 @@ export function addOrientedProfiles({assembly, entries}, parts) {
     if (entries.has(part.id)) throw new Error(`Duplicate oriented profile ${part.id}`);
     const group = new Group();
     const material = new MeshStandardMaterial({color: part.finishes[0].hex, roughness: .76});
-    group.add(new Mesh(buildProfile(part.orientedProfile), material));
+    const profiles = Array.isArray(part.orientedProfile) ? part.orientedProfile : [part.orientedProfile];
+    for (const profile of profiles) {
+      group.add(new Mesh(buildProfile(profile), material));
+    }
     assembly.add(group);
     entries.set(part.id, group);
   }
