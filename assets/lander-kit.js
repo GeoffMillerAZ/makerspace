@@ -1,6 +1,7 @@
 import {Box3, Color, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3} from 'three';
 import {openSection} from './section-viewer.js?v=part-edges-024';
 import {buildLanderGeometry} from './lander-geometry.js?v=shoulder-kit-028';
+import {addOrientedProfiles} from './lander-oriented-profiles.js';
 
 const byId = id => document.getElementById(id);
 const stage = byId('kit-stage');
@@ -236,7 +237,9 @@ function serviceParts(service) {
 }
 
 function prepare(gltf,data) {
-  const {assembly,entries} = buildLanderGeometry(gltf,data);
+  const geometry = buildLanderGeometry(gltf,data);
+  addOrientedProfiles(geometry,data.parts);
+  const {assembly,entries} = geometry;
   const context = gltf.scene.children.filter(object => object !== assembly);
   const toLocal = (parent,vector) => parent.worldToLocal(vector.clone())
     .sub(parent.worldToLocal(new Vector3()));
@@ -460,7 +463,8 @@ function prepare(gltf,data) {
     if (introduced) {
       const currentStep = phases[step-1];
       const service = currentStep.service;
-      const targets = service ? serviceParts(service) : currentStep.reviewParts ?? currentStep.fitParts;
+      const moved = service ? serviceParts(service) : [];
+      const targets = moved.length ? moved : currentStep.reviewParts ?? currentStep.fitParts;
       for (const entry of objects) {
         if (!entry.object.visible ||
             (targets ? !targets.includes(entry.part.id) : (currentStep.bench ? entry.part.bench : entry.part.phase) !== step)) continue;
@@ -705,11 +709,12 @@ function presentStock(data, query) {
   renderPhaseStock = () => {
     const index = Number(phase.value);
     const step = phases[index-1];
+    const moved = step.service ? serviceParts(step.service) : [];
     const cabinet = drawers.find(item=>item.id===Number(drawerPicker.value))?.case;
     const removed = allParts.filter(part => part.removePhase === index && !phases[part.phase-1].inspection);
     const parts = allParts.filter(part => {
       if (part.name.includes('isolation pad')) return false;
-      if (step.service) return serviceParts(step.service).includes(part.id);
+      if (moved.length) return moved.includes(part.id);
       if (step.reviewParts) return step.reviewParts.includes(part.id);
       if (step.bench === 'panel-pair') return step.fitParts.includes(part.id);
       if (step.bench === 'dryfit') return part.drawer===Number(drawerPicker.value) ||
@@ -719,7 +724,7 @@ function presentStock(data, query) {
     });
     const body = byId('kit-phase-stock-items');
     body.replaceChildren();
-    const partSummary = step.service ? `Parts moved for service (${parts.length})`
+    const partSummary = moved.length ? `Parts moved for service (${parts.length})`
         : step.reviewParts ? `Parts to inspect (${parts.length})`
         : step.inspection ? `Clearance checks (${parts.length})`
         : `${['dryfit','panel-pair'].includes(step.bench) ? 'Parts in this dry-fit' : 'Parts added in this phase'} (${parts.length})`;
@@ -864,8 +869,8 @@ function updatePhase(selected = '', mode = 'assembly') {
   const showCrownApproach = mode === 'assembly' && step.key === 'crown-fit';
   const showRoofApproach = mode === 'assembly' && Boolean(step.roofApproach);
   const showShoulderApproach = mode === 'assembly' && Boolean(step.panelApproach);
-  const placed = step.service ? step.panelApproach[0].label
-    : showCrownApproach || showRoofApproach || showShoulderApproach ? 'Seated' : '100%';
+  const placed = (step.service && step.panelApproach?.[0]?.label)
+    || (showCrownApproach || showRoofApproach || showShoulderApproach ? 'Seated' : '100%');
   byId('kit-placement-value').value = placed;
   if (showCrownApproach || showRoofApproach || showShoulderApproach) placeProgress.setAttribute('aria-valuetext',placed);
   else placeProgress.removeAttribute('aria-valuetext');
@@ -1050,7 +1055,7 @@ async function start() {
         focusPart(undefined,drawerView ? [-67,73] : [-58,73]);
       } else if (step.key === 'crown-rib-fit') {
         focusPart(undefined,crownDetail.checked ? [-18,106] : [-35,40],true);
-      } else if (!step.service && focusBuildArea()) {
+      } else if (!step.service && !step.focusReview && focusBuildArea()) {
         return;
       } else if (step.detail) {
         const orbit = step.detailOrbit ?? (step.stair ? [-67,73] : step.key === 'crown-bolts' ? [-35,100] : [-35,69]);
