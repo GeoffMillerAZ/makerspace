@@ -16,22 +16,26 @@ Application UI / Application Shells / Stacked Layouts / With lighter page header
 HTML, Tailwind 4, light. Public HTML/CSS and line artwork are independently authored.
 No licensed reference source, assets, names or fictional profile controls are bundled.
 
-App-kit MCP intent, adoption, runtime-selection, invariants and foundation.tokens
-were consulted. Catalog revision:
-`1e5ce694e0cbbb1826dcc8f3513b045ec2ec97a0433b2e57f637efd107f47811`.
-Token metadata pin:
-`f144900cee072380990e6b6c680a46c21e9a5bb72d3f4e1b1c6a7cf4b0c8531d`.
+## When a page changes
 
-Guidance-only adoption: selected foundation.tokens metadata declares project-private
-provenance without a redistribution grant. This public repo ships its own semantic
-CSS roles and no app-kit generated assets or code. There is no appkit.adoption.json
-claim of artifact adoption, no kit.lock and no Go dependency. Revisit if a fitting
-publicly distributable kit artifact becomes available.
+Start with `get_kit_guidance` and `get_kit_decision("ui")` on the appkit MCP server.
+If neither the server nor the local guides named in `AGENTS.md` are available,
+keep using this contract and say which checks could not run.
 
-Quality work core.themes-style-guide was inspected with catalog/inventory guards.
-Its authored in-progress state does not certify this site. The initial explicit
-revision lookup refused; rediscovery with returned guards succeeded. The guidance
-endpoint also reported its local checkout guidance unavailable; embedded intent, adoption, runtime, metadata and commercial-reference lookups succeeded.
+Makerspace uses the kit for guidance only. The public site owns its CSS and its
+viewer. Keep the static distribution and the separate controls for the model.
+No kit assets, generated tokens, runtime or Go module ship here. Reconsider reuse
+when a public part supports this review task and its distribution terms fit.
+
+Test the main task at phone, laptop and wide widths, in light and dark modes.
+Use the keyboard to open a concept, change the view and return to the list.
+Check that the visible revision and download agree. Report the preview URLs and
+any combinations that still need a person or a device.
+
+## Earlier reviews
+
+The original catalog and token lookups recorded the decision to keep this site
+independent. They do not establish permission to copy kit assets today.
 
 Acceptance: approved clean room and concept GLBs render; presets, orbit/zoom/pan and downloads work;
 pending reconstruction stays explicit; keyboard and narrow layouts are usable;

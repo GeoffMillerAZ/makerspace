@@ -26,6 +26,9 @@ and reconcile STATUS.md. A public viewer is not evidence of room reconstruction.
 
 ## App-kit
 
-Adoption guidance and deliberate public-distribution divergence live at `docs/app-kit.md`.
-Use impeccable and appkit guidance before material UI changes. Keep public assets
-independently authored or properly licensed. Never publish licensed reference source.
+Read `docs/app-kit.md` before visual work. Use impeccable and call `get_kit_guidance`
+on the appkit MCP server, then `get_kit_decision("ui")`. With a local copy of
+app-kit, the same guidance is in `docs/start.md` and `docs/ui-standard.md` there.
+Check the real task on phone, laptop and wide screens in light and dark modes.
+Use the project’s own design and wording. Keep public assets independently authored
+or properly licensed. Never publish licensed reference source.
