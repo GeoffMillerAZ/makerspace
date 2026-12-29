@@ -18,9 +18,11 @@ No licensed reference source, assets, names or fictional profile controls are bu
 
 ## When a page changes
 
-Start with `get_kit_guidance` and `get_kit_decision("ui")` on the appkit MCP server.
-If neither the server nor the local guides named in `AGENTS.md` are available,
-keep using this contract and say which checks could not run.
+Read the local guides listed in `AGENTS.md`. To look up a part, run
+`bin/appkit adoption search --query timeline --limit 3` from the trusted app-kit
+checkout. The command exits after the search. If neither the checkout nor
+an existing App Kit connection is available, follow this contract and report
+which checks could not run.
 
 Makerspace uses the kit for guidance only. The public site owns its CSS and its
 viewer. Keep the static distribution and the separate controls for the model.
